@@ -783,22 +783,23 @@
     const posEl = document.getElementById('fPosition');
     const sumTitle = document.getElementById('summaryTitle');
     const sumMeta = document.getElementById('summaryMeta');
+    
     posEl.value = jobParam;
-    sumTitle.textContent = jobParam || 'No position selected - type it in "Applied Position" below';
+    sumTitle.textContent = jobParam || 'General Application / Open Position';
 
     if (jobParam) {
       bvGetJobs().then(jobs => {
         const j = jobs.find(x => bvApplyLabel(x) === jobParam);
         if (!j) return;
         const bits = [];
-        if (j.location) bits.push('📍 ' + j.location);
-        if (j.experience) bits.push('💼 ' + j.experience);
-        if (j.type) bits.push('🕒 ' + j.type);
-        if (j.salary) bits.push('💰 ' + bvFormatSalary(j.salary));
+        if (j.Location || j.location) bits.push('📍 ' + (j.Location || j.location));
+        if (j.Experience || j.experience) bits.push('💼 ' + (j.Experience || j.experience));
+        if (j.Category || j.category) bits.push('🏷️ ' + (j.Category || j.category));
+        if (j.Salary || j.salary) bits.push('💰 ' + bvFormatSalary(j.Salary || j.salary));
         sumMeta.innerHTML = bits.map(b => '<span>' + bvEsc(b) + '</span>').join('');
-      });
+      }).catch(() => {});
     }
-    posEl.addEventListener('input', () => { sumTitle.textContent = posEl.value || 'No position selected'; });
+    posEl.addEventListener('input', () => { sumTitle.textContent = posEl.value || 'General Application / Open Position'; });
 
     // ----- Resume upload (PDF / JPG, max 5 MB) -----
     const fileEl = document.getElementById('fResume');
@@ -841,6 +842,25 @@
       });
     }
 
+    // ----- WhatsApp Direct Action Button -----
+    document.getElementById('applyWhatsapp').addEventListener('click', function() {
+      const name = document.getElementById('fName').value.trim() || 'Candidate';
+      const phone = document.getElementById('fPhone').value.trim() || '-';
+      const position = posEl.value.trim() || 'General Application';
+      const exp = document.getElementById('fExp').value.trim() || '-';
+      const curLoc = document.getElementById('fCurLoc').value.trim() || '-';
+
+      const msg = `*Job Application - Bright Venture*%0A` +
+                  `Position: ${encodeURIComponent(position)}%0A` +
+                  `Name: ${encodeURIComponent(name)}%0A` +
+                  `Contact: ${encodeURIComponent(phone)}%0A` +
+                  `Location: ${encodeURIComponent(curLoc)}%0A` +
+                  `Experience: ${encodeURIComponent(exp)}%0A` +
+                  `(My resume file is attached separately)`;
+
+      window.open(`https://wa.me/917016619674?text=${msg}`, '_blank');
+    });
+
     // ----- Submit to Google Sheet & Google Drive -----
     const form = document.getElementById('applyForm');
     const submitBtn = document.getElementById('applySubmit');
@@ -849,6 +869,7 @@
       e.preventDefault();
       clearError();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      
       const resumeFile = fileEl.files[0];
       if (!resumeFile) {
         setError('Please attach your updated resume (PDF or JPG).');
@@ -858,7 +879,6 @@
       const p = fileProblem(resumeFile);
       if (p) { setError(p); return; }
 
-      // Fallback endpoint check if CANDIDATE_APPS_SCRIPT_URL isn't in vacancies.js
       const targetScriptUrl = typeof CANDIDATE_APPS_SCRIPT_URL !== 'undefined' ? CANDIDATE_APPS_SCRIPT_URL : "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 
       submitBtn.disabled = true;
@@ -869,5 +889,43 @@
         const payload = {
           name: document.getElementById('fName').value.trim(),
           contactNo: document.getElementById('fPhone').value.trim(),
+          currentLocation: document.getElementById('fCurLoc').value.trim(),
+          hometown: document.getElementById('fHome').value.trim(),
+          state: document.getElementById('fState').value.trim(),
+          highestQualification: document.getElementById('fQual').value.trim(),
           currentDesignation: document.getElementById('fDesig').value.trim(),
-          department: document.getElementById
+          department: document.getElementById('fDept').value.trim(),
+          currentPreviousCompany: document.getElementById('fCompany').value.trim(),
+          totalExperience: document.getElementById('fExp').value.trim(),
+          noticePeriod: document.getElementById('fNotice').value.trim(),
+          preferredLocation: document.getElementById('fPrefLoc').value.trim(),
+          currentSalary: document.getElementById('fCurSal').value.trim(),
+          expectedSalary: document.getElementById('fExpSal').value.trim(),
+          reasonForChange: document.getElementById('fReason').value.trim(),
+          appliedPosition: posEl.value.trim(),
+          resumeName: resumeFile.name,
+          resumeMimeType: resumeFile.type,
+          resumeBase64: base64Data
+        };
+
+        // Use standard text/plain body to avoid strict CORS preflight rejections with Google Apps Script
+        await fetch(targetScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        // With no-cors mode, fetch completes blindly; show success screen
+        document.getElementById('formArea').style.display = 'none';
+        document.getElementById('thanks').classList.add('show');
+      } catch (err) {
+        console.error("Submission error:", err);
+        setError("Network error or upload failed. Please try sending via WhatsApp button below.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      }
+    });
+  </script>
+</body>
+</html>
