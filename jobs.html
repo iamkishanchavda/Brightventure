@@ -182,19 +182,48 @@
     
     .jobs-section { padding: 46px 0 78px; background: var(--light-grey); }
     .filter-bar { display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-bottom: 14px; }
-    .filter-bar input, .filter-bar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-grey); border-radius: 10px; font-size: 0.95rem; background: var(--white); }
+    .filter-bar input, .filter-bar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-grey); border-radius: 10px; font-size: 0.95rem; background: var(--white); outline: none; transition: border-color 0.25s; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: var(--corp-blue); box-shadow: 0 0 0 3px rgba(36,116,197,0.15); }
     
     .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
-    .job-card { background: var(--white); border: 1px solid var(--border-grey); border-top: 4px solid var(--corp-blue); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    
+    /* Exact Homepage Hover Animation */
+    .job-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-top: 4px solid var(--corp-blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-color 0.38s var(--smooth), background 0.38s var(--smooth);
+    }
+    .job-card:hover {
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 18px 40px rgba(36, 116, 197, 0.16);
+      border-top-color: var(--brand-red);
+    }
+
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .job-badge { background: rgba(36, 116, 197, 0.12); color: var(--corp-blue); border: 1px solid rgba(36, 116, 197, 0.25); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .job-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
     .job-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
-    .job-desc { font-size: 0.9rem; color: var(--text-main); margin-bottom: 15px; }
-    .btn-apply { background: var(--corp-blue); color: var(--white); text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; display: block; }
+    .job-desc { font-size: 0.9rem; color: var(--text-main); }
+    .job-salary { color: var(--navy); font-weight: 700; }
+    .btn-apply { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96)); color: var(--white); border: 1px solid rgba(144, 205, 244, 0.65); width: 100%; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; }
+    .btn-apply:hover { background: linear-gradient(135deg, #2474C5, #102A43); }
 
     footer { background: var(--navy-dark); color: #CBD2D9; padding: 40px 0 20px; margin-top: 60px; }
     .footer-bottom { text-align: center; font-size: 0.85rem; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
 
     @media (max-width: 900px) {
+      .filter-bar { grid-template-columns: 1fr; }
       nav ul { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: var(--shadow-md); }
       nav ul.open { display: flex; }
       .mobile-toggle { display: block; }
@@ -229,10 +258,15 @@
   <section class="jobs-section">
     <div class="container">
       <a href="index.html" style="color:var(--corp-blue); font-weight:600; display:inline-block; margin-bottom:18px;">← Back to Home</a>
+      
+      <!-- Filter and Search Bar -->
       <div class="filter-bar">
-        <input type="search" id="jobSearch" placeholder="Search by job title, city, or category..." />
-        <select id="jobCategory"><option value="">All Categories</option></select>
+        <input type="search" id="jobSearch" placeholder="Search by job title, location, or keywords..." />
+        <select id="jobCategory">
+          <option value="">All Categories (Active & Future)</option>
+        </select>
       </div>
+
       <div id="resultCount" style="margin-bottom:20px; color:var(--text-muted);">Loading openings...</div>
       <div class="jobs-grid" id="jobsGrid"></div>
     </div>
@@ -254,10 +288,14 @@
     const navMenu = document.getElementById('navMenu');
     mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
 
-    // ===== RENDER ALL OPENINGS ON JOBS.HTML =====
+    let allJobsCache = [];
+
+    // ===== RENDER & FILTER ALL OPENINGS ON JOBS.HTML =====
     bvGetJobs().then(jobs => {
+      allJobsCache = jobs;
       const grid = document.getElementById('jobsGrid');
       const countEl = document.getElementById('resultCount');
+      const categorySelect = document.getElementById('jobCategory');
       
       if (!grid) return;
 
@@ -267,13 +305,90 @@
         return;
       }
 
-      if (countEl) {
-        countEl.textContent = `Showing ${jobs.length} active openings`;
+      // Populate dynamic category filter dropdown from current/future sheet data
+      const categories = [...new Set(jobs.map(j => j.Category || j.Department || "General").filter(Boolean))];
+      categories.sort().forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+
+      renderJobList(jobs);
+    });
+
+    function renderJobList(jobsToRender) {
+      const grid = document.getElementById('jobsGrid');
+      const countEl = document.getElementById('resultCount');
+
+      if (!jobsToRender.length) {
+        if (countEl) countEl.textContent = "No matching jobs found.";
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No jobs match your search criteria. Try a different keyword or category.</p>';
+        return;
       }
 
-      // Render ALL active jobs for jobs.html
-      grid.innerHTML = jobs.map(j => bvJobCardHTML(j)).join('');
-    });
+      if (countEl) {
+        countEl.textContent = `Showing ${jobsToRender.length} active openings`;
+      }
+
+      grid.innerHTML = jobsToRender.map(j => {
+        // Use exact robust card HTML structure matching vacancies.js helper if available
+        if (typeof bvJobCardHTML === 'function') {
+          return bvJobCardHTML(j);
+        }
+        // Fallback card structure matching home hover animation
+        const title = j["Job Title"] || j.JobTitle || j.Title || j.Position || "Open Position";
+        const category = j.Category || j.Department || "General";
+        const location = j.Location || "Jamnagar / Gujarat";
+        const experience = j.Experience || "Flexible";
+        const salary = bvFormatSalary(j.Salary);
+        const description = j.Description || "";
+
+        return `
+          <div class="job-card" data-category="${category}">
+            <div>
+              <div class="job-top">
+                <h3>${title}</h3>
+                <span class="job-badge">${category}</span>
+              </div>
+              <div class="job-meta">
+                <span>📍 ${location}</span>
+                <span>💼 ${experience}</span>
+                <span class="job-salary">💰 ${salary}</span>
+              </div>
+              <p class="job-desc">${description}</p>
+            </div>
+            <a class="btn btn-apply" href="apply.html?position=${encodeURIComponent(title)}">Apply Now</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ===== Real-time Filtering & Searching =====
+    const searchInput = document.getElementById('jobSearch');
+    const categorySelect = document.getElementById('jobCategory');
+
+    function filterJobs() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedCat = categorySelect.value;
+
+      const filtered = allJobsCache.filter(j => {
+        const title = (j["Job Title"] || j.JobTitle || j.Title || j.Position || "").toLowerCase();
+        const loc = (j.Location || "").toLowerCase();
+        const desc = (j.Description || "").toLowerCase();
+        const cat = (j.Category || j.Department || "General");
+
+        const matchesSearch = !query || title.includes(query) || loc.includes(query) || desc.includes(query);
+        const matchesCategory = !selectedCat || cat === selectedCat;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      renderJobList(filtered);
+    }
+
+    searchInput.addEventListener('input', filterJobs);
+    categorySelect.addEventListener('change', filterJobs);
   </script>
 </body>
 </html>
