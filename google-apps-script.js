@@ -13,7 +13,6 @@ function doPost(e) {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sheet = ss.getSheets()[0];
 
-    // Ensure "Resume Link" and "Submitted At" headers exist in Q1 and R1
     if (!sheet.getRange('Q1').getValue()) sheet.getRange('Q1').setValue('Resume Link');
     if (!sheet.getRange('R1').getValue()) sheet.getRange('R1').setValue('Submitted At');
 
@@ -61,13 +60,6 @@ function doPost(e) {
 
 function doGet(e) {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'active', message: 'Bright Venture Web App Backend is running successfully.' }))
+    .createTextOutput(JSON.stringify({ status: 'active', message: 'Backend running.' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
-```[cite: 5]
-
-### Where to apply this:
-1. Go to [script.google.com](https://script.google.com/) and open your script project.
-2. Replace all the code in your script editor with the code block above[cite: 5].
-3. Click the **Save** (`💾`) icon at the top.
-4. Click **Deploy** > **Manage deployments** > edit your active web app deployment, select **New version**, and click **Deploy** so the updated folder and sheet IDs go live[cite: 5].
