@@ -3,7 +3,14 @@ const FOLDER_ID = '1qk7HbB6AzR2SyDO0W4YgP4sKC1XnS4jy';
 
 function doPost(e) {
   try {
-    const data = JSON.parse(e.postData.contents);
+    // Parse incoming JSON data safely
+    let data = {};
+    if (e.postData && e.postData.contents) {
+      data = JSON.parse(e.postData.contents);
+    } else if (e.parameter) {
+      data = e.parameter;
+    }
+
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sheet = ss.getSheets()[0];
 
@@ -45,9 +52,23 @@ function doPost(e) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success', resumeUrl: resumeUrl }))
       .setMimeType(ContentService.MimeType.JSON);
+      
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'active', message: 'Bright Venture Web App Backend is running successfully.' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```[cite: 5]
+
+### How to apply this updated script:
+1. Open your project on [Google Script Editor](https://script.google.com/).
+2. Replace all the code in your script editor with the code block above.
+3. Click the save icon (`💾`) at the top.
+4. **Important:** Because you changed code, click **Deploy** > **Manage deployments** > edit your existing deployment (or create a **New deployment** as a **Web app** with access set to **"Anyone"**) so that it publishes these updates live[cite: 5].
