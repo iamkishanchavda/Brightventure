@@ -246,13 +246,34 @@
     </div>
   </footer>
 
-  <!-- Include your frontend JS file -->
+ <!-- Include your frontend JS file -->
   <script src="vacancies.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const mobileToggle = document.getElementById('mobileToggle');
     const navMenu = document.getElementById('navMenu');
     mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    // ===== RENDER ALL OPENINGS ON JOBS.HTML =====
+    bvGetJobs().then(jobs => {
+      const grid = document.getElementById('jobsGrid');
+      const countEl = document.getElementById('resultCount'); // Optional counter element if present
+      
+      if (!grid) return;
+
+      if (!jobs.length) {
+        if (countEl) countEl.textContent = "No open positions found right now.";
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No open positions found right now. Please check back later.</p>';
+        return;
+      }
+
+      if (countEl) {
+        countEl.textContent = `Showing ${jobs.length} active openings`;
+      }
+
+      // Render ALL active jobs for jobs.html
+      grid.innerHTML = jobs.map(j => bvJobCardHTML(j)).join('');
+    });
   </script>
 </body>
 </html>
