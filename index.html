@@ -1895,19 +1895,26 @@
       }
     }
 
-    // ===== LIVE VACANCIES (Displays max 6 on homepage, links remainder to jobs.html) =====
-    bvGetJobs().then(jobs => {
+    // ===== LIVE VACANCIES (latest 6 active jobs from Google Sheets) =====
+    (async function loadHomepageVacancies() {
       const grid = document.getElementById('jobsGrid');
       const btn = document.getElementById('viewAllBtn');
-      if (!jobs.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:30px 0;">No openings listed right now. Send us your profile below and we will contact you as soon as a matching role opens.</p>';
+      try {
+        const jobs = await bvGetJobs();
+        if (!jobs.length) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:30px 0;">No active openings are listed right now. Please check again soon or contact us on +91 70166 19674.</p>';
+          btn.parentElement.style.display = 'none';
+          return;
+        }
+        grid.innerHTML = jobs.slice(0, 6).map(bvJobCardHTML).join('');
+        btn.textContent = jobs.length > 6 ? `View All ${jobs.length} Openings →` : 'View All Openings →';
+        btn.parentElement.style.display = '';
+      } catch (error) {
+        console.error('Homepage vacancy loading failed:', error);
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#9b2c2c;padding:30px 0;">Unable to load current openings. Please refresh or contact Bright Venture Consultancy on +91 70166 19674.</p>';
         btn.parentElement.style.display = 'none';
-        return;
       }
-      // Slice array to show exactly first 6 openings on homepage
-      grid.innerHTML = jobs.slice(0, 6).map(bvJobCardHTML).join('');
-      btn.textContent = jobs.length > 6 ? 'View All ' + jobs.length + ' Openings →' : 'View All Openings →';
-    });
+    })();
 
     // Employer Form -> WhatsApp
     document.getElementById('employerForm').addEventListener('submit', function(e) {

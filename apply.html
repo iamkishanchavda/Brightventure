@@ -869,5 +869,61 @@
         const payload = {
           name: document.getElementById('fName').value.trim(),
           contactNo: document.getElementById('fPhone').value.trim(),
+          currentLocation: document.getElementById('fCurLoc').value.trim(),
+          hometown: document.getElementById('fHome').value.trim(),
+          state: document.getElementById('fState').value.trim(),
+          highestQualification: document.getElementById('fQual').value.trim(),
           currentDesignation: document.getElementById('fDesig').value.trim(),
-          department: document.getElementById
+          department: document.getElementById('fDept').value.trim(),
+          company: document.getElementById('fCompany').value.trim(),
+          totalExperience: document.getElementById('fExp').value.trim(),
+          noticePeriod: document.getElementById('fNotice').value.trim(),
+          preferredLocation: document.getElementById('fPrefLoc').value.trim(),
+          currentSalary: document.getElementById('fCurSal').value.trim(),
+          expectedSalary: document.getElementById('fExpSal').value.trim(),
+          appliedPosition: document.getElementById('fPosition').value.trim(),
+          resumeFileName: resumeFile.name,
+          resumeMimeType: resumeFile.type || 'application/octet-stream',
+          resumeBase64: base64Data
+        };
+
+        // Send as text/plain to avoid a cross-origin preflight with Google Apps Script.
+        // The opaque response from no-cors cannot be inspected by the browser.
+        await fetch(targetScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        form.style.display = 'none';
+        document.getElementById('thanks').classList.add('show');
+        document.getElementById('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (error) {
+        console.error('Application submission failed:', error);
+        setError('We could not send your application. Please try again or use the WhatsApp option below.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      }
+    });
+
+    // WhatsApp alternative for candidates who prefer to send details directly.
+    document.getElementById('applyWhatsapp').addEventListener('click', () => {
+      const values = [
+        '*Job Application - Bright Venture Consultancy*',
+        'Name: ' + document.getElementById('fName').value.trim(),
+        'Contact: ' + document.getElementById('fPhone').value.trim(),
+        'Applied Position: ' + document.getElementById('fPosition').value.trim(),
+        'Current Location: ' + document.getElementById('fCurLoc').value.trim(),
+        'Experience: ' + document.getElementById('fExp').value.trim(),
+        'Qualification: ' + document.getElementById('fQual').value.trim(),
+        'Preferred Location: ' + document.getElementById('fPrefLoc').value.trim(),
+        '',
+        'I will attach my resume in this WhatsApp chat.'
+      ].join('\n');
+      window.open('https://wa.me/917016619674?text=' + encodeURIComponent(values), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
