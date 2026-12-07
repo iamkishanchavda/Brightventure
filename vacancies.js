@@ -22,7 +22,7 @@ function bvGetJobs() {
 }
 
 function bvApplyLabel(job) {
-  return job["Job Title"] || job.Title || job.Position || "Open Position";
+  return job["Job Title"] || job.JobTitle || job.Title || job.Position || "Open Position";
 }
 
 function bvFormatSalary(salary) {
@@ -61,7 +61,7 @@ function bvJobCardHTML(job) {
       </div>
       <div>
         <p style="font-weight:700; color:#102A43; margin-bottom:10px; font-size:0.9rem;">💰 ${salary}</p>
-        <a href="apply.html?job=${encodeURIComponent(title)}" class="btn-apply" style="display:block; text-align:center; background:#2474C5; color:#fff; padding:10px; border-radius:8px; font-weight:600; text-decoration:none;">Apply Now</a>
+        <a href="apply.html?position=${encodeURIComponent(title)}" class="btn-apply" style="display:block; text-align:center; background:#2474C5; color:#fff; padding:10px; border-radius:8px; font-weight:600; text-decoration:none;">Apply Now</a>
       </div>
     </div>
   `;
