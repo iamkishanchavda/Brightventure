@@ -1,12 +1,12 @@
 // ==========================================
 // CONFIGURATION
 // ==========================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
+const CANDIDATE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 const VACANCY_SHEET_ID = '1jDd4EfSKluTmIKxbb68LQYzCje1gQZ3bdjs_MTWwR6k';
 const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv`;
 
 // ==========================================
-// FUNCTIONS REQUIRED BY jobs.html
+// SHARED HELPER FUNCTIONS (Used by jobs.html & apply.html)
 // ==========================================
 function bvGetJobs() {
   return fetch(VACANCY_CSV_URL)
@@ -21,13 +21,23 @@ function bvGetJobs() {
     });
 }
 
+function bvApplyLabel(job) {
+  return job["Job Title"] || job.Title || job.Position || "Open Position";
+}
+
 function bvFormatSalary(salary) {
   if (!salary) return "As per industry standards";
+  if (/^\d/.test(salary.trim())) return `₹${salary.trim()} / month`;
   return salary;
 }
 
+function bvEsc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function bvJobCardHTML(job) {
-  const title = job["Job Title"] || job.Title || job.Position || "Open Position";
+  const title = bvApplyLabel(job);
   const category = job.Category || job.Department || "General";
   const location = job.Location || "Jamnagar / Gujarat";
   const experience = job.Experience || "Flexible";
@@ -51,15 +61,15 @@ function bvJobCardHTML(job) {
       </div>
       <div>
         <p style="font-weight:700; color:#102A43; margin-bottom:10px; font-size:0.9rem;">💰 ${salary}</p>
-        <a href="apply.html?position=${encodeURIComponent(title)}" class="btn-apply" style="display:block; text-align:center; background:#2474C5; color:#fff; padding:10px; border-radius:8px; font-weight:600; text-decoration:none;">Apply Now</a>
+        <a href="apply.html?job=${encodeURIComponent(title)}" class="btn-apply" style="display:block; text-align:center; background:#2474C5; color:#fff; padding:10px; border-radius:8px; font-weight:600; text-decoration:none;">Apply Now</a>
       </div>
     </div>
   `;
 }
 
-// Simple robust CSV parser
+// Robust CSV Parser
 function parseCSV(text) {
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   if (lines.length < 2) return [];
   
   const headers = parseCSVLine(lines[0]);
