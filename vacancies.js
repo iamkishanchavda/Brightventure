@@ -27,8 +27,17 @@ function bvApplyLabel(job) {
 
 function bvFormatSalary(salary) {
   if (!salary) return "As per industry standards";
-  if (/^\d/.test(salary.trim())) return `₹${salary.trim()} / month`;
-  return salary;
+  const cleanSalary = salary.trim();
+  
+  // If it already contains words or custom formatting (like 'Negotiable' or includes '₹'), return as is
+  if (!/^\d/.test(cleanSalary)) return cleanSalary;
+  
+  // If it's a range or number, format it cleanly with ₹ and / month
+  if (cleanSalary.includes('-') || cleanSalary.includes('to')) {
+    return `₹${cleanSalary} / month`;
+  }
+  
+  return `₹${cleanSalary} / month`;
 }
 
 function bvEsc(str) {
