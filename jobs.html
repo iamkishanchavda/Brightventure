@@ -210,13 +210,25 @@
       border-top-color: var(--brand-red);
     }
 
-    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .job-badge { background: rgba(36, 116, 197, 0.12); color: var(--corp-blue); border: 1px solid rgba(36, 116, 197, 0.25); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .job-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .job-card h3 { font-size: 1.12rem; margin-bottom: 6px; color: var(--navy); }
     .job-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
-    .job-desc { font-size: 0.9rem; color: var(--text-main); }
-    .job-salary { color: var(--navy); font-weight: 700; }
-    .btn-apply { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96)); color: var(--white); border: 1px solid rgba(144, 205, 244, 0.65); width: 100%; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; }
+    .job-desc { font-size: 0.9rem; color: var(--text-main); margin-bottom: 15px; }
+    .job-salary { color: var(--navy); font-weight: 700; margin-bottom: 15px; }
+    
+    .btn-apply { 
+      display: block; 
+      text-align: center; 
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96)); 
+      color: var(--white); 
+      border: 1px solid rgba(144, 205, 244, 0.65); 
+      padding: 11px 16px; 
+      border-radius: 10px; 
+      font-weight: 700; 
+      font-size: 0.92rem; 
+      transition: all 0.3s ease;
+    }
     .btn-apply:hover { background: linear-gradient(135deg, #2474C5, #102A43); }
 
     footer { background: var(--navy-dark); color: #CBD2D9; padding: 40px 0 20px; margin-top: 60px; }
@@ -263,7 +275,7 @@
       <div class="filter-bar">
         <input type="search" id="jobSearch" placeholder="Search by job title, location, or keywords..." />
         <select id="jobCategory">
-          <option value="">All Categories (Active & Future)</option>
+          <option value="">All Categories (Current & Future)</option>
         </select>
       </div>
 
@@ -305,7 +317,7 @@
         return;
       }
 
-      // Populate dynamic category filter dropdown from current/future sheet data
+      // Populate dynamic category filter dropdown from current & future sheet data
       const categories = [...new Set(jobs.map(j => j.Category || j.Department || "General").filter(Boolean))];
       categories.sort().forEach(cat => {
         const opt = document.createElement('option');
@@ -332,16 +344,11 @@
       }
 
       grid.innerHTML = jobsToRender.map(j => {
-        // Use exact robust card HTML structure matching vacancies.js helper if available
-        if (typeof bvJobCardHTML === 'function') {
-          return bvJobCardHTML(j);
-        }
-        // Fallback card structure matching home hover animation
         const title = j["Job Title"] || j.JobTitle || j.Title || j.Position || "Open Position";
         const category = j.Category || j.Department || "General";
         const location = j.Location || "Jamnagar / Gujarat";
         const experience = j.Experience || "Flexible";
-        const salary = bvFormatSalary(j.Salary);
+        const salary = typeof bvFormatSalary === 'function' ? bvFormatSalary(j.Salary) : (j.Salary || "As per standards");
         const description = j.Description || "";
 
         return `
@@ -354,11 +361,11 @@
               <div class="job-meta">
                 <span>📍 ${location}</span>
                 <span>💼 ${experience}</span>
-                <span class="job-salary">💰 ${salary}</span>
               </div>
+              <div class="job-salary">💰 ${salary}</div>
               <p class="job-desc">${description}</p>
             </div>
-            <a class="btn btn-apply" href="apply.html?position=${encodeURIComponent(title)}">Apply Now</a>
+            <a class="btn-apply" href="apply.html?position=${encodeURIComponent(title)}">Apply Now</a>
           </div>
         `;
       }).join('');
