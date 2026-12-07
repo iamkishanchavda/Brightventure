@@ -1,1 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Venture Consultancy | Recruitment &amp; Staffing Solutions India</title>
+  <meta name="description" content="Bright Venture Consultancy provides IT, Non-IT, industrial recruitment, manpower, staffing and placement solutions across India. Connect with us for hiring support and career opportunities." />
+  <meta name="keywords" content="Bright Venture Consultancy, Recruitment, Staffing, Manpower Solutions, Jamnagar HR Consultancy, Pan India Placement, Career Solutions, Current Openings" />
 
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #102A43;
+      --navy-dark: #091B2C;
+      --corp-blue: #2474C5;
+      --brand-red: #C4161C;
+      --brand-red-dark: #9B0F14;
+      --white: #FFFFFF;
+      --light-grey: #F4F6F8;
+      --border-grey: #DCE3EA;
+      --text-main: #1F2933;
+      --text-muted: #52606D;
+      --shadow-sm: 0 6px 18px rgba(16, 42, 67, 0.07);
+      --shadow-md: 0 14px 36px rgba(16, 42, 67, 0.13);
+      --radius: 14px;
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-bar {
+      background: var(--navy-dark);
+      color: #CBD2D9;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar a {
+      transition: color 0.3s var(--smooth);
+    }
+
+    .top-bar a:hover {
+      color: var(--white);
+    }
+
+    .badge-india {
+      background: rgba(36, 116, 197, 0.25);
+      border: 1px solid rgba(144, 205, 244, 0.35);
+      color: #90CDF4;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border-bottom: 1px solid rgba(220, 227, 234, 0.75);
+      box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--smooth);
+    }
+
+    .logo-wrap:hover {
+      transform: scale(1.02);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color 0.3s var(--smooth), transform 0.3s var(--smooth);
+      position: relative;
+      padding: 5px 2px;
+      white-space: nowrap;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--brand-red);
+      transition: width 0.32s var(--smooth);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--corp-blue);
+      transform: translateY(-1px);
+    }
+
+    nav a:hover::after, nav a.active::after {
+      width: 100%;
+    }
+
+    nav a.nav-openings-pill {
+      background: rgba(36, 116, 197, 0.12);
+      border: 1px solid rgba(36, 116, 197, 0.32);
+      color: var(--corp-blue);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    nav a.nav-openings-pill:hover {
+      background: rgba(36, 116, 197, 0.22);
+      transform: translateY(-2px);
+    }
+
+    nav a.nav-openings-pill::after {
+      display: none;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn, .copy-btn, .mobile-toggle {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 20px rgba(16, 42, 67, 0.15);
+      transition: transform 0.35s var(--smooth), box-shadow 0.35s var(--smooth), background 0.35s var(--smooth), border-color 0.35s var(--smooth);
+      text-align: center;
+    }
+
+    .btn::before, .copy-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s var(--smooth);
+      pointer-events: none;
+    }
+
+    .btn:hover::before, .copy-btn:hover::before {
+      left: 145%;
+    }
+
+    .btn:hover, .copy-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.78), 0 12px 28px rgba(16, 42, 67, 0.24);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.85), rgba(20, 74, 138, 0.9));
+      color: var(--white);
+      border-color: rgba(144, 205, 244, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.98), rgba(16, 42, 67, 0.96));
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, rgba(196, 22, 28, 0.84), rgba(155, 15, 20, 0.92));
+      color: var(--white);
+      border-color: rgba(254, 178, 178, 0.52);
+    }
+
+    .btn-red:hover {
+      background: linear-gradient(135deg, rgba(214, 24, 30, 0.98), rgba(155, 15, 20, 0.98));
+    }
+
+    .btn-outline-white {
+      border-color: rgba(255, 255, 255, 0.55);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+
+    .btn-outline-navy {
+      border-color: rgba(16, 42, 67, 0.35);
+      color: var(--navy);
+      background: rgba(16, 42, 67, 0.08);
+    }
+
+    .btn-outline-navy:hover {
+      background: rgba(16, 42, 67, 0.88);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(16, 42, 67, 0.08);
+      border: 1px solid rgba(16, 42, 67, 0.22);
+      padding: 8px 12px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #163E68 100%);
+      color: var(--white);
+      padding: 76px 0 88px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(36, 116, 197, 0.34) 0%, rgba(36, 116, 197, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -140px;
+      left: -100px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 22, 28, 0.24) 0%, rgba(196, 22, 28, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+      color: #E2E8F0;
+    }
+
+    .hero-eyebrow span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-red);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #D9E2EC;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .hero-tag {
+      background: rgba(36, 116, 197, 0.26);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(144, 205, 244, 0.35);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.3s var(--smooth), background 0.3s var(--smooth);
+    }
+
+    .hero-tag:hover {
+      transform: translateY(-2px);
+      background: rgba(36, 116, 197, 0.45);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-top: 5px solid var(--brand-red);
+      transition: transform 0.4s var(--smooth), box-shadow 0.4s var(--smooth);
+    }
+
+    .hero-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-logo-box {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(16, 42, 67, 0.12);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: rgba(244, 246, 248, 0.78);
+      border: 1px solid rgba(220, 227, 234, 0.8);
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: transform 0.3s var(--smooth), background 0.3s var(--smooth);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .stat-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.02rem;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    section {
+      padding: 78px 0;
+      position: relative;
+    }
+
+    .bg-light {
+      background: radial-gradient(circle at 15% 15%, rgba(36, 116, 197, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(196, 22, 28, 0.07) 0%, transparent 45%),
+                  var(--light-grey);
+    }
+
+    .bg-glass-ambient {
+      background: radial-gradient(circle at 10% 25%, rgba(36, 116, 197, 0.11) 0%, transparent 42%),
+                  radial-gradient(circle at 90% 75%, rgba(196, 22, 28, 0.09) 0%, transparent 42%),
+                  #FFFFFF;
+    }
+
+    .bg-navy {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy), #163E68);
+      color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--brand-red);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .job-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-top: 4px solid var(--corp-blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-color 0.38s var(--smooth), background 0.38s var(--smooth);
+    }
+
+    .job-card:hover {
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 40px rgba(36, 116, 197, 0.16);
+      border-top-color: var(--brand-red);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .mission-box {
+      background: rgba(244, 246, 248, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(220, 227, 234, 0.8);
+      border-left: 4px solid var(--corp-blue);
+      padding: 20px 22px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 22px;
+      transition: transform 0.35s var(--smooth), box-shadow 0.35s var(--smooth);
+    }
+
+    .mission-box:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mission-box h4 {
+      color: var(--corp-blue);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .profile-card {
+      background: linear-gradient(145deg, rgba(16, 42, 67, 0.94), rgba(22, 62, 104, 0.9));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 42px rgba(16, 42, 67, 0.25);
+    }
+
+    .profile-card h3 {
+      color: var(--white);
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 12px;
+    }
+
+    .profile-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+    }
+
+    .profile-list li span:first-child {
+      color: #9FB3C8;
+    }
+
+    .profile-list li span:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-color 0.38s var(--smooth), background 0.38s var(--smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(36, 116, 197, 0.45);
+    }
+
+    .service-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(36, 116, 197, 0.14);
+      color: var(--corp-blue);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      transition: transform 0.35s var(--smooth), background 0.35s var(--smooth), color 0.35s var(--smooth);
+    }
+
+    .service-card:hover .service-num {
+      transform: scale(1.08) rotate(3deg);
+      background: var(--corp-blue);
+      color: var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 14px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 9px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--brand-red);
+      font-weight: 800;
+    }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .industry-card {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(220, 227, 234, 0.85);
+      border-top: 4px solid var(--corp-blue);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-top-color 0.38s var(--smooth), background 0.38s var(--smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .industry-card:hover {
+      border-top-color: var(--brand-red);
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+    }
+
+    .industry-media {
+      width: 100%;
+      height: 155px;
+      overflow: hidden;
+      background: rgba(244, 246, 248, 0.55);
+      border-bottom: 1px solid rgba(220, 227, 234, 0.55);
+    }
+
+    .industry-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--smooth), filter 0.45s var(--smooth);
+    }
+
+    .industry-card:hover .industry-media img {
+      transform: scale(1.09);
+      filter: brightness(1.05);
+    }
+
+    .industry-body {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .industry-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 7px;
+    }
+
+    .industry-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .process-step {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), background 0.38s var(--smooth);
+    }
+
+    .process-step:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .process-step h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .why-item {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.38s var(--smooth), background 0.38s var(--smooth), border-color 0.38s var(--smooth);
+    }
+
+    .why-item:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(144, 205, 244, 0.45);
+    }
+
+    .why-item h3 {
+      color: var(--white);
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .why-item h3 span {
+      color: var(--brand-red);
+      font-size: 1.2rem;
+    }
+
+    .why-item p {
+      color: #CBD2D9;
+      font-size: 0.93rem;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .solution-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth);
+    }
+
+    .solution-panel:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 42px rgba(16, 42, 67, 0.15);
+    }
+
+    .solution-panel.employer {
+      border-top: 6px solid var(--navy);
+    }
+
+    .solution-panel.candidate {
+      border-top: 6px solid var(--brand-red);
+    }
+
+    .free-notice {
+      background: rgba(255, 245, 245, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #FEB2B2;
+      border-left: 4px solid var(--brand-red);
+      color: #742A2A;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 20px 0;
+    }
+
+    .form-box {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-grey);
+    }
+
+    .form-box h4 {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-grey);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: rgba(244, 246, 248, 0.85);
+      transition: all 0.25s var(--smooth);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--corp-blue);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(36, 116, 197, 0.16);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: linear-gradient(145deg, rgba(9, 27, 44, 0.95), rgba(16, 42, 67, 0.93), rgba(25, 68, 112, 0.9));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.38s var(--smooth);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-card h3 {
+      color: var(--white);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-tagline {
+      color: #9FB3C8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: transform 0.3s var(--smooth), background 0.3s var(--smooth);
+    }
+
+    .contact-item:hover {
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .contact-item small {
+      display: block;
+      color: #9FB3C8;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-item strong {
+      font-size: 1rem;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: rgba(36, 116, 197, 0.42);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.3s var(--smooth), background 0.3s var(--smooth);
+    }
+
+    .social-pill:hover {
+      background: rgba(36, 116, 197, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.88), rgba(18, 140, 126, 0.92));
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.5);
+      width: 100%;
+      margin-top: 18px;
+      font-weight: 700;
+    }
+
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+    }
+
+    .enquiry-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth);
+    }
+
+    .enquiry-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #CBD2D9;
+      padding: 52px 0 24px;
+      border-top: 4px solid var(--brand-red);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: #9FB3C8;
+      margin-top: 12px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    footer ul li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer ul a {
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    footer ul a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #829AB1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(16, 42, 67, 0.92);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 4px solid #25D366;
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.3s var(--smooth);
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .about-grid,
+      .split-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border-grey);
+        box-shadow: var(--shadow-md);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .process-grid,
+      .form-row,
+      .footer-grid,
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="badge-india">Serving Across India</span>
+        <span>📍 Jamnagar, Gujarat, India</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+917016619674">📞 +91 70166 19674</a>
+        <a href="mailto:Brightventuresjk@gmail.com">✉️ Brightventuresjk@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="logo-wrap" aria-label="Bright Venture Consultancy Home">
+        <svg width="200" height="56" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bright Venture Logo">
+          <defs>
+            <linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0A2540"/>
+              <stop offset="52%" stop-color="#102A43"/>
+              <stop offset="78%" stop-color="#C4161C"/>
+              <stop offset="100%" stop-color="#E11D24"/>
+            </linearGradient>
+          </defs>
+          <path d="M98 10 H144 C160 10 170 17 170 28 C170 36 164 41 157 43 C166 46 173 53 173 63 C173 75 162 84 145 84 H98 V10 Z M117 24 V38 H141 C148 38 152 35 152 31 C152 26 148 24 141 24 H117 Z M117 51 V70 H144 C151 70 155 66 155 60 C155 55 151 51 144 51 H117 Z" fill="#102A43" transform="translate(-52,-4) scale(0.68)"/>
+          <path d="M168 12 H190 L208 55 L227 12 H247 L216 82 H198 L168 12 Z" fill="#C4161C" transform="translate(-52,-4) scale(0.68)"/>
+          <path d="M22 44 C10 56 32 68 78 52 C104 42 124 24 134 8 L140 12 C126 36 98 56 64 64 C28 72 6 60 22 44 Z" fill="url(#swooshGrad)"/>
+          <polygon points="142,2 145,9 152,9 146,13 148,20 142,16 136,20 138,13 132,9 139,9" fill="#D9161C"/>
+          <text x="164" y="38" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#102A43">BRIGHT <tspan fill="#C4161C">VENTURE</tspan></text>
+          <text x="165" y="54" font-family="Inter, sans-serif" font-weight="700" font-size="8.6" letter-spacing="0.8" fill="#102A43">PLACEMENT | RECRUITMENT | TRAINING</text>
+          <line x1="165" y1="67" x2="180" y2="67" stroke="#102A43" stroke-width="1.4"/>
+          <text x="184" y="70" font-family="Inter, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.3" fill="#102A43">RIGHT PEOPLE. RIGHT OPPORTUNITIES. BETTER FUTURE.</text>
+        </svg>
+      </a>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="jobs.html" class="nav-openings-pill">Current Openings</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#employers">For Employers</a></li>
+          <li><a href="#candidates">For Candidates</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#employers" class="btn btn-primary">Hire Talent</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- 1. HOME / HERO BANNER -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          BRIGHT VENTURE CONSULTANCY | HUMAN RESOURCES
+        </div>
+        <h1>Connecting Businesses with the Right Talent.</h1>
+        <p class="hero-subtitle">
+          Reliable Recruitment, Staffing &amp; Manpower Solutions Across India.
+        </p>
+
+        <div class="hero-tags">
+          <span class="hero-tag">Recruitment</span>
+          <span class="hero-tag">Staffing</span>
+          <span class="hero-tag">Manpower</span>
+          <span class="hero-tag">Career Solutions</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#openings" class="btn btn-primary">View Current Openings</a>
+          <a href="#employers" class="btn btn-red">Submit Hiring Requirement</a>
+          <a href="#candidates" class="btn btn-outline-white">Submit Resume (Free)</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-logo-box">
+          <svg width="280" height="145" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bright Venture Placement Recruitment Training">
+            <defs>
+              <linearGradient id="heroSwoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#102A43"/>
+                <stop offset="55%" stop-color="#102A43"/>
+                <stop offset="80%" stop-color="#C4161C"/>
+                <stop offset="100%" stop-color="#E11D24"/>
+              </linearGradient>
+            </defs>
+            <path d="M90 18 H138 C154 18 164 25 164 36 C164 44 158 49 151 51 C160 54 167 61 167 71 C167 83 156 92 139 92 H90 V18 Z M109 32 V46 H135 C142 46 146 43 146 39 C146 34 142 32 135 32 H109 Z M109 59 V78 H138 C145 78 149 74 149 68 C149 63 145 59 138 59 H109 Z" fill="#102A43"/>
+            <path d="M162 20 H184 L203 63 L222 20 H242 L211 90 H193 L162 20 Z" fill="#C4161C"/>
+            <path d="M84 62 C64 84 95 104 155 86 C192 74 220 50 236 25 L244 29 C224 62 186 90 138 98 C86 107 58 88 84 62 Z" fill="url(#heroSwoosh)"/>
+            <polygon points="246,10 250,19 259,19 252,25 254,34 246,28 238,34 240,25 233,19 242,19" fill="#D9161C"/>
+            <text x="160" y="122" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="27" fill="#102A43">BRIGHT <tspan fill="#C4161C">VENTURE</tspan></text>
+            <text x="160" y="139" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10.2" letter-spacing="1.4" fill="#102A43">PLACEMENT | RECRUITMENT | TRAINING</text>
+            <line x1="20" y1="154" x2="46" y2="154" stroke="#102A43" stroke-width="1.6"/>
+            <text x="160" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.4" fill="#102A43">RIGHT PEOPLE. RIGHT OPPORTUNITIES. BETTER FUTURE.</text>
+            <line x1="274" y1="154" x2="300" y2="154" stroke="#102A43" stroke-width="1.6"/>
+          </svg>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>Pan-India</strong>
+            <span>Service Coverage</span>
+          </div>
+          <div class="stat-item">
+            <strong>12+ Sectors</strong>
+            <span>Global &amp; Local Industries</span>
+          </div>
+          <div class="stat-item">
+            <strong>Zero Fee</strong>
+            <span>Free for Job Seekers</span>
+          </div>
+          <div class="stat-item">
+            <strong>Jamnagar</strong>
+            <span>Gujarat HQ</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/917016619674?text=Hello%20Bright%20Venture%20Consultancy,%20I%20would%20like%20to%20connect%20regarding%20recruitment%20services." target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+          💬 Connect on WhatsApp (+91 70166 19674)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRENT OPENINGS (Loads exactly first 6 from Google Sheet) -->
+  <section id="openings" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Hiring Now</span>
+        <h2>Current Job Openings</h2>
+        <p>Explore active opportunities across Rajkot, Jamnagar and Pan-India. Job placement is 100% free for candidates.</p>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid" aria-live="polite">
+        <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 30px 0;">Loading active openings...</p>
+      </div>
+
+      <div style="text-align:center; margin-top:38px;">
+        <a href="jobs.html" class="btn btn-primary" id="viewAllBtn">View All Openings →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US -->
+  <section id="about" class="bg-glass-ambient">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">About Us</span>
+        <h2>About Bright Venture Consultancy</h2>
+        <p>Right People. Right Opportunities. Better Future. — Serving Businesses &amp; Professionals Across India.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            <strong>Bright Venture Consultancy</strong> is a professional Human Resource and Recruitment Consultancy based in Jamnagar, Gujarat, providing recruitment, placement, staffing and manpower solutions to businesses across India.
+          </p>
+          <p>
+            We specialize in connecting organizations with qualified, skilled and suitable candidates across IT, Non-IT, Manufacturing, Industrial, Administrative, Executive and Management sectors.
+          </p>
+          <p>
+            Our approach focuses on understanding business requirements, identifying the right talent, conducting candidate screening and coordinating the complete recruitment process. We aim to simplify hiring for employers while creating meaningful career opportunities for job seekers.
+          </p>
+          <p>
+            With a commitment to professional service, transparent communication and result-oriented recruitment, Bright Venture Consultancy strives to build long-term relationships with both clients and candidates.
+          </p>
+
+          <div class="mission-box">
+            <h4>Our Mission</h4>
+            <p style="margin-bottom:0;">
+              To connect the right people with the right opportunities through reliable, efficient and professional recruitment solutions.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h3>Official Business Profile</h3>
+          <ul class="profile-list">
+            <li><span>Business Name</span><span>Bright Venture Consultancy</span></li>
+            <li><span>Category</span><span>HR &amp; Recruitment Consultancy</span></li>
+            <li><span>Location</span><span>Jamnagar, Gujarat, India</span></li>
+            <li><span>Service Coverage</span><span>Pan India</span></li>
+            <li><span>Focus Areas</span><span>Recruitment, Staffing, Manpower &amp; Career Dev.</span></li>
+            <li><span>Email</span><span>Brightventuresjk@gmail.com</span></li>
+            <li><span>Phone / WhatsApp</span><span>+91 70166 19674</span></li>
+            <li><span>Instagram</span><span>@itsbrightventure</span></li>
+            <li><span>LinkedIn</span><span>Bright Venture</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OUR SERVICES -->
+  <section id="services" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">What We Offer</span>
+        <h2>Our Recruitment &amp; HR Services</h2>
+        <p>Comprehensive hiring, manpower, career guidance and training solutions tailored to your business and career goals.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Recruitment &amp; Placement</h3>
+          <ul class="check-list">
+            <li>IT and Non-IT recruitment</li>
+            <li>Executive and managerial hiring</li>
+            <li>Junior and senior-level recruitment</li>
+            <li>Permanent staffing</li>
+            <li>Specialized talent acquisition</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Industrial &amp; Manpower Solutions</h3>
+          <ul class="check-list">
+            <li>Factory and production manpower</li>
+            <li>Skilled and unskilled workforce</li>
+            <li>Technical and engineering recruitment</li>
+            <li>Bulk hiring</li>
+            <li>Manufacturing and industrial staffing</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>HR &amp; Administrative Recruitment</h3>
+          <ul class="check-list">
+            <li>HR Executive and HR Manager</li>
+            <li>Accountant and back-office staff</li>
+            <li>Office administration</li>
+            <li>Data entry and operations</li>
+            <li>Sales and customer support</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Career &amp; Resume Solutions</h3>
+          <ul class="check-list">
+            <li>Professional resume writing</li>
+            <li>Resume improvement</li>
+            <li>Job search assistance</li>
+            <li>Interview coordination</li>
+            <li>Career guidance</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3>Training &amp; Development</h3>
+          <ul class="check-list">
+            <li>Recruitment-related training</li>
+            <li>Interview preparation</li>
+            <li>Communication skills development</li>
+            <li>Basic professional development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INDUSTRIES WE SERVE -->
+  <section id="industries" class="bg-glass-ambient">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Global &amp; Pan-India Sector Expertise</span>
+        <h2>Industries We Serve</h2>
+        <p>Tailored staffing and recruitment solutions across major industrial, corporate, and technical sectors.</p>
+      </div>
+
+      <div class="industries-grid">
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-automotive/600/360" alt="Automotive" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Automotive, Aeronautics &amp; Mobility</h3>
+            <p>Workshop technicians, service advisors, assembly operations, and mobility engineering talent.</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-manufacturing/600/360" alt="Manufacturing" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Manufacturing &amp; Brass Engineering</h3>
+            <p>Production, QC, CNC/VMC operators, plant supervision, and technical engineering workforce.</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-technology/600/360" alt="Technology" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Technology</h3>
+            <p>IT recruitment, software developers, IT support, and specialized technical positions.</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-logistics/600/360" alt="Logistics" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Logistics &amp; Transport</h3>
+            <p>Store keepers, warehouse supervisors, dispatch coordinators, and supply chain operations.</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-finance/600/360" alt="Finance" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Financial Institutions &amp; Consulting</h3>
+            <p>Accountants, GST/finance executives, corporate advisors, HR, and back-office professionals.</p>
+          </div>
+        </div>
+
+        <div class="industry-card">
+          <div class="industry-media">
+            <img src="https://picsum.photos/seed/adecco-construction/600/360" alt="Construction" onerror="this.style.display='none'" />
+          </div>
+          <div class="industry-body">
+            <h3>Construction</h3>
+            <p>Site engineers, project coordinators, safety officers, and skilled civil trade manpower.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OUR RECRUITMENT PROCESS -->
+  <section class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">How We Work</span>
+        <h2>Our 4-Step Recruitment Process</h2>
+        <p>A structured, transparent and result-oriented hiring workflow from requirement intake to final joining.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-badge">Step 01</span>
+          <h3>Requirement Understanding</h3>
+          <p>We understand your company, vacancy, job responsibilities, experience and salary requirements.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 02</span>
+          <h3>Candidate Sourcing</h3>
+          <p>We identify suitable candidates through job portals, databases, professional networks and recruitment channels.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 03</span>
+          <h3>Screening &amp; Shortlisting</h3>
+          <p>We conduct initial candidate screening, profile evaluation and interview coordination.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-badge">Step 04</span>
+          <h3>Placement &amp; Follow-up</h3>
+          <p>We coordinate interviews, selection, joining and post-placement follow-up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHY CHOOSE BRIGHT VENTURE -->
+  <section class="bg-navy">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" style="color:#90CDF4;">Our Advantage</span>
+        <h2 style="color:#FFFFFF;">Why Choose Bright Venture?</h2>
+        <p style="color:#CBD2D9;">Dedicated recruitment coordination built on trust, speed and quality candidate matching.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3><span>★</span> Pan-India Recruitment</h3>
+          <p>Hiring support across different locations in India.</p>
+        </div>
+        <div class="why-item">
+          <h3><span>★</span> Multi-Industry Expertise</h3>
+          <p>IT, Non-IT, Industrial and Corporate recruitment.</p>
+        </div>
+        <div class="why-item">
+          <h3><span>★</span> Structured Screening</h3>
+          <p>Candidate evaluation before profile submission.</p>
+        </div>
+        <div class="why-item">
+          <h3><span>★</span> Dedicated Coordination</h3>
+          <p>Smooth communication between clients and candidates.</p>
+        </div>
+        <div class="why-item">
+          <h3><span>★</span> Flexible Hiring Solutions</h3>
+          <p>Individual, bulk and specialized recruitment.</p>
+        </div>
+        <div class="why-item">
+          <h3><span>★</span> Result-Oriented Approach</h3>
+          <p>Focus on successful placements and long-term relationships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOR EMPLOYERS & 8. FOR CANDIDATES -->
+  <section id="employers" class="bg-glass-ambient">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Dedicated Portals</span>
+        <h2>Solutions for Employers &amp; Candidates</h2>
+        <p>Whether you are building a high-performing team or searching for your next career opportunity, we are here to help.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="solution-panel employer">
+          <span class="section-kicker">For Employers</span>
+          <h3>Your Hiring Partner</h3>
+          <p style="margin: 10px 0 14px; color: var(--text-muted);">
+            Finding the right talent should not be a complicated process. Bright Venture Consultancy helps businesses reduce recruitment workload by providing structured hiring support, candidate sourcing, screening, shortlisting and interview coordination.
+          </p>
+
+          <form class="form-box" id="employerForm">
+            <h4>Submit Hiring Requirement</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empCompany">Company Name *</label>
+                <input type="text" id="empCompany" required placeholder="e.g. Apex Engineering Pvt Ltd" />
+              </div>
+              <div class="form-group">
+                <label for="empContact">Contact Person &amp; Phone *</label>
+                <input type="text" id="empContact" required placeholder="e.g. Rajesh Patel / 98xxxxxxxx" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empRole">Job Role / Position *</label>
+                <input type="text" id="empRole" required placeholder="e.g. CNC Operator / HR Executive" />
+              </div>
+              <div class="form-group">
+                <label for="empCount">No. of Vacancies</label>
+                <input type="text" id="empCount" placeholder="e.g. 2 or Bulk (15+)" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="empLocation">Job Location &amp; Requirements</label>
+              <textarea id="empLocation" rows="2" placeholder="City, experience required, salary range..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Requirement via WhatsApp</button>
+          </form>
+        </div>
+
+        <div class="solution-panel candidate" id="candidates">
+          <span class="section-kicker">For Candidates</span>
+          <h3>Find the Right Career Opportunity</h3>
+          <p style="margin: 10px 0 14px; color: var(--text-muted);">
+            At Bright Venture Consultancy, we help job seekers connect with employment opportunities across multiple industries and locations.
+          </p>
+
+          <div class="free-notice">
+            Important: Job placement services are free for candidates. No placement fee is charged to candidates.
+          </div>
+
+          <form class="form-box" id="candidateForm">
+            <h4>Register Your Profile / Apply for a Job</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="candName">Full Name *</label>
+                <input type="text" id="candName" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="candPhone">Mobile / WhatsApp *</label>
+                <input type="tel" id="candPhone" required placeholder="+91 XXXXX XXXXX" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="candSkill">Preferred Role / Job Applied For *</label>
+                <input type="text" id="candSkill" required placeholder="e.g. Accountant / IT / Production" />
+              </div>
+              <div class="form-group">
+                <label for="candExp">Experience Level</label>
+                <select id="candExp">
+                  <option value="Fresher">Fresher (0-1 Year)</option>
+                  <option value="1-3 Years">1 - 3 Years</option>
+                  <option value="3-5 Years">3 - 5 Years</option>
+                  <option value="5+ Years">5+ Years (Senior / Management)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="candCity">Current City &amp; Qualifications</label>
+              <input type="text" id="candCity" placeholder="e.g. Jamnagar, B.Com / Diploma Mechanical" />
+            </div>
+            <button type="submit" class="btn btn-red" style="width:100%;">Connect &amp; Share Resume on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTACT US -->
+  <section id="contact" class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Let's Connect</span>
+        <h2>Contact Bright Venture Consultancy</h2>
+        <p>For recruitment requirements, manpower support, business partnerships or job opportunities, contact our team.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Bright Venture Consultancy</h3>
+          <p class="contact-tagline">Right People. Right Opportunities. Better Future.</p>
+
+          <div class="contact-item">
+            <div>
+              <small>Phone / WhatsApp</small>
+              <strong id="phoneText">+91 70166 19674</strong>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('+91 70166 19674', 'Phone number copied!')">Copy</button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <small>Business Email</small>
+              <strong id="emailText">Brightventuresjk@gmail.com</strong>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('Brightventuresjk@gmail.com', 'Email address copied!')">Copy</button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <small>Location &amp; Coverage</small>
+              <strong>Jamnagar, Gujarat, India (Serving Pan India)</strong>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/brightventure/" target="_blank" rel="noopener" class="social-pill">in LinkedIn: Bright Venture</a>
+            <a href="https://www.instagram.com/itsbrightventure/" target="_blank" rel="noopener" class="social-pill">📷 @itsbrightventure</a>
+          </div>
+
+          <a href="https://wa.me/917016619674?text=Hello%20Bright%20Venture%20Consultancy,%20I%20have%20an%20enquiry." target="_blank" rel="noopener" class="btn whatsapp-btn">
+            💬 WhatsApp Us Now
+          </a>
+        </div>
+
+        <div class="enquiry-card">
+          <h3 style="margin-bottom: 8px;">Business &amp; General Enquiries</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 20px;">
+            Send us a message for staffing partnerships, bulk hiring, or career assistance.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cntName">Your Name *</label>
+                <input type="text" id="cntName" required placeholder="Enter your name" />
+              </div>
+              <div class="form-group">
+                <label for="cntPhone">Phone / Email *</label>
+                <input type="text" id="cntPhone" required placeholder="Phone number or email" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cntType">Enquiry Type</label>
+              <select id="cntType">
+                <option value="Employer - Hiring / Manpower">Employer - Hiring / Manpower Requirement</option>
+                <option value="Candidate - Job Opportunity">Candidate - Job Opportunity (Free Service)</option>
+                <option value="Career & Resume Solutions">Career &amp; Resume / Training Solutions</option>
+                <option value="Business Partnership">Business Partnership</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cntMessage">Message *</label>
+              <textarea id="cntMessage" rows="4" required placeholder="How can Bright Venture Consultancy assist you?"></textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">Send via Email</button>
+              <button type="button" id="contactWhatsappBtn" class="btn btn-outline-navy">Send via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4 style="font-size: 1.2rem; margin-bottom: 4px;">BRIGHT <span style="color:#E53E3E;">VENTURE</span> CONSULTANCY</h4>
+          <small style="color:#90CDF4; font-weight:600;">Placement | Recruitment | Training</small>
+          <p>
+            Human Resource &amp; Recruitment Consultancy based in Jamnagar, Gujarat, delivering reliable staffing, manpower and career solutions across India.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="jobs.html">Current Openings</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#industries">Industries We Serve</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="#employers">For Employers</a></li>
+            <li><a href="#candidates">For Candidates</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="https://www.linkedin.com/in/brightventure/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <ul>
+            <li>📍 Jamnagar, Gujarat, India</li>
+            <li>📞 <a href="tel:+917016619674">+91 70166 19674</a></li>
+            <li>✉️ <a href="mailto:Brightventuresjk@gmail.com">Brightventuresjk@gmail.com</a></li>
+            <li>📷 Instagram: @itsbrightventure</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Bright Venture Consultancy. All Rights Reserved.</span>
+        <span>Right People. Right Opportunities. Better Future.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Copy/Action Toast -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="vacancies.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function copyText(text, message) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(message);
+      }
+    }
+
+    // ===== LIVE VACANCIES (Displays max 6 on homepage, links remainder to jobs.html) =====
+    bvGetJobs().then(jobs => {
+      const grid = document.getElementById('jobsGrid');
+      const btn = document.getElementById('viewAllBtn');
+      if (!jobs.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:30px 0;">No openings listed right now. Send us your profile below and we will contact you as soon as a matching role opens.</p>';
+        btn.parentElement.style.display = 'none';
+        return;
+      }
+      // Slice array to show exactly first 6 openings on homepage
+      grid.innerHTML = jobs.slice(0, 6).map(bvJobCardHTML).join('');
+      btn.textContent = jobs.length > 6 ? 'View All ' + jobs.length + ' Openings →' : 'View All Openings →';
+    });
+
+    // Employer Form -> WhatsApp
+    document.getElementById('employerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const company = document.getElementById('empCompany').value.trim();
+      const contact = document.getElementById('empContact').value.trim();
+      const role = document.getElementById('empRole').value.trim();
+      const count = document.getElementById('empCount').value.trim() || 'Not specified';
+      const details = document.getElementById('empLocation').value.trim() || 'Not specified';
+
+      const msg = `*Employer Hiring Requirement - Bright Venture*%0A` +
+                  `Company: ${encodeURIComponent(company)}%0A` +
+                  `Contact: ${encodeURIComponent(contact)}%0A` +
+                  `Role: ${encodeURIComponent(role)}%0A` +
+                  `Vacancies: ${encodeURIComponent(count)}%0A` +
+                  `Location/Details: ${encodeURIComponent(details)}`;
+
+      window.open(`https://wa.me/917016619674?text=${msg}`, '_blank');
+      showToast('Opening WhatsApp with your hiring requirement...');
+    });
+
+    // Candidate Form -> WhatsApp
+    document.getElementById('candidateForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('candName').value.trim();
+      const phone = document.getElementById('candPhone').value.trim();
+      const skill = document.getElementById('candSkill').value.trim();
+      const exp = document.getElementById('candExp').value;
+      const city = document.getElementById('candCity').value.trim() || 'Not specified';
+
+      const msg = `*Candidate Job Application (Free Placement) - Bright Venture*%0A` +
+                  `Name: ${encodeURIComponent(name)}%0A` +
+                  `Mobile: ${encodeURIComponent(phone)}%0A` +
+                  `Applied Role/Industry: ${encodeURIComponent(skill)}%0A` +
+                  `Experience: ${encodeURIComponent(exp)}%0A` +
+                  `City & Qualification: ${encodeURIComponent(city)}%0A` +
+                  `(I will attach my resume next)`;
+
+      window.open(`https://wa.me/917016619674?text=${msg}`, '_blank');
+      showToast('Opening WhatsApp to share your profile...');
+    });
+
+    // Contact Form -> Email or WhatsApp
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cntName').value.trim();
+      const phone = document.getElementById('cntPhone').value.trim();
+      const type = document.getElementById('cntType').value;
+      const message = document.getElementById('cntMessage').value.trim();
+
+      const subject = encodeURIComponent(`Website Enquiry: ${type} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nContact: ${phone}\nEnquiry Type: ${type}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:Brightventuresjk@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening your email client...');
+    });
+
+    document.getElementById('contactWhatsappBtn').addEventListener('click', function() {
+      const name = document.getElementById('cntName').value.trim() || 'Visitor';
+      const phone = document.getElementById('cntPhone').value.trim() || '-';
+      const type = document.getElementById('cntType').value;
+      const message = document.getElementById('cntMessage').value.trim() || 'Hello, I would like to enquire about your consultancy services.';
+
+      const msg = `*Website Enquiry - Bright Venture*%0A` +
+                  `Name: ${encodeURIComponent(name)}%0A` +
+                  `Contact: ${encodeURIComponent(phone)}%0A` +
+                  `Type: ${encodeURIComponent(type)}%0A` +
+                  `Message: ${encodeURIComponent(message)}`;
+
+      window.open(`https://wa.me/917016619674?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
