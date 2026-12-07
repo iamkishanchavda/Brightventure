@@ -3,7 +3,7 @@
 // ==========================================
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 const VACANCY_SHEET_ID = '1jDd4EfSKluTmIKxbb68LQYzCje1gQZ3bdjs_MTWwR6k';
-const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
+const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/e/2PACX-1vRBYDd_ZUJlpRroau_RRPfvIJKqnuw7TlWIOTew-t6H_a_WKYQXkhP8NNSDtu1l9dyMXVWuLTvXeFJy/pub?output=csv`;
 
 // ==========================================
 // FUNCTIONS REQUIRED BY jobs.html & index.html
