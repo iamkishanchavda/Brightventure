@@ -1,65 +1,97 @@
+// ==========================================
+// CONFIGURATION
+// ==========================================
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 const VACANCY_SHEET_ID = '1jDd4EfSKluTmIKxbb68LQYzCje1gQZ3bdjs_MTWwR6k';
 const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv`;
 
-document.addEventListener("DOMContentLoaded", function () {
-  const grid = document.getElementById('jobsGrid');
-  const countEl = document.getElementById('resultCount');
-  const searchEl = document.getElementById('jobSearch');
-  const catEl = document.getElementById('jobCategory');
-
-  if (!grid) return;
-
-  fetch(VACANCY_CSV_URL)
-    .then(res => res.text())
-    .then(csv => {
-      const jobs = parseSimpleCSV(csv);
-      if (!jobs.length) {
-        countEl.textContent = "No open positions found.";
-        grid.innerHTML = "<p>Please check back later.</p>";
-        return;
-      }
-      
-      countEl.textContent = `Showing ${jobs.length} openings`;
-      grid.innerHTML = jobs.map(j => `
-        <div class="job-card">
-          <div>
-            <h3>${j.title || 'Open Position'}</h3>
-            <div class="job-meta">
-              <span>📍 ${j.location || 'Jamnagar'}</span> | 
-              <span>💼 ${j.experience || 'Flexible'}</span>
-            </div>
-            <p class="job-desc">${j.description || ''}</p>
-          </div>
-          <div>
-            <p style="font-weight:700; color:#102A43; margin-bottom:10px;">💰 ${j.salary || 'As per standards'}</p>
-            <a href="apply.html?position=${encodeURIComponent(j.title || '')}" class="btn-apply" style="display:block;">Apply Now</a>
-          </div>
-        </div>
-      `).join('');
+// ==========================================
+// FUNCTIONS REQUIRED BY jobs.html
+// ==========================================
+function bvGetJobs() {
+  return fetch(VACANCY_CSV_URL)
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to fetch CSV");
+      return res.text();
     })
+    .then(csv => parseCSV(csv))
     .catch(err => {
-      console.error(err);
-      countEl.textContent = "Unable to load openings.";
-      grid.innerHTML = "<p>Please ensure your Vacancy Google Sheet is set to 'Anyone with the link can view'.</p>";
+      console.error("Error loading vacancies:", err);
+      return [];
     });
-});
+}
 
-function parseSimpleCSV(text) {
+function bvFormatSalary(salary) {
+  if (!salary) return "As per industry standards";
+  return salary;
+}
+
+function bvJobCardHTML(job) {
+  const title = job["Job Title"] || job.Title || job.Position || "Open Position";
+  const category = job.Category || job.Department || "General";
+  const location = job.Location || "Jamnagar / Gujarat";
+  const experience = job.Experience || "Flexible";
+  const salary = bvFormatSalary(job.Salary);
+  const description = job.Description || "";
+  const activeStatus = (job.Active || "Yes").trim();
+
+  if (activeStatus.toLowerCase() !== "yes") return "";
+
+  return `
+    <div class="job-card" data-category="${category}">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 style="margin:0;">${title}</h3>
+          <span style="background:rgba(36,116,197,0.12); color:#2474C5; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700;">${category}</span>
+        </div>
+        <div style="font-size:0.85rem; color:#52606D; margin-bottom:10px;">
+          <span>📍 ${location}</span> &nbsp;|&nbsp; <span>💼 ${experience}</span>
+        </div>
+        <p style="font-size:0.9rem; color:#1F2933; margin-bottom:15px;">${description}</p>
+      </div>
+      <div>
+        <p style="font-weight:700; color:#102A43; margin-bottom:10px; font-size:0.9rem;">💰 ${salary}</p>
+        <a href="apply.html?position=${encodeURIComponent(title)}" class="btn-apply" style="display:block; text-align:center; background:#2474C5; color:#fff; padding:10px; border-radius:8px; font-weight:600; text-decoration:none;">Apply Now</a>
+      </div>
+    </div>
+  `;
+}
+
+// Simple robust CSV parser
+function parseCSV(text) {
   const lines = text.split("\n");
   if (lines.length < 2) return [];
   
-  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  const headers = parseCSVLine(lines[0]);
   const results = [];
 
   for (let i = 1; i < lines.length; i++) {
     if (!lines[i].trim()) continue;
-    const current = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+    const current = parseCSVLine(lines[i]);
     const obj = {};
     headers.forEach((h, index) => {
-      obj[h.toLowerCase().replace(/\s+/g, '')] = current[index] ? current[index].trim().replace(/^"|"$/g, '') : '';
+      obj[h.trim()] = current[index] ? current[index].trim().replace(/^"|"$/g, '') : '';
     });
     results.push(obj);
   }
   return results;
+}
+
+function parseCSVLine(line) {
+  const values = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === ',' && !inQuotes) {
+      values.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  values.push(current);
+  return values.map(v => v.trim().replace(/^"|"$/g, ''));
 }
