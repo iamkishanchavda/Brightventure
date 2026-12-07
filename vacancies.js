@@ -6,33 +6,60 @@ const VACANCY_SHEET_ID = '1HNj64bIiynPF1rqHbstLvR3HcJiMfeIm';
 const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv`;
 
 // ==========================================
-// FETCH AND RENDER VACANCIES
+// FUNCTIONS REQUIRED BY jobs.html
 // ==========================================
-document.addEventListener("DOMContentLoaded", function () {
-  const jobContainer = document.getElementById("job-listings-container") || document.getElementById("vacancies-list");
-  
-  if (jobContainer) {
-    fetch(VACANCY_CSV_URL)
-      .then(response => {
-        if (!response.ok) throw new Error("Network response was not ok");
-        return response.text();
-      })
-      .then(csvText => {
-        const rows = parseCSV(csvText);
-        renderJobs(rows, jobContainer);
-      })
-      .catch(err => {
-        console.error("Error loading vacancies:", err);
-        jobContainer.innerHTML = "<p style='color: red; padding: 20px;'>Unable to load current job openings. Please ensure your Vacancy Google Sheet is set to 'Anyone with the link can view'.</p>";
-      });
-  }
+function bvGetJobs() {
+  return fetch(VACANCY_CSV_URL)
+    .then(response => {
+      if (!response.ok) throw new Error("Failed to fetch job listings CSV");
+      return response.text();
+    })
+    .then(csvText => parseCSV(csvText))
+    .catch(err => {
+      console.error("Error loading vacancies:", err);
+      return [];
+    });
+}
 
-  const applyForm = document.getElementById("applyForm") || document.getElementById("application-form");
-  if (applyForm) {
-    applyForm.addEventListener("submit", handleFormSubmit);
-  }
-});
+function bvFormatSalary(salary) {
+  if (!salary) return "As per industry standards";
+  return salary;
+}
 
+function bvJobCardHTML(job) {
+  // Only render if Active status is 'Yes' (case-insensitive)
+  const activeStatus = (job.Active || job.active || "Yes").trim();
+  if (activeStatus.toLowerCase() !== "yes") return "";
+
+  const title = job["Job Title"] || job.JobTitle || job.Position || job.Title || "Open Position";
+  const department = job.Category || job.Department || "General";
+  const location = job.Location || "Jamnagar / Gujarat";
+  const experience = job.Experience || "Not specified";
+  const salary = bvFormatSalary(job.Salary);
+  const description = job.Description || "Exciting opportunity at Bright Venture Consultancy.";
+
+  return `
+    <div class="job-card" data-category="${department}">
+      <div>
+        <div class="job-top">
+          <h3>${title}</h3>
+          <span class="job-badge">${department}</span>
+        </div>
+        <div class="job-meta">
+          <span>📍 ${location}</span>
+          <span>⏳ ${experience}</span>
+          <span class="job-salary">💰 ${salary}</span>
+        </div>
+        <p class="job-desc">${description}</p>
+      </div>
+      <a href="apply.html?position=${encodeURIComponent(title)}" class="btn-apply">Apply Now</a>
+    </div>
+  `;
+}
+
+// ==========================================
+// ROBUST CSV PARSER (Handles Quotes & Commas)
+// ==========================================
 function parseCSV(text) {
   const lines = text.split("\n");
   const result = [];
@@ -45,52 +72,49 @@ function parseCSV(text) {
     const currentLine = parseCSVLine(lines[i]);
     const obj = {};
     for (let j = 0; j < headers.length; j++) {
-      const key = headers[j] ? headers[j].trim().replace(/^"|"$/g, '') : `col_${j}`;
-      obj[key] = currentLine[j] ? currentLine[j].trim().replace(/^"|"$/g, '') : "";
+      const key = headers[j] ? headers[j].trim() : `col_${j}`;
+      obj[key] = currentLine[j] ? currentLine[j].trim() : "";
     }
     result.push(obj);
   }
   return result;
 }
 
-function parseCSVLine(text) {
-  const re = /(?!\s*$)\s*(?:'([^']*(?:\\.[^']*)*)'|"([^"]*(?:\\.[^"]*)*)"|([^,\s*][^,]*))\s*(?:,\s*|$)/g;
-  const result = [];
-  let match;
-  while ((match = re.exec(text)) !== null) {
-    result.push(match[1] || match[2] || match[3] || "");
+function parseCSVLine(line) {
+  const values = [];
+  let current = '';
+  let inQuotes = false;
+  
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    
+    if (char === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++; // Skip escaped quote
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (char === ',' && !inQuotes) {
+      values.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
   }
-  return result;
+  values.push(current);
+  return values.map(val => val.replace(/^"|"$/g, '').trim());
 }
 
-function renderJobs(jobs, container) {
-  if (!jobs.length) {
-    container.innerHTML = "<p>No open positions found at this time.</p>";
-    return;
+// ==========================================
+// HANDLE APPLICATION FORM SUBMISSION
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+  const applyForm = document.getElementById("applyForm") || document.getElementById("application-form");
+  if (applyForm) {
+    applyForm.addEventListener("submit", handleFormSubmit);
   }
-
-  let html = "";
-  jobs.forEach(job => {
-    // Matches common column headers case-insensitively
-    const title = job.Position || job.Title || job.JobTitle || job.position || job.title || "Open Position";
-    const department = job.Department || job.department || "General";
-    const location = job.Location || job.location || "Jamnagar / Gujarat";
-    const experience = job.Experience || job.experience || "Not specified";
-    const salary = job.Salary || job.salary || "As per industry standards";
-    const description = job.Description || job.description || "Exciting opportunity at Bright Venture Consultancy.";
-
-    html += `
-      <div class="job-card" style="background:#fff; border: 1px solid #e2e8f0; padding: 24px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-        <h3 style="margin-top:0; color:#1e293b;">${title}</h3>
-        <p style="color: #64748b; margin-bottom: 8px;"><strong>Department:</strong> ${department} &nbsp;|&nbsp; <strong>Location:</strong> ${location}</p>
-        <p style="color: #64748b; margin-bottom: 8px;"><strong>Experience:</strong> ${experience} &nbsp;|&nbsp; <strong>Salary:</strong> ${salary}</p>
-        <p style="color: #334155; margin: 12px 0;">${description}</p>
-        <a href="apply.html?position=${encodeURIComponent(title)}" class="apply-btn" style="display:inline-block; background:#2563eb; color:#fff; padding:10px 20px; text-decoration:none; border-radius:6px; font-weight:500; margin-top:8px;">Apply Now</a>
-      </div>
-    `;
-  });
-  container.innerHTML = html;
-}
+});
 
 function handleFormSubmit(e) {
   e.preventDefault();
@@ -150,3 +174,8 @@ function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType, su
       }
     });
 }
+```[cite: 3, 5]
+
+### Final Step:
+1. Save and commit your updated `vacancies.js` file to GitHub.
+2. Open your live website in an **Incognito / Private Window** (or press `Ctrl + Shift + R`) to bypass cached browser memory. Your job listings will now populate cleanly right out of your Google Sheet!
