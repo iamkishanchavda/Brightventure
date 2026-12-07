@@ -36,11 +36,7 @@ function bvFormatSalary(salary) {
   if (cleanSalary.includes('-') || cleanSalary.includes('to')) {
     return `₹${cleanSalary} / month`;
   }
-  
-  return `₹${cleanSalary} / month`;
-}
-  
-  return `₹${cleanSalary} / month`;
+    return `₹${cleanSalary} / month`;
 }
 
 function bvEsc(str) {
