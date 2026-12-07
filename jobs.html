@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Current Job Openings | Bright Venture Consultancy</title>
   <meta name="description" content="Browse all current job openings from Bright Venture Consultancy across Jamnagar, Gujarat and Pan-India. Free job placement for candidates." />
-  <meta name="keywords" content="Bright Venture Consultancy, Recruitment, Staffing, Manpower Solutions, Jamnagar HR Consultancy, Pan India Placement, Career Solutions, Current Openings" />
-
+  
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +17,6 @@
       --navy-dark: #091B2C;
       --corp-blue: #2474C5;
       --brand-red: #C4161C;
-      --brand-red-dark: #9B0F14;
       --white: #FFFFFF;
       --light-grey: #F4F6F8;
       --border-grey: #DCE3EA;
@@ -93,14 +91,6 @@
       flex-wrap: wrap;
     }
 
-    .top-bar a {
-      transition: color 0.3s var(--smooth);
-    }
-
-    .top-bar a:hover {
-      color: var(--white);
-    }
-
     .badge-india {
       background: rgba(36, 116, 197, 0.25);
       border: 1px solid rgba(144, 205, 244, 0.35);
@@ -116,8 +106,7 @@
       top: 0;
       z-index: 1000;
       background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(220, 227, 234, 0.75);
       box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
     }
@@ -130,18 +119,6 @@
       gap: 12px;
     }
 
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      transition: transform 0.35s var(--smooth);
-    }
-
-    .logo-wrap:hover {
-      transform: scale(1.02);
-    }
-
     nav ul {
       display: flex;
       align-items: center;
@@ -152,60 +129,15 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--navy);
-      transition: color 0.3s var(--smooth), transform 0.3s var(--smooth);
-      position: relative;
+      transition: color 0.3s ease;
       padding: 5px 2px;
-      white-space: nowrap;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--brand-red);
-      transition: width 0.32s var(--smooth);
     }
 
     nav a:hover, nav a.active {
       color: var(--corp-blue);
-      transform: translateY(-1px);
     }
 
-    nav a:hover::after, nav a.active::after {
-      width: 100%;
-    }
-
-    nav a.nav-openings-pill {
-      background: rgba(36, 116, 197, 0.12);
-      border: 1px solid rgba(36, 116, 197, 0.32);
-      color: var(--corp-blue);
-      padding: 6px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-
-    nav a.nav-openings-pill:hover {
-      background: rgba(36, 116, 197, 0.22);
-      transform: translateY(-2px);
-    }
-
-    nav a.nav-openings-pill::after {
-      display: none;
-    }
-
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .btn, .copy-btn, .mobile-toggle {
-      position: relative;
-      overflow: hidden;
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -215,508 +147,112 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      backdrop-filter: blur(14px) saturate(180%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 20px rgba(16, 42, 67, 0.15);
-      transition: transform 0.35s var(--smooth), box-shadow 0.35s var(--smooth), background 0.35s var(--smooth), border-color 0.35s var(--smooth);
-      text-align: center;
-    }
-
-    .btn::before, .copy-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: skewX(-24deg);
-      transition: left 0.65s var(--smooth);
-      pointer-events: none;
-    }
-
-    .btn:hover::before, .copy-btn:hover::before {
-      left: 145%;
-    }
-
-    .btn:hover, .copy-btn:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.78), 0 12px 28px rgba(16, 42, 67, 0.24);
-    }
-
-    .btn:active {
-      transform: translateY(0) scale(0.99);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, rgba(36, 116, 197, 0.85), rgba(20, 74, 138, 0.9));
+      background: var(--corp-blue);
       color: var(--white);
-      border-color: rgba(144, 205, 244, 0.55);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, rgba(36, 116, 197, 0.98), rgba(16, 42, 67, 0.96));
-    }
-
-    .btn-outline-navy {
-      border-color: rgba(16, 42, 67, 0.35);
-      color: var(--navy);
-      background: rgba(16, 42, 67, 0.08);
-    }
-
-    .btn-outline-navy:hover {
-      background: rgba(16, 42, 67, 0.88);
-      color: var(--white);
+      background: #1d5f9e;
     }
 
     .mobile-toggle {
       display: none;
-      background: rgba(16, 42, 67, 0.08);
-      border: 1px solid rgba(16, 42, 67, 0.22);
+      background: transparent;
+      border: 1px solid var(--border-grey);
       padding: 8px 12px;
-      color: var(--navy);
       font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
-    section {
-      padding: 78px 0;
-      position: relative;
-    }
-
-    .bg-light {
-      background: radial-gradient(circle at 15% 15%, rgba(36, 116, 197, 0.09) 0%, transparent 45%),
-                  radial-gradient(circle at 85% 85%, rgba(196, 22, 28, 0.07) 0%, transparent 45%),
-                  var(--light-grey);
-    }
-
-    .section-kicker {
-      display: inline-block;
-      color: var(--brand-red);
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 8px;
-    }
-
-    .jobs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-    }
-
-    .job-card {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px) saturate(165%);
-      -webkit-backdrop-filter: blur(14px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-top: 4px solid var(--corp-blue);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-color 0.38s var(--smooth), background 0.38s var(--smooth);
-    }
-
-    .job-card:hover {
-      transform: translateY(-7px);
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 18px 40px rgba(36, 116, 197, 0.16);
-      border-top-color: var(--brand-red);
-    }
-
-    .job-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .job-badge {
-      background: rgba(36, 116, 197, 0.12);
-      color: var(--corp-blue);
-      border: 1px solid rgba(36, 116, 197, 0.25);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .job-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .job-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .job-desc {
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .job-salary { color: var(--navy); font-weight: 700; }
-
-    .btn-apply {
-      background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96));
+    .page-banner {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: var(--white);
-      border: 1px solid rgba(144, 205, 244, 0.65);
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
+      padding: 54px 0 46px;
+      text-align: center;
     }
-
-    .btn-apply:hover {
-      background: linear-gradient(135deg, #2474C5, #102A43);
-    }
-
-    footer {
-      background: var(--navy-dark);
-      color: #CBD2D9;
-      padding: 52px 0 24px;
-      border-top: 4px solid var(--brand-red);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
-      gap: 32px;
-      padding-bottom: 34px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .footer-brand p {
-      font-size: 0.9rem;
-      color: #9FB3C8;
-      margin-top: 12px;
-    }
-
-    footer h4 {
-      color: var(--white);
-      font-size: 1rem;
-      margin-bottom: 14px;
-    }
-
-    footer ul li {
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-
-    footer ul a {
-      transition: color 0.25s ease, padding-left 0.25s ease;
-    }
-
-    footer ul a:hover {
-      color: var(--white);
-      padding-left: 4px;
-    }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: #829AB1;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: rgba(16, 42, 67, 0.92);
-      backdrop-filter: blur(12px);
-      color: var(--white);
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-left: 4px solid #25D366;
-      box-shadow: var(--shadow-md);
-      font-size: 0.9rem;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.3s var(--smooth);
-      z-index: 2000;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 1060px) {
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      nav ul {
-        display: none;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(16px);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-        gap: 14px;
-        border-bottom: 1px solid var(--border-grey);
-        box-shadow: var(--shadow-md);
-      }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
-      .nav-cta {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .footer-grid,
-      .jobs-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 56px 0;
-      }
-    }
-
-    /* ===== Jobs page additions ===== */
-    .page-banner { background: linear-gradient(135deg, var(--navy-dark), var(--navy), #163E68); color: var(--white); padding: 54px 0 46px; text-align: center; }
-    .page-banner h1 { color: var(--white); font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 10px; }
+    
+    .page-banner h1 { color: var(--white); font-size: 2.2rem; margin-bottom: 10px; }
     .page-banner p { color: #CBD5E0; max-width: 680px; margin: 0 auto; }
-    .page-banner .section-kicker { color: #FC8181; }
-    .jobs-section { padding: 46px 0 78px; }
+    
+    .jobs-section { padding: 46px 0 78px; background: var(--light-grey); }
     .filter-bar { display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-bottom: 14px; }
-    .filter-bar input, .filter-bar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-grey); border-radius: 10px; font-family: inherit; font-size: 0.95rem; background: var(--white); }
-    .filter-bar input:focus, .filter-bar select:focus { outline: none; border-color: var(--corp-blue); box-shadow: 0 0 0 3px rgba(36,116,197,0.16); }
-    .result-count { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
-    .no-results { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 0; }
-    .load-more-wrap { text-align: center; margin-top: 34px; }
-    .back-link { display: inline-block; margin-bottom: 18px; color: var(--corp-blue); font-weight: 600; font-size: 0.92rem; }
+    .filter-bar input, .filter-bar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-grey); border-radius: 10px; font-size: 0.95rem; background: var(--white); }
+    
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+    .job-card { background: var(--white); border: 1px solid var(--border-grey); border-top: 4px solid var(--corp-blue); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .job-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .job-meta { display: flex; flex-wrap: gap; gap: 10px 14px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+    .job-desc { font-size: 0.9rem; color: var(--text-main); margin-bottom: 15px; }
+    .btn-apply { background: var(--corp-blue); color: var(--white); text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; }
 
-    @media (max-width: 700px) { .filter-bar { grid-template-columns: 1fr; } }
+    footer { background: var(--navy-dark); color: #CBD2D9; padding: 40px 0 20px; margin-top: 60px; }
+    .footer-bottom { text-align: center; font-size: 0.85rem; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: var(--shadow-md); }
+      nav ul.open { display: flex; }
+      .mobile-toggle { display: block; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Info Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-left">
-        <span class="badge-india">Serving Across India</span>
-        <span>📍 Jamnagar, Gujarat, India</span>
-      </div>
-      <div class="top-bar-right">
-        <a href="tel:+917016619674">📞 +91 70166 19674</a>
-        <a href="mailto:Brightventuresjk@gmail.com">✉️ Brightventuresjk@gmail.com</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header & Navigation -->
   <header>
     <div class="container nav-inner">
-      <a href="index.html#home" class="logo-wrap" aria-label="Bright Venture Consultancy Home">
-        <svg width="200" height="56" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bright Venture Logo">
-          <defs>
-            <linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0A2540"/>
-              <stop offset="52%" stop-color="#102A43"/>
-              <stop offset="78%" stop-color="#C4161C"/>
-              <stop offset="100%" stop-color="#E11D24"/>
-            </linearGradient>
-          </defs>
-          <path d="M98 10 H144 C160 10 170 17 170 28 C170 36 164 41 157 43 C166 46 173 53 173 63 C173 75 162 84 145 84 H98 V10 Z M117 24 V38 H141 C148 38 152 35 152 31 C152 26 148 24 141 24 H117 Z M117 51 V70 H144 C151 70 155 66 155 60 C155 55 151 51 144 51 H117 Z" fill="#102A43" transform="translate(-52,-4) scale(0.68)"/>
-          <path d="M168 12 H190 L208 55 L227 12 H247 L216 82 H198 L168 12 Z" fill="#C4161C" transform="translate(-52,-4) scale(0.68)"/>
-          <path d="M22 44 C10 56 32 68 78 52 C104 42 124 24 134 8 L140 12 C126 36 98 56 64 64 C28 72 6 60 22 44 Z" fill="url(#swooshGrad)"/>
-          <polygon points="142,2 145,9 152,9 146,13 148,20 142,16 136,20 138,13 132,9 139,9" fill="#D9161C"/>
-          <text x="164" y="38" font-family="Poppins, sans-serif" font-weight="800" font-size="22" fill="#102A43">BRIGHT <tspan fill="#C4161C">VENTURE</tspan></text>
-          <text x="165" y="54" font-family="Inter, sans-serif" font-weight="700" font-size="8.6" letter-spacing="0.8" fill="#102A43">PLACEMENT | RECRUITMENT | TRAINING</text>
-          <line x1="165" y1="67" x2="180" y2="67" stroke="#102A43" stroke-width="1.4"/>
-          <text x="184" y="70" font-family="Inter, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.3" fill="#102A43">RIGHT PEOPLE. RIGHT OPPORTUNITIES. BETTER FUTURE.</text>
-        </svg>
+      <a href="index.html" class="logo-wrap">
+        <h2>BRIGHT <span style="color:var(--brand-red);">VENTURE</span></h2>
       </a>
-
       <nav>
         <ul id="navMenu">
-          <li><a href="index.html#home">Home</a></li>
-          <li><a href="jobs.html" class="nav-openings-pill" aria-current="page">Current Openings</a></li>
-          <li><a href="index.html#about">About Us</a></li>
-          <li><a href="index.html#services">Our Services</a></li>
-          <li><a href="index.html#industries">Industries</a></li>
-          <li><a href="index.html#employers">For Employers</a></li>
-          <li><a href="index.html#candidates">For Candidates</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html" class="active">Current Openings</a></li>
           <li><a href="index.html#contact">Contact Us</a></li>
         </ul>
       </nav>
-
-      <div class="nav-cta">
-        <a href="index.html#employers" class="btn btn-primary">Hire Talent</a>
-      </div>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
     </div>
   </header>
 
   <div class="page-banner">
     <div class="container">
-      <span class="section-kicker">Hiring Now</span>
       <h1>All Current Job Openings</h1>
-      <p>Active opportunities across Rajkot, Jamnagar and Pan-India. Job placement is 100% free for candidates.</p>
+      <p>Active opportunities across Rajkot, Jamnagar and Pan-India. Placement is 100% free for candidates.</p>
     </div>
   </div>
 
-  <section class="bg-light jobs-section">
+  <section class="jobs-section">
     <div class="container">
-      <a href="index.html" class="back-link">← Back to Home</a>
+      <a href="index.html" style="color:var(--corp-blue); font-weight:600; display:inline-block; margin-bottom:18px;">← Back to Home</a>
       <div class="filter-bar">
-        <input type="search" id="jobSearch" placeholder="Search by job title, city, category or salary..." aria-label="Search jobs" />
-        <select id="jobCategory" aria-label="Filter by category"><option value="">All Categories</option></select>
+        <input type="search" id="jobSearch" placeholder="Search by job title, city, or category..." />
+        <select id="jobCategory"><option value="">All Categories</option></select>
       </div>
-      <div class="result-count" id="resultCount">Loading openings...</div>
-      <div class="jobs-grid" id="jobsGrid" aria-live="polite"></div>
-      <div class="load-more-wrap"><button type="button" class="btn btn-outline-navy" id="loadMoreBtn" style="display:none;">Load More Jobs</button></div>
+      <div id="resultCount" style="margin-bottom:20px; color:var(--text-muted);">Loading openings...</div>
+      <div class="jobs-grid" id="jobsGrid"></div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h4 style="font-size: 1.2rem; margin-bottom: 4px;">BRIGHT <span style="color:#E53E3E;">VENTURE</span> CONSULTANCY</h4>
-          <small style="color:#90CDF4; font-weight:600;">Placement | Recruitment | Training</small>
-          <p>
-            Human Resource &amp; Recruitment Consultancy based in Jamnagar, Gujarat, delivering reliable staffing, manpower and career solutions across India.
-          </p>
-        </div>
-
-        <div>
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="index.html#home">Home</a></li>
-            <li><a href="jobs.html">Current Openings</a></li>
-            <li><a href="index.html#about">About Us</a></li>
-            <li><a href="index.html#services">Our Services</a></li>
-            <li><a href="index.html#industries">Industries We Serve</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Portals</h4>
-          <ul>
-            <li><a href="index.html#employers">For Employers</a></li>
-            <li><a href="index.html#candidates">For Candidates</a></li>
-            <li><a href="index.html#contact">Contact Us</a></li>
-            <li><a href="https://www.linkedin.com/in/brightventure/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Contact Details</h4>
-          <ul>
-            <li>📍 Jamnagar, Gujarat, India</li>
-            <li>📞 <a href="tel:+917016619674">+91 70166 19674</a></li>
-            <li>✉️ <a href="mailto:Brightventuresjk@gmail.com">Brightventuresjk@gmail.com</a></li>
-            <li>📷 Instagram: @itsbrightventure</li>
-          </ul>
-        </div>
-      </div>
-
       <div class="footer-bottom">
-        <span>© <span id="year"></span> Bright Venture Consultancy. All Rights Reserved.</span>
-        <span>Right People. Right Opportunities. Better Future.</span>
+        <p>© <span id="year"></span> Bright Venture Consultancy. All Rights Reserved.</p>
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
-
+  <!-- Include your frontend JS file -->
   <script src="vacancies.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
     const mobileToggle = document.getElementById('mobileToggle');
     const navMenu = document.getElementById('navMenu');
     mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-    navMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navMenu.classList.remove('open')));
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
-    }
-
-    const PAGE_SIZE = 18;
-    let allJobs = [], filtered = [], shown = 0;
-    const grid = document.getElementById('jobsGrid');
-    const countEl = document.getElementById('resultCount');
-    const moreBtn = document.getElementById('loadMoreBtn');
-    const searchEl = document.getElementById('jobSearch');
-    const catEl = document.getElementById('jobCategory');
-
-    function renderMore(reset) {
-      if (reset) { grid.innerHTML = ''; shown = 0; }
-      const next = filtered.slice(shown, shown + PAGE_SIZE);
-      grid.insertAdjacentHTML('beforeend', next.map(bvJobCardHTML).join(''));
-      shown += next.length;
-      if (!filtered.length) {
-        grid.innerHTML = '<p class="no-results">No jobs match your search. Try different words, or send us your profile from the Home page and we will match you.</p>';
-      }
-      countEl.textContent = filtered.length ? 'Showing ' + shown + ' of ' + filtered.length + ' openings' : '0 openings found';
-      moreBtn.style.display = shown < filtered.length ? 'inline-flex' : 'none';
-    }
-
-    function applyFilters() {
-      const q = searchEl.value.trim().toLowerCase();
-      const cat = catEl.value;
-      filtered = allJobs.filter(j =>
-        (!cat || j.category === cat) &&
-        (!q || [j.title, j.category, j.location, j.salary, bvFormatSalary(j.salary), j.description, j.experience].join(' ').toLowerCase().includes(q)));
-      renderMore(true);
-    }
-
-    searchEl.addEventListener('input', applyFilters);
-    catEl.addEventListener('change', applyFilters);
-    moreBtn.addEventListener('click', () => renderMore(false));
-
-    bvGetJobs().then(jobs => {
-      allJobs = jobs;
-      [...new Set(jobs.map(j => j.category).filter(Boolean))].sort().forEach(c => {
-        const o = document.createElement('option'); o.value = c; o.textContent = c; catEl.appendChild(o);
-      });
-      if (!jobs.length) {
-        countEl.textContent = '';
-        grid.innerHTML = '<p class="no-results">No openings listed right now. Please check back soon or send us your profile from the Home page.</p>';
-        return;
-      }
-      applyFilters();
-    });
   </script>
 </body>
 </html>
