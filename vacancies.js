@@ -1,10 +1,7 @@
 // ==========================================
 // CONFIGURATION
 // ==========================================
-// Replace this URL with your deployed Google Apps Script Web App URL
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
-
-// Vacancy Google Sheet ID
 const VACANCY_SHEET_ID = '1HNj64bIiynPF1rqHbstLvR3HcJiMfeIm';
 const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv`;
 
@@ -16,30 +13,31 @@ document.addEventListener("DOMContentLoaded", function () {
   
   if (jobContainer) {
     fetch(VACANCY_CSV_URL)
-      .then(response => response.text())
+      .then(response => {
+        if (!response.ok) throw new Error("Network response was not ok");
+        return response.text();
+      })
       .then(csvText => {
         const rows = parseCSV(csvText);
         renderJobs(rows, jobContainer);
       })
       .catch(err => {
         console.error("Error loading vacancies:", err);
-        if (jobContainer) {
-          jobContainer.innerHTML = "<p>Unable to load current job openings at the moment. Please try again later.</p>";
-        }
+        jobContainer.innerHTML = "<p style='color: red; padding: 20px;'>Unable to load current job openings. Please ensure your Vacancy Google Sheet is set to 'Anyone with the link can view'.</p>";
       });
   }
 
-  // Handle Application Form Submission if present on the page
   const applyForm = document.getElementById("applyForm") || document.getElementById("application-form");
   if (applyForm) {
     applyForm.addEventListener("submit", handleFormSubmit);
   }
 });
 
-// Simple CSV parser for Google Sheets CSV output
 function parseCSV(text) {
   const lines = text.split("\n");
   const result = [];
+  if (lines.length < 2) return result;
+  
   const headers = parseCSVLine(lines[0]);
 
   for (let i = 1; i < lines.length; i++) {
@@ -47,7 +45,8 @@ function parseCSV(text) {
     const currentLine = parseCSVLine(lines[i]);
     const obj = {};
     for (let j = 0; j < headers.length; j++) {
-      obj[headers[j].trim()] = currentLine[j] ? currentLine[j].trim() : "";
+      const key = headers[j] ? headers[j].trim().replace(/^"|"$/g, '') : `col_${j}`;
+      obj[key] = currentLine[j] ? currentLine[j].trim().replace(/^"|"$/g, '') : "";
     }
     result.push(obj);
   }
@@ -72,34 +71,29 @@ function renderJobs(jobs, container) {
 
   let html = "";
   jobs.forEach(job => {
-    const title = job.Position || job.Title || job.JobTitle || "Open Position";
-    const department = job.Department || "General";
-    const location = job.Location || "Jamnagar / Gujarat";
-    const experience = job.Experience || "Not specified";
+    // Matches common column headers case-insensitively
+    const title = job.Position || job.Title || job.JobTitle || job.position || job.title || "Open Position";
+    const department = job.Department || job.department || "General";
+    const location = job.Location || job.location || "Jamnagar / Gujarat";
+    const experience = job.Experience || job.experience || "Not specified";
+    const salary = job.Salary || job.salary || "As per industry standards";
+    const description = job.Description || job.description || "Exciting opportunity at Bright Venture Consultancy.";
 
     html += `
-      <div class="job-card" style="border: 1px solid #ddd; padding: 20px; margin-bottom: 15px; border-radius: 8px;">
-        <h3>${title}</h3>
-        <p><strong>Department:</strong> ${department} | <strong>Location:</strong> ${location}</p>
-        <p><strong>Experience:</strong> ${experience}</p>
-        <a href="apply.html?position=${encodeURIComponent(title)}" class="apply-btn" style="display:inline-block; background:#0056b3; color:#fff; padding:8px 16px; text-decoration:none; border-radius:4px; margin-top:10px;">Apply Now</a>
+      <div class="job-card" style="background:#fff; border: 1px solid #e2e8f0; padding: 24px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0; color:#1e293b;">${title}</h3>
+        <p style="color: #64748b; margin-bottom: 8px;"><strong>Department:</strong> ${department} &nbsp;|&nbsp; <strong>Location:</strong> ${location}</p>
+        <p style="color: #64748b; margin-bottom: 8px;"><strong>Experience:</strong> ${experience} &nbsp;|&nbsp; <strong>Salary:</strong> ${salary}</p>
+        <p style="color: #334155; margin: 12px 0;">${description}</p>
+        <a href="apply.html?position=${encodeURIComponent(title)}" class="apply-btn" style="display:inline-block; background:#2563eb; color:#fff; padding:10px 20px; text-decoration:none; border-radius:6px; font-weight:500; margin-top:8px;">Apply Now</a>
       </div>
     `;
   });
   container.innerHTML = html;
 }
 
-// ==========================================
-// HANDLE APPLICATION SUBMISSION & FILE UPLOAD
-// ==========================================
 function handleFormSubmit(e) {
   e.preventDefault();
-
-  if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_")) {
-    alert("Submission endpoint not configured yet. Please verify your Apps Script Web App URL in vacancies.js.");
-    return;
-  }
-
   const form = e.target;
   const submitBtn = form.querySelector("button[type='submit']") || form.querySelector("input[type='submit']");
   if (submitBtn) {
@@ -108,33 +102,23 @@ function handleFormSubmit(e) {
   }
 
   const fileInput = form.querySelector("input[type='file']");
-  
   if (fileInput && fileInput.files[0]) {
     const file = fileInput.files[0];
     const reader = new FileReader();
-    
     reader.onload = function (uploadEvent) {
       const base64String = uploadEvent.target.result.split(",")[1];
-      sendDataToScript(form, base64String, file.name, file.type);
-    };
-    reader.onerror = function (error) {
-      console.error("File reading error:", error);
-      alert("Error reading file. Please try again.");
-      resetButton(submitBtn);
+      sendDataToScript(form, base64String, file.name, file.type, submitBtn);
     };
     reader.readAsDataURL(file);
   } else {
-    sendDataToScript(form, null, null, null);
+    sendDataToScript(form, null, null, null, submitBtn);
   }
 }
 
-function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType) {
+function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType, submitBtn) {
   const formData = new FormData(form);
   const data = {};
-
-  formData.forEach((value, key) => {
-    data[key] = value;
-  });
+  formData.forEach((value, key) => { data[key] = value; });
 
   if (resumeBase64) {
     data.resumeBase64 = resumeBase64;
@@ -145,9 +129,7 @@ function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType) {
   fetch(SCRIPT_URL, {
     method: "POST",
     body: JSON.stringify(data),
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
   })
     .then(response => response.json())
     .then(result => {
@@ -161,14 +143,10 @@ function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType) {
     })
     .catch(error => {
       console.error("Network or script error:", error);
-      alert("An error occurred while submitting your application. Please check your connection and try again.");
-      location.reload();
+      alert("An error occurred while submitting your application.");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
+      }
     });
-}
-
-function resetButton(btn) {
-  if (btn) {
-    btn.disabled = false;
-    btn.textContent = "Submit Application";
-  }
 }
