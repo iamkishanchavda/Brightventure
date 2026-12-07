@@ -1,9 +1,8 @@
-const SHEET_ID = '1ErUf5_Iu1tzxhtCFDtdRyHfnrIrip_puDEW2_79Pzs0';
-const FOLDER_ID = '1qk7HbB6AzR2SyDO0W4YgP4sKC1XnS4jy';
+const SHEET_ID = '1MWMA7Wv80AX2Wmek1vsf2958k8i8oR72';
+const FOLDER_ID = '1H-PTp2Z2PT-4chRndSkUrH4gJKatcSU1';
 
 function doPost(e) {
   try {
-    // Parse incoming JSON data safely
     let data = {};
     if (e.postData && e.postData.contents) {
       data = JSON.parse(e.postData.contents);
@@ -67,8 +66,8 @@ function doGet(e) {
 }
 ```[cite: 5]
 
-### How to apply this updated script:
-1. Open your project on [Google Script Editor](https://script.google.com/).
-2. Replace all the code in your script editor with the code block above.
-3. Click the save icon (`💾`) at the top.
-4. **Important:** Because you changed code, click **Deploy** > **Manage deployments** > edit your existing deployment (or create a **New deployment** as a **Web app** with access set to **"Anyone"**) so that it publishes these updates live[cite: 5].
+### Where to apply this:
+1. Go to [script.google.com](https://script.google.com/) and open your script project.
+2. Replace all the code in your script editor with the code block above[cite: 5].
+3. Click the **Save** (`💾`) icon at the top.
+4. Click **Deploy** > **Manage deployments** > edit your active web app deployment, select **New version**, and click **Deploy** so the updated folder and sheet IDs go live[cite: 5].
