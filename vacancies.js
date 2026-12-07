@@ -39,6 +39,9 @@ function bvFormatSalary(salary) {
   
   return `₹${cleanSalary} / month`;
 }
+  
+  return `₹${cleanSalary} / month`;
+}
 
 function bvEsc(str) {
   if (!str) return '';
