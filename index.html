@@ -71,14 +71,6 @@
       padding: 0 20px;
     }
 
-    .glass-box {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.68);
-      box-shadow: 0 10px 30px rgba(16, 42, 67, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
     .top-bar {
       background: var(--navy-dark);
       color: #CBD2D9;
@@ -549,64 +541,6 @@
       background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 18px 40px rgba(36, 116, 197, 0.16);
       border-top-color: var(--brand-red);
-    }
-
-    .job-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .job-badge {
-      background: rgba(36, 116, 197, 0.12);
-      color: var(--corp-blue);
-      border: 1px solid rgba(36, 116, 197, 0.25);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .job-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .job-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .job-desc {
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .job-salary { color: var(--navy); font-weight: 700; }
-
-    .btn-apply {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96));
-      color: var(--white);
-      border: 1px solid rgba(144, 205, 244, 0.65);
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .btn-apply:hover {
-      background: linear-gradient(135deg, #2474C5, #102A43);
     }
 
     .about-grid {
@@ -1308,7 +1242,7 @@
       <nav>
         <ul id="navMenu">
           <li><a href="#home">Home</a></li>
-          <li><a href="#openings" class="nav-openings-pill">Current Openings</a></li>
+          <li><a href="jobs.html" class="nav-openings-pill">Current Openings</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#services">Our Services</a></li>
           <li><a href="#industries">Industries</a></li>
@@ -1402,7 +1336,7 @@
     </div>
   </section>
 
-  <!-- CURRENT OPENINGS -->
+  <!-- CURRENT OPENINGS (Loads exactly first 6 from Google Sheet) -->
   <section id="openings" class="bg-light">
     <div class="container">
       <div class="section-header">
@@ -1411,16 +1345,6 @@
         <p>Explore active opportunities across Rajkot, Jamnagar and Pan-India. Job placement is 100% free for candidates.</p>
       </div>
 
-      <!-- CURRENT OPENINGS -->
-  <section id="openings" class="bg-light">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">Hiring Now</span>
-        <h2>Current Job Openings</h2>
-        <p>Explore active opportunities across Rajkot, Jamnagar and Pan-India. Job placement is 100% free for candidates.</p>
-      </div>
-
-      <!-- Live openings will load automatically from your Google Sheet via vacancies.js -->
       <div class="jobs-grid" id="jobsGrid" aria-live="polite">
         <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 30px 0;">Loading active openings...</p>
       </div>
@@ -1430,6 +1354,7 @@
       </div>
     </div>
   </section>
+
   <!-- 2. ABOUT US -->
   <section id="about" class="bg-glass-ambient">
     <div class="container">
@@ -1564,7 +1489,7 @@
       <div class="industries-grid">
         <div class="industry-card">
           <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-automotive/600/360" alt="Automotive, Aeronautics and Mobility" onerror="this.style.display='none'" />
+            <img src="https://picsum.photos/seed/adecco-automotive/600/360" alt="Automotive" onerror="this.style.display='none'" />
           </div>
           <div class="industry-body">
             <h3>Automotive, Aeronautics &amp; Mobility</h3>
@@ -1574,7 +1499,7 @@
 
         <div class="industry-card">
           <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-manufacturing/600/360" alt="Manufacturing and Brass Engineering" onerror="this.style.display='none'" />
+            <img src="https://picsum.photos/seed/adecco-manufacturing/600/360" alt="Manufacturing" onerror="this.style.display='none'" />
           </div>
           <div class="industry-body">
             <h3>Manufacturing &amp; Brass Engineering</h3>
@@ -1584,7 +1509,7 @@
 
         <div class="industry-card">
           <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-technology/600/360" alt="Technology and IT Recruitment" onerror="this.style.display='none'" />
+            <img src="https://picsum.photos/seed/adecco-technology/600/360" alt="Technology" onerror="this.style.display='none'" />
           </div>
           <div class="industry-body">
             <h3>Technology</h3>
@@ -1594,7 +1519,7 @@
 
         <div class="industry-card">
           <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-logistics/600/360" alt="Logistics and Transport" onerror="this.style.display='none'" />
+            <img src="https://picsum.photos/seed/adecco-logistics/600/360" alt="Logistics" onerror="this.style.display='none'" />
           </div>
           <div class="industry-body">
             <h3>Logistics &amp; Transport</h3>
@@ -1604,7 +1529,7 @@
 
         <div class="industry-card">
           <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-finance/600/360" alt="Financial Institutions and Consulting" onerror="this.style.display='none'" />
+            <img src="https://picsum.photos/seed/adecco-finance/600/360" alt="Finance" onerror="this.style.display='none'" />
           </div>
           <div class="industry-body">
             <h3>Financial Institutions &amp; Consulting</h3>
@@ -1619,60 +1544,6 @@
           <div class="industry-body">
             <h3>Construction</h3>
             <p>Site engineers, project coordinators, safety officers, and skilled civil trade manpower.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-energy/600/360" alt="Energy" onerror="this.style.display='none'" />
-          </div>
-          <div class="industry-body">
-            <h3>Energy</h3>
-            <p>Refinery, renewable power, electrical maintenance, and industrial utility specialists.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-healthcare/600/360" alt="Healthcare" onerror="this.style.display='none'" />
-          </div>
-          <div class="industry-body">
-            <h3>Healthcare</h3>
-            <p>Hospital administration, patient coordinators, lab staff, and healthcare support roles.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media">
-            <img src="https://picsum.photos/seed/adecco-retail/600/360" alt="Retail Sales and Services" onerror="this.style.display='none'" />
-          </div>
-          <div class="industry-body">
-            <h3>Retail Sales &amp; Services</h3>
-            <p>Store managers, e-commerce listings, field sales, and customer support representatives.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media"></div>
-          <div class="industry-body">
-            <h3>Catering &amp; Hospitality</h3>
-            <p>Front-office staff, guest relations, facility coordinators, and hospitality operations.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media"></div>
-          <div class="industry-body">
-            <h3>Food &amp; Beverage</h3>
-            <p>Packaging lines, food quality control, plant operators, and distribution teams.</p>
-          </div>
-        </div>
-
-        <div class="industry-card">
-          <div class="industry-media"></div>
-          <div class="industry-body">
-            <h3>Public Services, Admin &amp; Education</h3>
-            <p>Administrative staff, data operators, teachers, computer faculty, and institutional coordinators.</p>
           </div>
         </div>
       </div>
@@ -1767,20 +1638,6 @@
           <p style="margin: 10px 0 14px; color: var(--text-muted);">
             Finding the right talent should not be a complicated process. Bright Venture Consultancy helps businesses reduce recruitment workload by providing structured hiring support, candidate sourcing, screening, shortlisting and interview coordination.
           </p>
-          <p style="margin-bottom: 14px; color: var(--text-muted);">
-            Whether you need one experienced professional or a large workforce, we help you identify suitable candidates according to your business requirements.
-          </p>
-
-          <h4 style="margin-bottom: 10px; font-size: 1rem;">Our Hiring Solutions Include:</h4>
-          <ul class="check-list">
-            <li>Single-position recruitment</li>
-            <li>Bulk recruitment</li>
-            <li>Executive and management hiring</li>
-            <li>Industrial and factory manpower</li>
-            <li>IT and Non-IT recruitment</li>
-            <li>Dedicated recruitment support</li>
-          </ul>
-          <p style="font-weight: 700; color: var(--navy); margin-top: 10px;">Let's build your team together.</p>
 
           <form class="form-box" id="employerForm">
             <h4>Submit Hiring Requirement</h4>
@@ -1816,17 +1673,8 @@
           <span class="section-kicker">For Candidates</span>
           <h3>Find the Right Career Opportunity</h3>
           <p style="margin: 10px 0 14px; color: var(--text-muted);">
-            At Bright Venture Consultancy, we help job seekers connect with employment opportunities across multiple industries and locations. Whether you are a fresher, experienced professional, technical specialist or management professional, we connect your skills with suitable roles.
+            At Bright Venture Consultancy, we help job seekers connect with employment opportunities across multiple industries and locations.
           </p>
-
-          <h4 style="margin-bottom: 10px; font-size: 1rem;">Candidate Support:</h4>
-          <ul class="check-list">
-            <li>Job opportunity sharing</li>
-            <li>Resume submission and profile screening</li>
-            <li>Interview scheduling</li>
-            <li>Employer coordination</li>
-            <li>Career and resume assistance</li>
-          </ul>
 
           <div class="free-notice">
             Important: Job placement services are free for candidates. No placement fee is charged to candidates.
@@ -1973,7 +1821,7 @@
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#home">Home</a></li>
-            <li><a href="#openings">Current Openings</a></li>
+            <li><a href="jobs.html">Current Openings</a></li>
             <li><a href="#about">About Us</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#industries">Industries We Serve</a></li>
@@ -2047,7 +1895,7 @@
       }
     }
 
-    // ===== LIVE VACANCIES (first 6 from Google Sheet; rest on jobs.html) =====
+    // ===== LIVE VACANCIES (Displays max 6 on homepage, links remainder to jobs.html) =====
     bvGetJobs().then(jobs => {
       const grid = document.getElementById('jobsGrid');
       const btn = document.getElementById('viewAllBtn');
@@ -2056,6 +1904,7 @@
         btn.parentElement.style.display = 'none';
         return;
       }
+      // Slice array to show exactly first 6 openings on homepage
       grid.innerHTML = jobs.slice(0, 6).map(bvJobCardHTML).join('');
       btn.textContent = jobs.length > 6 ? 'View All ' + jobs.length + ' Openings →' : 'View All Openings →';
     });
