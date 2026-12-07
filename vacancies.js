@@ -3,10 +3,10 @@
 // ==========================================
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 const VACANCY_SHEET_ID = '1jDd4EfSKluTmIKxbb68LQYzCje1gQZ3bdjs_MTWwR6k';
-const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv`;
+const VACANCY_CSV_URL = `https://docs.google.com/spreadsheets/d/${VACANCY_SHEET_ID}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
 
 // ==========================================
-// FUNCTIONS REQUIRED BY jobs.html
+// FUNCTIONS REQUIRED BY jobs.html & index.html
 // ==========================================
 function bvGetJobs() {
   return fetch(VACANCY_CSV_URL)
@@ -14,7 +14,21 @@ function bvGetJobs() {
       if (!response.ok) throw new Error("Failed to fetch job listings CSV");
       return response.text();
     })
-    .then(csvText => parseCSV(csvText))
+    .then(csvText => {
+      const rawRows = parseCSV(csvText);
+      // Normalize keys to lowercase so jobs.html filters & search work properly
+      return rawRows
+        .filter(row => (row.Active || row.active || "Yes").trim().toLowerCase() === "yes")
+        .map(row => ({
+          title: row["Job Title"] || row.JobTitle || row.Position || row.Title || "Open Position",
+          category: row.Category || row.Department || "General",
+          location: row.Location || "Jamnagar / Gujarat",
+          experience: row.Experience || "Not specified",
+          salary: row.Salary || "",
+          jobType: row["Job Type"] || row.JobType || "Full Time",
+          description: row.Description || "Exciting opportunity at Bright Venture Consultancy."
+        }));
+    })
     .catch(err => {
       console.error("Error loading vacancies:", err);
       return [];
@@ -23,45 +37,44 @@ function bvGetJobs() {
 
 function bvFormatSalary(salary) {
   if (!salary) return "As per industry standards";
+  if (/^\d/.test(salary.trim())) return `₹${salary.trim()} / month`;
   return salary;
 }
 
 function bvJobCardHTML(job) {
-  // Only render if Active status is 'Yes' (case-insensitive)
-  const activeStatus = (job.Active || job.active || "Yes").trim();
-  if (activeStatus.toLowerCase() !== "yes") return "";
-
-  const title = job["Job Title"] || job.JobTitle || job.Position || job.Title || "Open Position";
-  const department = job.Category || job.Department || "General";
-  const location = job.Location || "Jamnagar / Gujarat";
-  const experience = job.Experience || "Not specified";
-  const salary = bvFormatSalary(job.Salary);
-  const description = job.Description || "Exciting opportunity at Bright Venture Consultancy.";
+  const title = job.title || "Open Position";
+  const category = job.category || "General";
+  const location = job.location || "Jamnagar / Gujarat";
+  const experience = job.experience || "Not specified";
+  const jobType = job.jobType || "Full Time";
+  const salary = bvFormatSalary(job.salary);
+  const description = job.description || "";
 
   return `
-    <div class="job-card" data-category="${department}">
+    <div class="job-card" data-category="${category}">
       <div>
         <div class="job-top">
           <h3>${title}</h3>
-          <span class="job-badge">${department}</span>
+          <span class="job-badge">${category}</span>
         </div>
         <div class="job-meta">
           <span>📍 ${location}</span>
-          <span>⏳ ${experience}</span>
+          <span>💼 ${experience}</span>
+          <span>🕒 ${jobType}</span>
           <span class="job-salary">💰 ${salary}</span>
         </div>
         <p class="job-desc">${description}</p>
       </div>
-      <a href="apply.html?position=${encodeURIComponent(title)}" class="btn-apply">Apply Now</a>
+      <a href="index.html?position=${encodeURIComponent(title)}#candidates" class="btn btn-apply">Apply Now</a>
     </div>
   `;
 }
 
 // ==========================================
-// ROBUST CSV PARSER (Handles Quotes & Commas)
+// ROBUST CSV PARSER
 // ==========================================
 function parseCSV(text) {
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   const result = [];
   if (lines.length < 2) return result;
   
@@ -87,11 +100,10 @@ function parseCSVLine(line) {
   
   for (let i = 0; i < line.length; i++) {
     const char = line[i];
-    
     if (char === '"') {
       if (inQuotes && line[i + 1] === '"') {
         current += '"';
-        i++; // Skip escaped quote
+        i++;
       } else {
         inQuotes = !inQuotes;
       }
@@ -174,8 +186,3 @@ function sendDataToScript(form, resumeBase64, resumeFileName, resumeMimeType, su
       }
     });
 }
-```[cite: 3, 5]
-
-### Final Step:
-1. Save and commit your updated `vacancies.js` file to GitHub.
-2. Open your live website in an **Incognito / Private Window** (or press `Ctrl + Shift + R`) to bypass cached browser memory. Your job listings will now populate cleanly right out of your Google Sheet!
