@@ -777,8 +777,9 @@
       setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    // ----- Applied position from link (?job=...) -----
-    const jobParam = new URLSearchParams(location.search).get('job') || '';
+    // ----- Applied position from link (?position=... or ?job=...) -----
+    const urlParams = new URLSearchParams(location.search);
+    const jobParam = urlParams.get('position') || urlParams.get('job') || '';
     const posEl = document.getElementById('fPosition');
     const sumTitle = document.getElementById('summaryTitle');
     const sumMeta = document.getElementById('summaryMeta');
@@ -857,10 +858,8 @@
       const p = fileProblem(resumeFile);
       if (p) { setError(p); return; }
 
-      if (!CANDIDATE_APPS_SCRIPT_URL || CANDIDATE_APPS_SCRIPT_URL.indexOf('PASTE_') === 0) {
-        setError('Submission endpoint not configured yet. Please paste your Apps Script Web App URL in vacancies.js.');
-        return;
-      }
+      // Fallback endpoint check if CANDIDATE_APPS_SCRIPT_URL isn't in vacancies.js
+      const targetScriptUrl = typeof CANDIDATE_APPS_SCRIPT_URL !== 'undefined' ? CANDIDATE_APPS_SCRIPT_URL : "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Uploading Resume & Submitting...';
@@ -871,67 +870,4 @@
           name: document.getElementById('fName').value.trim(),
           contactNo: document.getElementById('fPhone').value.trim(),
           currentDesignation: document.getElementById('fDesig').value.trim(),
-          department: document.getElementById('fDept').value.trim(),
-          currentSalary: document.getElementById('fCurSal').value.trim(),
-          expectedSalary: document.getElementById('fExpSal').value.trim(),
-          currentLocation: document.getElementById('fCurLoc').value.trim(),
-          hometown: document.getElementById('fHome').value.trim(),
-          state: document.getElementById('fState').value.trim(),
-          highestQualification: document.getElementById('fQual').value.trim(),
-          company: document.getElementById('fCompany').value.trim(),
-          totalExperience: document.getElementById('fExp').value.trim(),
-          noticePeriod: document.getElementById('fNotice').value.trim(),
-          reasonForChange: document.getElementById('fReason').value.trim(),
-          preferredLocation: document.getElementById('fPrefLoc').value.trim(),
-          appliedPosition: document.getElementById('fPosition').value.trim(),
-          resumeFileName: resumeFile.name,
-          resumeMimeType: resumeFile.type || (resumeFile.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
-          resumeBase64: base64Data
-        };
-
-        const res = await fetch(CANDIDATE_APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await res.json();
-        if (result.status !== 'success') throw new Error(result.message || 'Submission failed');
-
-        document.getElementById('formArea').style.display = 'none';
-        document.getElementById('thanks').classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch (err) {
-        console.error(err);
-        setError('Could not submit right now. Please use "Send Details via WhatsApp" or call +91 70166 19674.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Application';
-      }
-    });
-
-    // ----- WhatsApp backup -----
-    const FIELDS = [
-      ['Name','fName'],['Contact No.','fPhone'],['Current Designation','fDesig'],['Department','fDept'],
-      ['Current Salary (In-hand / CTC)','fCurSal'],['Expected Salary / CTC','fExpSal'],['Current Location','fCurLoc'],
-      ['Hometown','fHome'],['State','fState'],['Highest Qualification','fQual'],['Current / Previous Company','fCompany'],
-      ['Total Experience','fExp'],['Notice Period','fNotice'],['Reason for Change','fReason'],
-      ['Preferred Location','fPrefLoc'],['Applied Position','fPosition']
-    ];
-    document.getElementById('applyWhatsapp').addEventListener('click', function() {
-      if (!document.getElementById('fName').value.trim() || !document.getElementById('fPhone').value.trim()) {
-        setError('Please enter at least your Name and Contact No. first.');
-        document.getElementById('fName').focus();
-        return;
-      }
-      clearError();
-      let msg = '*Job Application - Bright Venture*%0A%0A';
-      FIELDS.forEach(([label, id]) => {
-        msg += label + ': ' + encodeURIComponent(document.getElementById(id).value.trim() || '-') + '%0A';
-      });
-      msg += '%0A*Please find my updated resume attached*';
-      window.open('https://wa.me/917016619674?text=' + msg, '_blank');
-    });
-  </script>
-</body>
-</html>
+          department: document.getElementById
