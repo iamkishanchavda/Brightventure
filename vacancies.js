@@ -27,16 +27,20 @@ function bvApplyLabel(job) {
 
 function bvFormatSalary(salary) {
   if (!salary) return "As per industry standards";
-  const cleanSalary = salary.trim();
-  
-  // If it already contains words or custom formatting (like 'Negotiable' or includes '₹'), return as is
-  if (!/^\d/.test(cleanSalary)) return cleanSalary;
-  
-  // If it's a range or number, format it cleanly with ₹ and / month
-  if (cleanSalary.includes('-') || cleanSalary.includes('to')) {
-    return `₹${cleanSalary} / month`;
+  const clean = String(salary).trim();
+  if (!clean) return "As per industry standards";
+
+  // Already has ₹ or / month or is pure text like "By Candidate"
+  if (clean.includes("₹") || /\/|\bmonth\b|\byear\b|\bctc\b|\bcandidate\b|\bnegotiable\b/i.test(clean)) {
+    return clean;
   }
-    return `₹${cleanSalary} / month`;
+
+  // Starts with a number (single value like "15000" or range like "10000-15000" / "15000 - 20000")
+  if (/^\d/.test(clean)) {
+    return `₹${clean} / month`;
+  }
+
+  return clean;
 }
 
 function bvEsc(str) {
