@@ -1,483 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apply Now | Bright Venture Consultancy</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --primary: #0f2c59;
-      --primary-hover: #173f7d;
-      --accent: #0d9488;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --danger: #dc2626;
-      --success-bg: #ecfdf5;
-      --success-border: #10b981;
-      --success-text: #065f46;
-      --error-bg: #fef2f2;
-      --error-border: #ef4444;
-      --error-text: #991b1b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 28px 32px;
-      border-radius: 12px 12px 0 0;
-    }
-
-    .header .brand {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.9;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 0.95rem;
-      opacity: 0.92;
-    }
-
-    .form-card {
-      background: var(--card);
-      padding: 32px;
-      border-radius: 0 0 12px 12px;
-      box-shadow: 0 10px 25px rgba(15, 44, 89, 0.08);
-      border: 1px solid #e2e8f0;
-      border-top: none;
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 24px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-
-    .section-title:first-child {
-      margin-top: 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .full-width {
-      grid-column: 1 / -1;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-    }
-
-    label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .req {
-      color: var(--danger);
-      margin-left: 2px;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 13px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.12);
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .file-box {
-      border: 1.5px dashed var(--border);
-      background: #f8fafc;
-      padding: 16px;
-      border-radius: 8px;
-    }
-
-    .file-box input[type="file"] {
-      padding: 6px 0;
-      border: none;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .actions {
-      margin-top: 28px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    button[type="submit"] {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 13px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-      min-width: 180px;
-    }
-
-    button[type="submit"]:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    button[type="submit"]:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    button[type="submit"]:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .alert {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .alert.success {
-      display: block;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
-    }
-
-    .alert.error {
-      display: block;
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-text);
-    }
-
-    @media (max-width: 680px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .header,
-      .form-card {
-        padding: 22px 18px;
-      }
-
-      button[type="submit"] {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">Bright Venture Consultancy</div>
-      <h1>Candidate Application Form</h1>
-      <p>Submit your details and resume below. Our recruitment team will review your profile and reach out.</p>
-    </div>
-
-    <form id="candidateForm" class="form-card" novalidate>
-      <div class="section-title">Personal &amp; Contact Information</div>
-      <div class="grid">
-        <div class="field">
-          <label for="name">Full Name<span class="req">*</span></label>
-          <input type="text" id="name" name="name" required placeholder="e.g., Rahul Sharma" />
-        </div>
-
-        <div class="field">
-          <label for="contactNo">Contact No.<span class="req">*</span></label>
-          <input type="tel" id="contactNo" name="contactNo" required placeholder="e.g., +91 98765 43210" />
-        </div>
-
-        <div class="field">
-          <label for="currentLocation">Current Location<span class="req">*</span></label>
-          <input type="text" id="currentLocation" name="currentLocation" required placeholder="e.g., Jamnagar" />
-        </div>
-
-        <div class="field">
-          <label for="hometown">Hometown<span class="req">*</span></label>
-          <input type="text" id="hometown" name="hometown" required placeholder="e.g., Rajkot" />
-        </div>
-
-        <div class="field">
-          <label for="state">State<span class="req">*</span></label>
-          <input type="text" id="state" name="state" required placeholder="e.g., Gujarat" />
-        </div>
-
-        <div class="field">
-          <label for="preferredLocation">Preferred Location<span class="req">*</span></label>
-          <input type="text" id="preferredLocation" name="preferredLocation" required placeholder="e.g., Jamnagar / Rajkot / Metoda GIDC" />
-        </div>
-      </div>
-
-      <div class="section-title">Professional &amp; Education Details</div>
-      <div class="grid">
-        <div class="field">
-          <label for="appliedPosition">Applied Position<span class="req">*</span></label>
-          <input type="text" id="appliedPosition" name="appliedPosition" required placeholder="e.g., Production Engineer / Accounts Executive" />
-        </div>
-
-        <div class="field">
-          <label for="department">Department<span class="req">*</span></label>
-          <input type="text" id="department" name="department" required placeholder="e.g., Production / HR / Accounts / Sales" />
-        </div>
-
-        <div class="field">
-          <label for="currentDesignation">Current Designation</label>
-          <input type="text" id="currentDesignation" name="currentDesignation" placeholder="e.g., Senior Executive" />
-        </div>
-
-        <div class="field">
-          <label for="company">Current / Previous Company</label>
-          <input type="text" id="company" name="company" placeholder="e.g., ABC Industries Ltd." />
-        </div>
-
-        <div class="field">
-          <label for="highestQualification">Highest Qualification<span class="req">*</span></label>
-          <input type="text" id="highestQualification" name="highestQualification" required placeholder="e.g., B.E. Mechanical / B.Com / MBA" />
-        </div>
-
-        <div class="field">
-          <label for="totalExperience">Total Experience<span class="req">*</span></label>
-          <input type="text" id="totalExperience" name="totalExperience" required placeholder="e.g., 4.5 Years or Fresher" />
-        </div>
-
-        <div class="field">
-          <label for="currentSalary">Current Salary (In-hand / CTC)</label>
-          <input type="text" id="currentSalary" name="currentSalary" placeholder="e.g., ₹3.6 LPA or ₹30,000/month" />
-        </div>
-
-        <div class="field">
-          <label for="expectedSalary">Expected Salary / CTC<span class="req">*</span></label>
-          <input type="text" id="expectedSalary" name="expectedSalary" required placeholder="e.g., ₹4.8 LPA or ₹40,000/month" />
-        </div>
-
-        <div class="field">
-          <label for="noticePeriod">Notice Period<span class="req">*</span></label>
-          <input type="text" id="noticePeriod" name="noticePeriod" required placeholder="e.g., Immediate / 15 Days / 30 Days" />
-        </div>
-
-        <div class="field full-width">
-          <label for="reasonForChange">Reason for Change</label>
-          <textarea id="reasonForChange" name="reasonForChange" placeholder="Brief reason for looking for a new opportunity..."></textarea>
-        </div>
-      </div>
-
-      <div class="section-title">Resume Upload</div>
-      <div class="grid">
-        <div class="field full-width">
-          <label for="resumeFile">Upload Resume (PDF, DOC, DOCX — Max 5 MB)<span class="req">*</span></label>
-          <div class="file-box">
-            <input
-              type="file"
-              id="resumeFile"
-              name="resumeFile"
-              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-              required
-            />
-            <div class="hint">Accepted formats: PDF, DOC, DOCX. Maximum file size: 5 MB.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="submit" id="submitBtn">Submit Application</button>
-      </div>
-
-      <div id="statusAlert" class="alert" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-
-  <!-- Optional: if vacancies.js sets CANDIDATE_APPS_SCRIPT_URL, it takes priority; otherwise this URL is used -->
-  <script src="vacancies.js" onerror="void(0)"></script>
-  <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
-    const SCRIPT_URL =
-      (typeof CANDIDATE_APPS_SCRIPT_URL !== "undefined" && CANDIDATE_APPS_SCRIPT_URL.trim())
-        ? CANDIDATE_APPS_SCRIPT_URL.trim()
-        : DEFAULT_SCRIPT_URL;
-
-    const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
-
-    const form = document.getElementById("candidateForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusAlert = document.getElementById("statusAlert");
-    const resumeInput = document.getElementById("resumeFile");
-
-    // Pre-fill Applied Position if passed in URL query string, e.g. ?position=HR+Executive
-    const urlParams = new URLSearchParams(window.location.search);
-    const positionFromUrl = urlParams.get("position") || urlParams.get("role");
-    if (positionFromUrl) {
-      document.getElementById("appliedPosition").value = positionFromUrl;
-    }
-
-    function showAlert(type, message) {
-      statusAlert.className = "alert " + type;
-      statusAlert.textContent = message;
-    }
-
-    function readFileAsBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || "");
-          const commaIndex = result.indexOf(",");
-          if (commaIndex === -1) {
-            reject(new Error("Could not encode resume file."));
-            return;
-          }
-          resolve(result.slice(commaIndex + 1));
-        };
-        reader.onerror = () => reject(new Error("Failed to read resume file."));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      statusAlert.className = "alert";
-      statusAlert.textContent = "";
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        showAlert("error", "Please fill out all required fields marked with *.");
-        return;
-      }
-
-      const file = resumeInput.files && resumeInput.files[0];
-      if (!file) {
-        showAlert("error", "Please attach your resume before submitting.");
-        return;
-      }
-
-      if (file.size > MAX_FILE_SIZE_BYTES) {
-        showAlert("error", "Resume file size exceeds 5 MB. Please upload a smaller file.");
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting...";
-
-      try {
-        const resumeBase64 = await readFileAsBase64(file);
-
-        const payload = {
-          name: document.getElementById("name").value.trim(),
-          contactNo: document.getElementById("contactNo").value.trim(),
-          currentDesignation: document.getElementById("currentDesignation").value.trim(),
-          department: document.getElementById("department").value.trim(),
-          currentSalary: document.getElementById("currentSalary").value.trim(),
-          expectedSalary: document.getElementById("expectedSalary").value.trim(),
-          currentLocation: document.getElementById("currentLocation").value.trim(),
-          hometown: document.getElementById("hometown").value.trim(),
-          state: document.getElementById("state").value.trim(),
-          highestQualification: document.getElementById("highestQualification").value.trim(),
-          company: document.getElementById("company").value.trim(),
-          totalExperience: document.getElementById("totalExperience").value.trim(),
-          noticePeriod: document.getElementById("noticePeriod").value.trim(),
-          reasonForChange: document.getElementById("reasonForChange").value.trim(),
-          preferredLocation: document.getElementById("preferredLocation").value.trim(),
-          appliedPosition: document.getElementById("appliedPosition").value.trim(),
-          resumeBase64: resumeBase64,
-          resumeFileName: file.name,
-          resumeMimeType: file.type || "application/pdf"
-        };
-
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        form.reset();
-        if (positionFromUrl) {
-          document.getElementById("appliedPosition").value = positionFromUrl;
-        }
-        showAlert(
-          "success",
-          "Application submitted successfully! Your profile and resume have been recorded."
-        );
-      } catch (err) {
-        showAlert(
-          "error",
-          "There was an error preparing or submitting your application: " + (err.message || "Please try again.")
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Application";
-      }
+<script src="vacancies.js" onerror="void(0)"></script>
+<script>
+  const BVC_SCRIPT_URL =
+    (typeof CANDIDATE_APPS_SCRIPT_URL !== "undefined" && CANDIDATE_APPS_SCRIPT_URL.trim())
+      ? CANDIDATE_APPS_SCRIPT_URL.trim()
+      : "https://script.google.com/macros/s/AKfycbz8B8Y88-oOmwk6Hx-O50wuDEYk6wApp44RBhY4kA3PuAMUTiEjmoGX0pj07naM-nWz/exec";
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
-  </script>
-</body>
-</html>
+  }
+
+  async function submitCandidateApplication(formEl, fileInputEl) {
+    const getVal = (idOrName) => {
+      const el = formEl.querySelector(`#${idOrName}, [name="${idOrName}"]`);
+      return el ? String(el.value || "").trim() : "";
+    };
+
+    const file = fileInputEl && fileInputEl.files ? fileInputEl.files[0] : null;
+    let resumeBase64 = "";
+    let resumeFileName = "";
+    let resumeMimeType = "";
+
+    if (file) {
+      resumeBase64 = await fileToBase64(file);
+      resumeFileName = file.name;
+      resumeMimeType = file.type || "application/pdf";
+    }
+
+    const payload = {
+      name: getVal("name"),
+      contactNo: getVal("contactNo"),
+      currentDesignation: getVal("currentDesignation"),
+      department: getVal("department"),
+      currentSalary: getVal("currentSalary"),
+      expectedSalary: getVal("expectedSalary"),
+      currentLocation: getVal("currentLocation"),
+      hometown: getVal("hometown"),
+      state: getVal("state"),
+      highestQualification: getVal("highestQualification"),
+      company: getVal("company") || getVal("currentPreviousCompany"),
+      totalExperience: getVal("totalExperience"),
+      noticePeriod: getVal("noticePeriod"),
+      reasonForChange: getVal("reasonForChange"),
+      preferredLocation: getVal("preferredLocation"),
+      appliedPosition: getVal("appliedPosition"),
+      resumeBase64,
+      resumeFileName,
+      resumeMimeType
+    };
+
+    await fetch(BVC_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  }
+</script>
