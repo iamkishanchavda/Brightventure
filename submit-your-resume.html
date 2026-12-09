@@ -818,6 +818,11 @@
     }
 
     const $ = id => document.getElementById(id);
+    // Pre-fill the job profile when a candidate arrives from a job's Apply button
+    (function () {
+      const pos = (new URLSearchParams(location.search).get('position') || '').trim();
+      if (pos) $('fDesiredProfile').value = pos;
+    })();
 
     // ----- Resume upload (PDF or any image, max 15 MB) -----
     const fileEl = $('fResume');
