@@ -2,302 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Bright Venture | Admin</title>
-<link rel="icon" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>Bright Venture | Admin Panel</title>
 <style>
-  :root { --navy:#102a43; --blue:#2474c5; --red:#c4161c; --ink:#eef4fb; --mute:#a9bfd6; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; font:14px/1.5 "Segoe UI",Arial,sans-serif; color:var(--ink);
-    background: radial-gradient(900px 600px at 10% 0%, #2474c5 0%, transparent 60%),
-                radial-gradient(800px 600px at 100% 100%, #c4161c55 0%, transparent 55%),
-                linear-gradient(135deg,#071a2c,#102a43 50%,#0b2a47); background-attachment:fixed; }
-  button,input,select,textarea { font:inherit; color:inherit; }
-  button { cursor:pointer; border:0; }
-  [hidden] { display:none !important; }
-  .glass { background:rgba(255,255,255,.1); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
-    border:1px solid rgba(255,255,255,.22); border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.25); }
-  .wrap { max-width:1150px; margin:0 auto; padding:20px; }
-  .top { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
-  .top img { width:40px; height:40px; border-radius:10px; background:#fff; padding:3px; vertical-align:middle; margin-right:10px; }
-  .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:10px; font-weight:650;
-    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fff; text-decoration:none; }
-  .btn:hover { background:rgba(255,255,255,.24); }
-  .btn.primary { background:linear-gradient(135deg,#2474c5,#1b5fa6); border-color:#2474c5; }
-  .btn.danger { background:rgba(196,22,28,.3); }
-  .btn.sm { padding:5px 9px; font-size:12px; }
-  .btn:disabled { opacity:.5; cursor:not-allowed; }
-  .field { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.25);
-    background:rgba(255,255,255,.1); color:#fff; outline:none; }
-  .field:focus { border-color:#7fb4ef; box-shadow:0 0 0 3px rgba(127,180,239,.25); }
-  option { color:#102a43; }
-  label span { display:block; font-size:12px; color:var(--mute); margin-bottom:4px; font-weight:600; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .full { grid-column:1/-1; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-  .stat { padding:16px; } .stat b { font-size:26px; display:block; } .stat span { color:var(--mute); font-size:12px; }
-  .tabs { display:flex; gap:8px; margin-bottom:14px; }
-  .tabs .btn.active { background:rgba(255,255,255,.22); }
-  .panel { padding:18px; }
-  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-  .toolbar .field { flex:1; min-width:180px; width:auto; }
-  table { width:100%; border-collapse:collapse; min-width:620px; }
-  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--mute);
-    padding:10px; border-bottom:1px solid rgba(255,255,255,.15); }
-  td { padding:10px; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:middle; }
-  .tbl { overflow:auto; border-radius:12px; }
-  .pill { display:inline-block; padding:3px 9px; border-radius:99px; font-size:11px; font-weight:700; background:rgba(255,255,255,.14); }
-  .pill.ok { background:rgba(74,222,128,.22); color:#bbf7d0; }
-  .muted { color:var(--mute); }
-  .modal { position:fixed; inset:0; background:rgba(3,10,20,.6); display:none; place-items:center; padding:16px; z-index:20; }
-  .modal.show { display:grid; }
-  .modal .box { width:min(640px,100%); max-height:90vh; overflow:auto; background:rgba(12,33,54,.94); padding:20px; }
-  .modal-foot { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
-  .login { min-height:100vh; display:grid; place-items:center; padding:20px; }
-  .login-box { width:min(380px,100%); padding:30px; text-align:center; }
-  .login-box img { width:90px; height:90px; object-fit:contain; background:#fff; border-radius:18px; padding:8px; }
-  .toast { position:fixed; right:20px; bottom:20px; padding:12px 16px; border-radius:12px; background:rgba(12,33,54,.95);
-    border:1px solid rgba(255,255,255,.2); display:none; z-index:40; max-width:360px; }
-  .toast.show { display:block; }
-  @media (max-width:700px) { .grid2,.stats { grid-template-columns:1fr; } }
+:root{--navy:#102a43;--navy2:#091b2c;--blue:#2474c5;--red:#c4161c;--bg:#f3f6fa;--white:#fff;--text:#1f2933;--muted:#667788;--line:#e2e8f0;--green:#16834a;--amber:#b7791f;--shadow:0 8px 28px rgba(16,42,67,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy2);color:#fff;padding:22px 14px;z-index:5;display:flex;flex-direction:column}.brand{padding:5px 12px 25px;border-bottom:1px solid #ffffff20}.brand strong{font-size:19px;letter-spacing:.5px}.brand span{display:block;color:#b9c9d8;font-size:11px;margin-top:3px}.nav-label{color:#91a5b8;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:22px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#d8e3ed;padding:11px 12px;border-radius:8px;text-align:left;margin:2px 0;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red)}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;padding:14px 12px;color:#a9bdce;font-size:11px;border-top:1px solid #ffffff20}.main{margin-left:250px;min-height:100vh}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:4}.top-left{display:flex;align-items:center;gap:12px}.menu-toggle{display:none;border:0;background:#eef3f8;border-radius:8px;padding:8px}.topbar small{color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.avatar{background:var(--navy);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700}.content{padding:26px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head h1{margin:0;font-size:25px;color:var(--navy)}.page-head p{margin:5px 0 0;color:var(--muted)}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:650;display:inline-flex;align-items:center;gap:7px}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#1b62a8}.btn-light{background:#edf2f7;color:var(--navy)}.btn-danger{background:#fff0f0;color:#b4232b}.btn-success{background:#e9f7ef;color:#137443}.btn-sm{padding:7px 10px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat,.panel,.table-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:17px;display:flex;justify-content:space-between;align-items:center}.stat label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;color:var(--navy);margin-top:4px}.stat-icon{width:42px;height:42px;border-radius:11px;background:#eaf2fb;display:grid;place-items:center;font-size:20px}.panel{padding:19px;margin-bottom:18px}.panel h3{margin:0 0 14px;color:var(--navy);font-size:16px}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick{border:1px solid var(--line);background:#fff;padding:14px;border-radius:9px;text-align:left;color:var(--navy)}.quick:hover{border-color:var(--blue);background:#f7fbff}.quick b{display:block;margin-top:7px}.quick span{font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{min-width:160px;flex:1}.field{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;background:#fff;color:var(--text);outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2474c51a}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:720px}.data-table th{background:#f8fafc;color:#52606d;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:12px 14px;border-bottom:1px solid var(--line)}.data-table td{padding:13px 14px;border-bottom:1px solid #edf1f5;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table tbody tr:hover{background:#fbfdff}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;font-weight:700;background:#edf2f7;color:#52606d}.pill.green{background:#e7f7ee;color:#137443}.pill.amber{background:#fff5df;color:#946200}.pill.red{background:#fff0f0;color:#b4232b}.actions{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;color:var(--navy)}.empty{text-align:center;padding:38px;color:var(--muted)}.notice{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f1dfb4;color:#765719;margin-bottom:18px;font-size:12px}.notice strong{display:block;margin-bottom:3px}.modal-backdrop{position:fixed;inset:0;background:#07172799;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:14px;width:min(680px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal-head{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:18px;margin:0;color:var(--navy)}.modal-body{padding:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#52606d}.form-group.full{grid-column:1/-1}.form-group textarea{min-height:85px;resize:vertical}.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy2);color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);z-index:30;display:none}.toast.show{display:block}.hidden{display:none!important}.section{display:none}.section.active{display:block}.subhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.subhead h2{margin:0;font-size:17px;color:var(--navy)}.footer-note{font-size:11px;color:var(--muted);margin-top:16px}.file-link{color:var(--blue);text-decoration:none;font-weight:650}.file-link:hover{text-decoration:underline}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-toggle{display:inline-block}.topbar{padding:0 15px}.content{padding:18px 13px}.page-head{flex-direction:column}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.top-actions .top-status{display:none}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr 1fr}.topbar{height:60px}}
 </style>
 </head>
 <body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><strong>BRIGHT VENTURE</strong><span>RECRUITMENT MANAGEMENT</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="candidates"><span class="ico">♙</span>Candidates</button>
+    <button data-page="companies"><span class="ico">▤</span>Companies</button>
+    <button data-page="vacancies"><span class="ico">▣</span>Vacancies</button>
+    <button data-page="applications"><span class="ico">☷</span>Applications</button>
+    <button data-page="interviews"><span class="ico">▦</span>Interviews</button>
+    <button data-page="recruiters"><span class="ico">♧</span>Recruiters</button>
+    <div class="nav-label">TOOLS</div>
+    <button data-page="reports"><span class="ico">▥</span>Reports & Backup</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings & Guide</button>
+  </nav>
+  <div class="sidebar-foot">Bright Venture Consultancy<br>Right People. Right Opportunities. Better Future.</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="top-left"><button class="menu-toggle" id="menuToggle">☰</button><div><b id="topTitle">Dashboard</b><br><small>Recruitment operations overview</small></div></div>
+  <div class="top-actions"><span class="top-status pill amber">LOCAL DEMO STORAGE</span><div class="avatar">BV</div></div>
+</header>
+<div class="content">
+<div class="notice"><strong>Prototype storage notice</strong>This version saves records in this browser using local storage. It is useful for testing the interface, but it is not a secure shared database and does not upload resumes to Google Drive. Do not enter real candidate personal data until secure authentication and backend storage are connected.</div>
 
-<script>
-  const SUPABASE_URL = 'https://reoysfgfttskhaqznuge.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_R3r4tlSyDqykVhgR5huC7A_ZsThkJyO';
-</script>
-
-<section id="loginView" class="login">
-  <form class="glass login-box" id="loginForm">
-    <img src="favicon.png" alt="Bright Venture logo">
-    <h2 style="margin:14px 0 4px">Admin sign in</h2>
-    <p class="muted" style="margin:0 0 18px">Bright Venture Consultancy</p>
-    <div style="display:grid;gap:12px;text-align:left">
-      <label><span>Email</span><input class="field" id="email" type="email" required autocomplete="username"></label>
-      <label><span>Password</span><input class="field" id="password" type="password" required autocomplete="current-password"></label>
-    </div>
-    <p id="loginErr" style="color:#fca5a5;min-height:22px;margin:12px 0 4px"></p>
-    <button class="btn primary" style="width:100%;justify-content:center">Sign in</button>
-  </form>
-</section>
-
-<section id="appView" hidden>
-  <div class="wrap">
-    <header class="glass top">
-      <div><img src="favicon.png" alt=""><b style="font-size:18px">Bright Venture Admin</b></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn sm" href="jobs.html" target="_blank">View jobs page ↗</a>
-        <button class="btn sm danger" onclick="signOut()">Sign out</button>
-      </div>
-    </header>
-
-    <div class="stats">
-      <div class="glass stat"><b id="sLive">0</b><span>Live vacancies</span></div>
-      <div class="glass stat"><b id="sAll">0</b><span>All vacancies</span></div>
-      <div class="glass stat"><b id="sCand">0</b><span>Candidates</span></div>
-    </div>
-
-    <div class="tabs">
-      <button class="btn active" id="tabVac" onclick="showTab('vac')">Vacancies</button>
-      <button class="btn" id="tabCand" onclick="showTab('cand')">Candidates</button>
-    </div>
-
-    <div class="glass panel" id="vacPanel">
-      <div class="toolbar">
-        <input class="field" id="vq" placeholder="Search title, location, category…" oninput="renderVacancies()">
-        <button class="btn primary" onclick="openVacancy()">＋ Add vacancy</button>
-      </div>
-      <div class="tbl" id="vacTable"></div>
-    </div>
-
-    <div class="glass panel" id="candPanel" hidden>
-      <div class="toolbar">
-        <input class="field" id="cq" placeholder="Search name, position, phone…" oninput="renderCandidates()">
-      </div>
-      <div class="tbl" id="candTable"></div>
-    </div>
+<section class="section active" id="page-dashboard">
+  <div class="page-head"><div><h1>Dashboard</h1><p>Welcome to your Bright Venture recruitment workspace.</p></div><button class="btn btn-primary" onclick="openAdd('candidates')">＋ Add Candidate</button></div>
+  <div class="stats">
+    <div class="stat"><div><label>Total Candidates</label><strong id="statCandidates">0</strong></div><div class="stat-icon">♙</div></div>
+    <div class="stat"><div><label>Active Vacancies</label><strong id="statVacancies">0</strong></div><div class="stat-icon">▣</div></div>
+    <div class="stat"><div><label>Company Clients</label><strong id="statCompanies">0</strong></div><div class="stat-icon">▤</div></div>
+    <div class="stat"><div><label>Applications</label><strong id="statApplications">0</strong></div><div class="stat-icon">☷</div></div>
   </div>
+  <div class="panel"><h3>Quick actions</h3><div class="quick-grid">
+    <button class="quick" onclick="openAdd('candidates')">♙<b>Add candidate</b><span>Create a candidate record</span></button>
+    <button class="quick" onclick="openAdd('companies')">▤<b>Add company</b><span>Register a client</span></button>
+    <button class="quick" onclick="openAdd('vacancies')">▣<b>Post vacancy</b><span>Create a job opening</span></button>
+    <button class="quick" onclick="openAdd('applications')">☷<b>New application</b><span>Link candidate to a job</span></button>
+  </div></div>
+  <div class="panel"><div class="subhead"><h2>Recent candidates</h2><button class="btn btn-light btn-sm" onclick="showPage('candidates')">View all</button></div><div id="recentCandidates"></div></div>
+  <div class="panel"><div class="subhead"><h2>Recent applications</h2><button class="btn btn-light btn-sm" onclick="showPage('applications')">View all</button></div><div id="recentApplications"></div></div>
 </section>
 
-<div class="modal" id="vacModal">
-  <form class="glass box" id="vacForm">
-    <h3 id="vacTitle" style="margin:0 0 14px">Add vacancy</h3>
-    <div class="grid2">
-      <label><span>Job title *</span><input class="field" name="title" required></label>
-      <label><span>Category</span><input class="field" name="category"></label>
-      <label><span>Location</span><input class="field" name="location"></label>
-      <label><span>Experience</span><input class="field" name="experience"></label>
-      <label><span>Salary</span><input class="field" name="salary"></label>
-      <label><span>Job type</span>
-        <select class="field" name="job_type"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select>
-      </label>
-      <label class="full"><span>Description</span><textarea class="field" name="description" rows="4"></textarea></label>
-      <label class="full" style="display:flex;gap:8px;align-items:center">
-        <input type="checkbox" name="active" checked style="width:18px;height:18px"><span style="margin:0;color:#eef4fb;font-size:14px">Show on jobs page</span>
-      </label>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn" onclick="closeVacancy()">Cancel</button>
-      <button class="btn primary" id="vacSave">Save</button>
-    </div>
-  </form>
+<section class="section" id="page-candidates">
+  <div class="page-head"><div><h1>Candidates</h1><p>Maintain candidate profiles and resume references.</p></div><button class="btn btn-primary" onclick="openAdd('candidates')">＋ Add Candidate</button></div>
+  <div class="toolbar"><input class="field" id="search-candidates" placeholder="Search name, phone, email, skill..." oninput="renderTable('candidates')"><select class="field" id="filter-candidates" onchange="renderTable('candidates')"><option value="">All records</option><option>Active</option><option>Placed</option><option>On Hold</option></select><button class="btn btn-light" onclick="exportCSV('candidates')">Export CSV</button></div>
+  <div id="table-candidates"></div>
+</section>
+<section class="section" id="page-companies">
+  <div class="page-head"><div><h1>Companies</h1><p>Manage client organisations and contact details.</p></div><button class="btn btn-primary" onclick="openAdd('companies')">＋ Add Company</button></div>
+  <div class="toolbar"><input class="field" id="search-companies" placeholder="Search company, contact, city..." oninput="renderTable('companies')"><button class="btn btn-light" onclick="exportCSV('companies')">Export CSV</button></div><div id="table-companies"></div>
+</section>
+<section class="section" id="page-vacancies">
+  <div class="page-head"><div><h1>Vacancies</h1><p>Create and manage job openings.</p></div><button class="btn btn-primary" onclick="openAdd('vacancies')">＋ Add Vacancy</button></div>
+  <div class="toolbar"><input class="field" id="search-vacancies" placeholder="Search title, company, location..." oninput="renderTable('vacancies')"><select class="field" id="filter-vacancies" onchange="renderTable('vacancies')"><option value="">All statuses</option><option>Open</option><option>On Hold</option><option>Closed</option></select><button class="btn btn-light" onclick="exportCSV('vacancies')">Export CSV</button></div><div id="table-vacancies"></div>
+</section>
+<section class="section" id="page-applications">
+  <div class="page-head"><div><h1>Applications</h1><p>Track candidate progress against job requirements.</p></div><button class="btn btn-primary" onclick="openAdd('applications')">＋ Add Application</button></div>
+  <div class="toolbar"><input class="field" id="search-applications" placeholder="Search candidate, vacancy..." oninput="renderTable('applications')"><select class="field" id="filter-applications" onchange="renderTable('applications')"><option value="">All stages</option><option>Applied</option><option>Screening</option><option>Interview</option><option>Selected</option><option>Rejected</option><option>Joined</option></select><button class="btn btn-light" onclick="exportCSV('applications')">Export CSV</button></div><div id="table-applications"></div>
+</section>
+<section class="section" id="page-interviews">
+  <div class="page-head"><div><h1>Interviews</h1><p>Schedule and record candidate interviews.</p></div><button class="btn btn-primary" onclick="openAdd('interviews')">＋ Schedule Interview</button></div>
+  <div class="toolbar"><input class="field" id="search-interviews" placeholder="Search candidate, interviewer..." oninput="renderTable('interviews')"><button class="btn btn-light" onclick="exportCSV('interviews')">Export CSV</button></div><div id="table-interviews"></div>
+</section>
+<section class="section" id="page-recruiters">
+  <div class="page-head"><div><h1>Recruiters</h1><p>Maintain internal recruiter and team records.</p></div><button class="btn btn-primary" onclick="openAdd('recruiters')">＋ Add Recruiter</button></div>
+  <div class="toolbar"><input class="field" id="search-recruiters" placeholder="Search recruiter, email..." oninput="renderTable('recruiters')"><button class="btn btn-light" onclick="exportCSV('recruiters')">Export CSV</button></div><div id="table-recruiters"></div>
+</section>
+<section class="section" id="page-reports">
+  <div class="page-head"><div><h1>Reports & Backup</h1><p>Export your prototype records or restore a previous backup.</p></div></div>
+  <div class="panel"><h3>Export data</h3><p class="muted">Download all modules as a JSON backup. Keep this file in a safe place. It contains the records stored in this browser.</p><button class="btn btn-primary" onclick="backupData()">Download full JSON backup</button> <button class="btn btn-light" onclick="exportAllCSV()">Export all modules as CSV files</button></div>
+  <div class="panel"><h3>Restore backup</h3><p class="muted">Restore a JSON backup created by this prototype. Restoring replaces the current browser data.</p><input type="file" id="restoreFile" accept=".json,application/json" class="field"><br><br><button class="btn btn-success" onclick="restoreData()">Restore selected backup</button></div>
+  <div class="panel"><h3>Record counts</h3><div id="reportCounts" class="muted"></div></div>
+</section>
+<section class="section" id="page-settings">
+  <div class="page-head"><div><h1>Settings & Setup Guide</h1><p>Important information before connecting live cloud services.</p></div></div>
+  <div class="panel"><h3>Current prototype configuration</h3><p><b>Storage:</b> Browser localStorage</p><p><b>Hosting:</b> GitHub Pages compatible</p><p><b>Google Drive:</b> Not connected in this prototype</p><p><b>Authentication:</b> Not implemented; this page is not access-protected.</p></div>
+  <div class="panel"><h3>Next steps for production</h3><ol><li>Create a secure backend and database for candidate, company, vacancy and application records.</li><li>Configure Google OAuth consent and a restricted Drive integration for resume uploads.</li><li>Store resume files in a private Drive folder; store only file IDs and metadata in the database.</li><li>Implement server-side role permissions for Super Admin and recruiters.</li><li>Add audit logs, validation, file-type/size checks and backup/restore procedures.</li><li>Only then publish real candidate information collection on the public website.</li></ol></div>
+  <div class="panel"><h3>Data handling reminder</h3><p class="muted">Candidate resumes contain personal information. Do not make the Drive folder public or expose Google refresh tokens, service-account keys, database service-role keys or passwords in HTML/JavaScript.</p></div>
+</section>
+<p class="footer-note">© <span id="year"></span> Bright Venture Consultancy · Admin Panel prototype · Version 1.0</p>
+</div></main></div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="icon-btn" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="modal-body"><div class="form-grid" id="formFields"></div></div><div class="modal-foot"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save record</button></div></form></div>
 </div>
-
 <div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let VACS = [], CANDS = [], editingId = null;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function toast(msg, isErr) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.style.borderColor = isErr ? '#f87171' : 'rgba(255,255,255,.2)';
-  t.classList.add('show');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 3200);
-}
-
-/* ---------- auth ---------- */
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('loginErr').textContent = '';
-  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-  if (error) { $('loginErr').textContent = 'Wrong email or password.'; return; }
-  $('password').value = '';
-  showApp();
-});
-async function signOut() {
-  await sb.auth.signOut();
-  $('appView').hidden = true;
-  $('loginView').hidden = false;
-}
-async function showApp() {
-  const { data } = await sb.auth.getSession();
-  if (!data.session) { $('loginView').hidden = false; $('appView').hidden = true; return; }
-  $('loginView').hidden = true;
-  $('appView').hidden = false;
-  await Promise.all([loadVacancies(), loadCandidates()]);
-}
-
-/* ---------- tabs ---------- */
-function showTab(t) {
-  $('vacPanel').hidden = t !== 'vac';
-  $('candPanel').hidden = t !== 'cand';
-  $('tabVac').classList.toggle('active', t === 'vac');
-  $('tabCand').classList.toggle('active', t === 'cand');
-}
-
-/* ---------- vacancies ---------- */
-async function loadVacancies() {
-  const { data, error } = await sb.from('vacancies').select('*').order('created_at', { ascending: false });
-  if (error) return toast(error.message, true);
-  VACS = data;
-  renderVacancies();
-  $('sLive').textContent = VACS.filter(v => v.active).length;
-  $('sAll').textContent = VACS.length;
-}
-function renderVacancies() {
-  const q = $('vq').value.toLowerCase();
-  const rows = VACS.filter(v => JSON.stringify(v).toLowerCase().includes(q));
-  if (!rows.length) { $('vacTable').innerHTML = '<p class="muted" style="padding:24px;text-align:center">No vacancies yet.</p>'; return; }
-  $('vacTable').innerHTML = `<table><thead><tr><th>Title</th><th>Location</th><th>Salary</th><th>Website</th><th></th></tr></thead><tbody>${
-    rows.map(v => `<tr>
-      <td>${esc(v.title)}</td><td>${esc(v.location)}</td><td>${esc(v.salary)}</td>
-      <td><button class="btn sm" onclick="toggleVacancy('${v.id}', ${!v.active})"><span class="pill ${v.active ? 'ok' : ''}">${v.active ? 'Live' : 'Hidden'}</span></button></td>
-      <td style="white-space:nowrap">
-        <button class="btn sm" onclick="openVacancy('${v.id}')">Edit</button>
-        <button class="btn sm danger" onclick="deleteVacancy('${v.id}')">Delete</button>
-      </td></tr>`).join('')}</tbody></table>`;
-}
-function openVacancy(id) {
-  editingId = id || null;
-  const v = id ? VACS.find(x => x.id === id) : {};
-  $('vacTitle').textContent = id ? 'Edit vacancy' : 'Add vacancy';
-  const f = $('vacForm');
-  ['title','category','location','experience','salary','description'].forEach(k => f[k].value = v[k] || '');
-  f.job_type.value = v.job_type || 'Full-time';
-  f.active.checked = id ? !!v.active : true;
-  $('vacModal').classList.add('show');
-}
-function closeVacancy() { $('vacModal').classList.remove('show'); }
-$('vacForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const row = {
-    title: f.title.value.trim(), category: f.category.value.trim(), location: f.location.value.trim(),
-    experience: f.experience.value.trim(), salary: f.salary.value.trim(), job_type: f.job_type.value,
-    description: f.description.value.trim(), active: f.active.checked
-  };
-  $('vacSave').disabled = true;
-  const res = editingId
-    ? await sb.from('vacancies').update(row).eq('id', editingId)
-    : await sb.from('vacancies').insert(row);
-  $('vacSave').disabled = false;
-  if (res.error) return toast(res.error.message, true);
-  closeVacancy();
-  toast('Vacancy saved');
-  loadVacancies();
-});
-async function toggleVacancy(id, active) {
-  const { error } = await sb.from('vacancies').update({ active }).eq('id', id);
-  if (error) return toast(error.message, true);
-  loadVacancies();
-}
-async function deleteVacancy(id) {
-  if (!confirm('Delete this vacancy? This cannot be undone.')) return;
-  const { error } = await sb.from('vacancies').delete().eq('id', id);
-  if (error) return toast(error.message, true);
-  toast('Vacancy deleted');
-  loadVacancies();
-}
-
-/* ---------- candidates ---------- */
-const STATUSES = ['New','Screening','Interview','Selected','Rejected','Joined'];
-async function loadCandidates() {
-  const { data, error } = await sb.from('candidates').select('*').order('created_at', { ascending: false });
-  if (error) return toast(error.message, true);
-  CANDS = data;
-  renderCandidates();
-  $('sCand').textContent = CANDS.length;
-}
-function renderCandidates() {
-  const q = $('cq').value.toLowerCase();
-  const rows = CANDS.filter(c => JSON.stringify(c).toLowerCase().includes(q));
-  if (!rows.length) { $('candTable').innerHTML = '<p class="muted" style="padding:24px;text-align:center">No candidates yet.</p>'; return; }
-  $('candTable').innerHTML = `<table><thead><tr><th>Name</th><th>Phone</th><th>Applied for</th><th>Experience</th><th>Stage</th><th></th></tr></thead><tbody>${
-    rows.map(c => `<tr>
-      <td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.applied_position)}</td><td>${esc(c.experience)}</td>
-      <td><select class="field" style="width:auto;padding:5px" onchange="setStatus('${c.id}', this.value)">${
-        STATUSES.map(s => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
-      <td style="white-space:nowrap">
-        ${c.resume_url ? `<a class="btn sm" href="${esc(c.resume_url)}" target="_blank">Resume</a>` : ''}
-        <button class="btn sm danger" onclick="deleteCandidate('${c.id}')">Delete</button>
-      </td></tr>`).join('')}</tbody></table>`;
-}
-async function setStatus(id, status) {
-  const { error } = await sb.from('candidates').update({ status }).eq('id', id);
-  if (error) return toast(error.message, true);
-  toast('Stage updated');
-}
-async function deleteCandidate(id) {
-  if (!confirm('Delete this candidate record?')) return;
-  const { error } = await sb.from('candidates').delete().eq('id', id);
-  if (error) return toast(error.message, true);
-  toast('Candidate deleted');
-  loadCandidates();
-}
-
-sb.auth.onAuthStateChange((_event, session) => {
-  if (!session) { $('appView').hidden = true; $('loginView').hidden = false; }
-});
-showApp();
+const MODULES={
+ candidates:{label:'Candidate',fields:[['name','Full name','text',true],['phone','Phone','tel',true],['email','Email','email'],['city','Current city','text'],['qualification','Qualification','text'],['experience','Experience (years)','number'],['skills','Skills','text'],['expectedSalary','Expected salary','text'],['status','Status','select',['Active','Placed','On Hold']],['resumeUrl','Resume Drive link / reference','url'],['notes','Notes','textarea']]},
+ companies:{label:'Company',fields:[['name','Company name','text',true],['contact','Contact person','text'],['phone','Phone','tel'],['email','Email','email'],['city','City','text'],['industry','Industry','text'],['website','Website','url'],['status','Client status','select',['Active','Prospect','Inactive']],['notes','Notes','textarea']]},
+ vacancies:{label:'Vacancy',fields:[['title','Job title','text',true],['company','Company','text',true],['location','Location','text'],['department','Department','text'],['openings','Number of openings','number'],['experience','Experience required','text'],['salary','Salary range','text'],['employment','Employment type','select',['Full-time','Part-time','Contract','Freelance']],['status','Status','select',['Open','On Hold','Closed']],['description','Job description','textarea']]},
+ applications:{label:'Application',fields:[['candidate','Candidate name','text',true],['vacancy','Vacancy / designation','text',true],['company','Company','text'],['appliedDate','Application date','date'],['stage','Application stage','select',['Applied','Screening','Interview','Selected','Rejected','Joined']],['recruiter','Assigned recruiter','text'],['notes','Notes','textarea']]},
+ interviews:{label:'Interview',fields:[['candidate','Candidate name','text',true],['vacancy','Vacancy / designation','text'],['company','Company','text'],['date','Interview date','date'],['time','Interview time','time'],['mode','Mode','select',['Phone','Google Meet','Video','In-person']],['interviewer','Interviewer','text'],['result','Result','select',['Scheduled','Pending','Selected','Rejected','Reschedule']],['notes','Feedback / notes','textarea']]},
+ recruiters:{label:'Recruiter',fields:[['name','Recruiter name','text',true],['phone','Phone','tel'],['email','Email','email'],['specialisation','Specialisation','text'],['status','Status','select',['Active','Inactive']],['notes','Notes','textarea']]}
+};
+const KEY='bv_admin_prototype_v1';
+let db=loadDB(), currentModule='', editingId=null;
+function emptyDB(){return {candidates:[],companies:[],vacancies:[],applications:[],interviews:[],recruiters:[]}}
+function loadDB(){try{return {...emptyDB(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return emptyDB()}}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));updateDashboard()}
+function uid(){return 'BV-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function showPage(page){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('topTitle').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');if(MODULES[page])renderTable(page);if(page==='dashboard')renderDashboardLists();if(page==='reports')renderReports()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function openAdd(module){currentModule=module;editingId=null;buildForm(module,{});document.getElementById('modalTitle').textContent='Add '+MODULES[module].label;document.getElementById('modalBackdrop').classList.add('show')}
+function openEdit(module,id){let rec=db[module].find(x=>x.id===id);if(!rec)return;currentModule=module;editingId=id;buildForm(module,rec);document.getElementById('modalTitle').textContent='Edit '+MODULES[module].label;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');document.getElementById('recordForm').reset()}
+function buildForm(module,record){let wrap=document.getElementById('formFields');wrap.innerHTML='';MODULES[module].fields.forEach(f=>{let [key,label,type,required,opts]=f;let div=document.createElement('div');div.className='form-group '+(type==='textarea'?'full':'');let control='';if(type==='select'){control=`<select class="field" name="${key}" ${required?'required':''}><option value="">Select...</option>${opts.map(o=>`<option ${record[key]===o?'selected':''}>${o}</option>`).join('')}</select>`}else if(type==='textarea'){control=`<textarea class="field" name="${key}" placeholder="${label}">${esc(record[key]||'')}</textarea>`}else{control=`<input class="field" name="${key}" type="${type}" value="${esc(record[key]||'')}" ${required?'required':''} ${type==='number'?'min="0" step="0.1"':''}>`}div.innerHTML=`<label>${label}${required?' *':''}</label>${control}`;wrap.appendChild(div)})}
+document.getElementById('recordForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),record={};MODULES[currentModule].fields.forEach(f=>record[f[0]]=String(fd.get(f[0])||'').trim());if(editingId){let idx=db[currentModule].findIndex(x=>x.id===editingId);db[currentModule][idx]={...db[currentModule][idx],...record,updatedAt:new Date().toISOString()};toast('Record updated successfully')}else{record.id=uid();record.createdAt=new Date().toISOString();db[currentModule].unshift(record);toast('Record added successfully')}saveDB();closeModal();renderTable(currentModule);renderDashboardLists()});
+function statusPill(value){let v=String(value||'').toLowerCase(),cls=['active','open','selected','joined','placed','scheduled'].includes(v)?'green':['on hold','pending','screening','interview','reschedule','prospect'].includes(v)?'amber':['closed','rejected','inactive'].includes(v)?'red':'';return `<span class="pill ${cls}">${esc(value||'—')}</span>`}
+function renderTable(module){let target=document.getElementById('table-'+module);if(!target)return;let q=(document.getElementById('search-'+module)?.value||'').toLowerCase(),filter=document.getElementById('filter-'+module)?.value||'';let rows=db[module].filter(r=>JSON.stringify(r).toLowerCase().includes(q));if(filter){let field=module==='candidates'?'status':module==='vacancies'?'status':'stage';rows=rows.filter(r=>r[field]===filter)}let cols={candidates:[['name','Candidate'],['phone','Phone'],['city','City'],['experience','Experience'],['skills','Skills'],['status','Status']],companies:[['name','Company'],['contact','Contact'],['phone','Phone'],['city','City'],['industry','Industry'],['status','Status']],vacancies:[['title','Job title'],['company','Company'],['location','Location'],['openings','Openings'],['salary','Salary'],['status','Status']],applications:[['candidate','Candidate'],['vacancy','Vacancy'],['company','Company'],['appliedDate','Applied'],['stage','Stage'],['recruiter','Recruiter']],interviews:[['candidate','Candidate'],['vacancy','Vacancy'],['date','Date'],['time','Time'],['mode','Mode'],['result','Result']],recruiters:[['name','Recruiter'],['phone','Phone'],['email','Email'],['specialisation','Specialisation'],['status','Status']]}[module];if(!rows.length){target.innerHTML='<div class="empty">No records found. Use the Add button to create your first record.</div>';return}target.innerHTML=`<div class="table-wrap"><table class="data-table"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[0]==='status'||c[0]==='stage'||c[0]==='result'?statusPill(r[c[0]]):esc(r[c[0]]||'—')}</td>`).join('')}<td><div class="actions"><button class="icon-btn" title="Edit" onclick="openEdit('${module}','${r.id}')">✎</button><button class="icon-btn" title="Delete" onclick="deleteRecord('${module}','${r.id}')">🗑</button></div></td></tr>`).join('')}</tbody></table></div><div class="muted" style="padding:10px 2px">${rows.length} record(s)</div>`}
+function deleteRecord(module,id){let r=db[module].find(x=>x.id===id);if(!r)return;if(!confirm(`Delete this ${MODULES[module].label.toLowerCase()} record? This cannot be undone.`))return;db[module]=db[module].filter(x=>x.id!==id);saveDB();renderTable(module);renderDashboardLists();toast('Record deleted')}
+function tableMini(rows,fields,module){if(!rows.length)return '<div class="empty">No records yet.</div>';return `<div class="table-wrap"><table class="data-table"><thead><tr>${fields.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.slice(0,5).map(r=>`<tr>${fields.map(f=>`<td>${esc(r[f[0]]||'—')}</td>`).join('')}<td><button class="icon-btn" onclick="openEdit('${module}','${r.id}')">✎</button></td></tr>`).join('')}</tbody></table></div>`}
+function renderDashboardLists(){document.getElementById('recentCandidates').innerHTML=tableMini(db.candidates,[['name','Candidate'],['phone','Phone'],['city','City'],['status','Status']],'candidates');document.getElementById('recentApplications').innerHTML=tableMini(db.applications,[['candidate','Candidate'],['vacancy','Vacancy'],['stage','Stage']],'applications')}
+function updateDashboard(){document.getElementById('statCandidates').textContent=db.candidates.length;document.getElementById('statVacancies').textContent=db.vacancies.filter(x=>x.status==='Open').length;document.getElementById('statCompanies').textContent=db.companies.length;document.getElementById('statApplications').textContent=db.applications.length;renderDashboardLists()}
+function renderReports(){document.getElementById('reportCounts').innerHTML=Object.keys(db).map(k=>`<p><b>${MODULES[k]?.label||k}:</b> ${db[k].length} record(s)</p>`).join('')}
+function renderDashboard(){updateDashboard();renderDashboardLists()}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadBlob(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportCSV(module){let rows=db[module],fields=MODULES[module].fields.map(f=>f[0]);let csv=[fields.join(','),...rows.map(r=>fields.map(k=>csvEscape(r[k])).join(','))].join('\r\n');downloadBlob('\ufeff'+csv,`bright-venture-${module}.csv`,'text/csv;charset=utf-8');toast('CSV export downloaded')}
+function exportAllCSV(){Object.keys(MODULES).forEach((m,i)=>setTimeout(()=>exportCSV(m),i*250))}
+function backupData(){downloadBlob(JSON.stringify({app:'Bright Venture Admin',version:1,exportedAt:new Date().toISOString(),data:db},null,2),'bright-venture-backup.json','application/json');toast('Backup downloaded')}
+function restoreData(){let file=document.getElementById('restoreFile').files[0];if(!file){toast('Please select a JSON backup first');return}let reader=new FileReader();reader.onload=()=>{try{let parsed=JSON.parse(reader.result),incoming=parsed.data||parsed;if(!confirm('Restore will replace all current records in this browser. Continue?'))return;db={...emptyDB(),...incoming};saveDB();Object.keys(MODULES).forEach(renderTable);renderReports();toast('Backup restored')}catch(e){alert('Invalid backup file')}};reader.readAsText(file)}
+function renderTableAll(){Object.keys(MODULES).forEach(renderTable)}
+document.getElementById('year').textContent=new Date().getFullYear();
+renderDashboard();
 </script>
 </body>
 </html>
