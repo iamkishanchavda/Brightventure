@@ -16,6 +16,10 @@ function doPost(e) {
     if (!sheet.getRange('Q1').getValue()) sheet.getRange('Q1').setValue('Resume Link');
     if (!sheet.getRange('R1').getValue()) sheet.getRange('R1').setValue('Submitted At');
 
+    // Accept older field names too, so a mismatch never silently skips the upload
+    data.resumeFileName = data.resumeFileName || data.resumeName || '';
+    data.company = data.company || data.currentPreviousCompany || '';
+
     let resumeUrl = '';
     if (data.resumeBase64 && data.resumeFileName) {
       const folder = DriveApp.getFolderById(FOLDER_ID);

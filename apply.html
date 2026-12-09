@@ -895,7 +895,7 @@
           highestQualification: document.getElementById('fQual').value.trim(),
           currentDesignation: document.getElementById('fDesig').value.trim(),
           department: document.getElementById('fDept').value.trim(),
-          currentPreviousCompany: document.getElementById('fCompany').value.trim(),
+          company: document.getElementById('fCompany').value.trim(),
           totalExperience: document.getElementById('fExp').value.trim(),
           noticePeriod: document.getElementById('fNotice').value.trim(),
           preferredLocation: document.getElementById('fPrefLoc').value.trim(),
@@ -903,8 +903,8 @@
           expectedSalary: document.getElementById('fExpSal').value.trim(),
           reasonForChange: document.getElementById('fReason').value.trim(),
           appliedPosition: posEl.value.trim(),
-          resumeName: resumeFile.name,
-          resumeMimeType: resumeFile.type,
+          resumeFileName: resumeFile.name,
+          resumeMimeType: resumeFile.type || (/\.pdf$/i.test(resumeFile.name) ? 'application/pdf' : 'image/jpeg'),
           resumeBase64: base64Data
         };
 
