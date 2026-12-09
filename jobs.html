@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Current Job Openings | Bright Venture Consultancy</title>
-  <meta name="description" content="Browse current job openings from Bright Venture Consultancy across Gujarat and Pan-India. Free job placement for candidates." />
-
+  <meta name="description" content="Browse all current job openings from Bright Venture Consultancy across Jamnagar, Gujarat and Pan-India. Free job placement for candidates." />
+  
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,9 +22,10 @@
       --border-grey: #DCE3EA;
       --text-main: #1F2933;
       --text-muted: #52606D;
-      --shadow-sm: 0 6px 18px rgba(16,42,67,0.07);
-      --shadow-md: 0 14px 36px rgba(16,42,67,0.13);
+      --shadow-sm: 0 6px 18px rgba(16, 42, 67, 0.07);
+      --shadow-md: 0 14px 36px rgba(16, 42, 67, 0.13);
       --radius: 14px;
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -40,9 +40,9 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
-      background: var(--white);
+      background-color: var(--white);
       line-height: 1.65;
       overflow-x: hidden;
     }
@@ -69,7 +69,6 @@
       padding: 0 20px;
     }
 
-    /* TOP BAR */
     .top-bar {
       background: var(--navy-dark);
       color: #CBD2D9;
@@ -85,8 +84,7 @@
       gap: 10px;
     }
 
-    .top-bar-left,
-    .top-bar-right {
+    .top-bar-left, .top-bar-right {
       display: flex;
       align-items: center;
       gap: 18px;
@@ -94,8 +92,8 @@
     }
 
     .badge-india {
-      background: rgba(36,116,197,0.25);
-      border: 1px solid rgba(144,205,244,0.35);
+      background: rgba(36, 116, 197, 0.25);
+      border: 1px solid rgba(144, 205, 244, 0.35);
       color: #90CDF4;
       padding: 2px 10px;
       border-radius: 999px;
@@ -103,16 +101,14 @@
       font-size: 0.78rem;
     }
 
-    /* HEADER */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(220,227,234,0.75);
-      box-shadow: 0 4px 18px rgba(16,42,67,0.05);
+      border-bottom: 1px solid rgba(220, 227, 234, 0.75);
+      box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
     }
 
     .nav-inner {
@@ -121,12 +117,6 @@
       justify-content: space-between;
       height: 80px;
       gap: 12px;
-    }
-
-    .logo-wrap h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
     }
 
     nav ul {
@@ -143,9 +133,31 @@
       padding: 5px 2px;
     }
 
-    nav a:hover,
-    nav a.active {
+    nav a:hover, nav a.active {
       color: var(--corp-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--corp-blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #1d5f9e;
     }
 
     .mobile-toggle {
@@ -158,252 +170,29 @@
       cursor: pointer;
     }
 
-    /* PAGE BANNER */
     .page-banner {
-      background: linear-gradient(135deg,var(--navy-dark),var(--navy));
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: var(--white);
       padding: 54px 0 46px;
       text-align: center;
     }
-
-    .page-banner h1 {
-      color: var(--white);
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-
-    .page-banner p {
-      color: #CBD5E0;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    /* JOB SECTION */
-    .jobs-section {
-      padding: 46px 0 78px;
-      background:
-        radial-gradient(circle at 10% 10%,rgba(36,116,197,0.06),transparent 35%),
-        radial-gradient(circle at 90% 70%,rgba(196,22,28,0.04),transparent 30%),
-        var(--light-grey);
-    }
-
-    .back-home {
-      color: var(--corp-blue);
-      font-weight: 600;
-      display: inline-block;
-      margin-bottom: 22px;
-    }
-
-    /* GLASS FILTER */
-    .bv-filter-container {
-      max-width: 1150px;
-      margin: 0 auto 28px;
-      padding: 30px;
-      border-radius: 22px;
-      position: relative;
-      overflow: hidden;
-      background: rgba(255,255,255,0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.85);
-      box-shadow: 0 12px 45px rgba(15,35,75,0.12);
-    }
-
-    .bv-filter-container::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 2px;
-      border-radius: 22px;
-      background: linear-gradient(
-        120deg,
-        #123c8c,
-        #36a5ff,
-        #e52b38,
-        #123c8c
-      );
-      background-size: 300% 300%;
-      animation: bvGradient 7s ease infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box,
-                    linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    @keyframes bvGradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .bv-filter-heading {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      position: relative;
-    }
-
-    .bv-filter-logo {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 15px;
-      color: white;
-      font-size: 19px;
-      font-weight: 900;
-      background: linear-gradient(135deg,#123c8c,#267de0,#e52b38);
-      background-size: 200% 200%;
-      animation: bvGradient 5s ease infinite;
-      box-shadow: 0 5px 20px rgba(18,60,140,0.25);
-    }
-
-    .bv-filter-heading h2 {
-      margin: 0 0 5px;
-      font-size: 25px;
-      font-weight: 750;
-      color: #142b50;
-    }
-
-    .bv-filter-heading p {
-      margin: 0;
-      font-size: 14px;
-      color: #68758a;
-    }
-
-    .bv-filter-grid {
-      display: grid;
-      grid-template-columns: repeat(4,minmax(0,1fr));
-      gap: 18px;
-      position: relative;
-    }
-
-    .bv-filter-field label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #253956;
-    }
-
-    .bv-input-wrap {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      height: 52px;
-      padding: 0 13px;
-      border: 1px solid rgba(120,140,170,0.25);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.8);
-      transition: 0.3s ease;
-    }
-
-    .bv-input-wrap:focus-within {
-      border-color: #2878d7;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(40,120,215,0.12);
-    }
-
-    .bv-icon {
-      font-size: 21px;
-      color: #2868b7;
-      margin-right: 10px;
-      flex-shrink: 0;
-    }
-
-    .bv-input-wrap input,
-    .bv-input-wrap select {
-      width: 100%;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #26364d;
-      font-size: 13px;
-      font-family: inherit;
-    }
-
-    .bv-input-wrap input::placeholder {
-      color: #929eae;
-    }
-
-    .bv-input-wrap select {
-      cursor: pointer;
-    }
-
-    .bv-filter-action {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      margin-top: 25px;
-      position: relative;
-    }
-
-    #bv-search-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 15px 35px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(110deg,#123c8c,#267de0,#e52b38);
-      background-size: 200% 200%;
-      animation: bvGradient 5s ease infinite;
-      box-shadow: 0 7px 20px rgba(18,60,140,0.2);
-      transition: 0.3s ease;
-    }
-
-    #bv-search-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(18,60,140,0.3);
-    }
-
-    #bv-search-btn span {
-      font-size: 19px;
-      margin-right: 7px;
-    }
-
-    .bv-reset-btn {
-      padding: 14px 22px;
-      border-radius: 12px;
-      border: 1px solid rgba(100,120,150,0.3);
-      color: #43536a;
-      background: rgba(255,255,255,0.7);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .bv-reset-btn:hover {
-      background: #fff;
-      border-color: #2878d7;
-    }
-
-    /* RESULT COUNT */
-    #resultCount {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    /* JOB CARDS */
-    .jobs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill,minmax(340px,1fr));
-      gap: 22px;
-    }
-
+    
+    .page-banner h1 { color: var(--white); font-size: 2.2rem; margin-bottom: 10px; }
+    .page-banner p { color: #CBD5E0; max-width: 680px; margin: 0 auto; }
+    
+    .jobs-section { padding: 46px 0 78px; background: var(--light-grey); }
+    .filter-bar { display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-bottom: 14px; }
+    .filter-bar input, .filter-bar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-grey); border-radius: 10px; font-size: 0.95rem; background: var(--white); outline: none; transition: border-color 0.25s; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: var(--corp-blue); box-shadow: 0 0 0 3px rgba(36,116,197,0.15); }
+    
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+    
+    /* Exact Homepage Hover Animation */
     .job-card {
-      background: var(--white);
-      border: 1px solid var(--border-grey);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-top: 4px solid var(--corp-blue);
       border-radius: var(--radius);
       padding: 24px;
@@ -412,179 +201,70 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.25s ease,box-shadow 0.25s ease;
+      transition: transform 0.38s var(--smooth), box-shadow 0.38s var(--smooth), border-color 0.38s var(--smooth), background 0.38s var(--smooth);
     }
-
     .job-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 18px 40px rgba(36, 116, 197, 0.16);
+      border-top-color: var(--brand-red);
     }
 
-    .job-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .job-badge { background: rgba(36, 116, 197, 0.12); color: var(--corp-blue); border: 1px solid rgba(36, 116, 197, 0.25); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .job-card h3 { font-size: 1.12rem; margin-bottom: 6px; color: var(--navy); }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+    .job-desc { font-size: 0.9rem; color: var(--text-main); margin-bottom: 15px; }
+    .job-salary { color: var(--navy); font-weight: 700; margin-bottom: 15px; }
+    
+    .btn-apply { 
+      display: block; 
+      text-align: center; 
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.92), rgba(21, 90, 166, 0.96)); 
+      color: var(--white); 
+      border: 1px solid rgba(144, 205, 244, 0.65); 
+      padding: 11px 16px; 
+      border-radius: 10px; 
+      font-weight: 700; 
+      font-size: 0.92rem; 
+      transition: all 0.3s ease;
     }
+    .btn-apply:hover { background: linear-gradient(135deg, #2474C5, #102A43); }
 
-    .job-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
+    footer { background: var(--navy-dark); color: #CBD2D9; padding: 40px 0 20px; margin-top: 60px; }
+    .footer-bottom { text-align: center; font-size: 0.85rem; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
 
-    .job-desc {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      margin-bottom: 15px;
-    }
-
-    .btn-apply {
-      background: var(--corp-blue);
-      color: var(--white);
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      display: block;
-      transition: background 0.25s ease;
-    }
-
-    .btn-apply:hover {
-      background: var(--navy);
-    }
-
-    .no-jobs {
-      grid-column: 1 / -1;
-      background: rgba(255,255,255,0.85);
-      border: 1px solid var(--border-grey);
-      border-radius: 14px;
-      padding: 35px 20px;
-      text-align: center;
-      color: var(--text-muted);
-    }
-
-    .no-jobs h3 {
-      margin-bottom: 8px;
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--navy-dark);
-      color: #CBD2D9;
-      padding: 40px 0 20px;
-      margin-top: 0;
-    }
-
-    .footer-bottom {
-      text-align: center;
-      font-size: 0.85rem;
-      margin-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 20px;
-    }
-
-    /* RESPONSIVE */
     @media (max-width: 900px) {
-      nav ul {
-        display: none;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        width: 100%;
-        background: var(--white);
-        flex-direction: column;
-        padding: 20px;
-        box-shadow: var(--shadow-md);
-      }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .mobile-toggle {
-        display: block;
-      }
-
-      .bv-filter-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .page-banner {
-        padding: 42px 15px;
-      }
-
-      .page-banner h1 {
-        font-size: 1.75rem;
-      }
-
-      .jobs-section {
-        padding: 30px 0 55px;
-      }
-
-      .bv-filter-container {
-        padding: 22px 16px;
-      }
-
-      .bv-filter-heading h2 {
-        font-size: 21px;
-      }
-
-      .bv-filter-heading p {
-        font-size: 12px;
-      }
-
-      .bv-filter-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .bv-filter-action {
-        flex-direction: column;
-      }
-
-      #bv-search-btn,
-      .bv-reset-btn {
-        width: 100%;
-      }
-
-      .jobs-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .job-card {
-        padding: 20px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bv-filter-container::before,
-      .bv-filter-logo,
-      #bv-search-btn {
-        animation: none;
-      }
-
-      * {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
+      .filter-bar { grid-template-columns: 1fr; }
+      nav ul { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: var(--shadow-md); }
+      nav ul.open { display: flex; }
+      .mobile-toggle { display: block; }
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M0MEBW4MKH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-M0MEBW4MKH');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqe2je6q6w");
+</script>
 </head>
-
 <body>
 
-  <!-- HEADER -->
   <header>
     <div class="container nav-inner">
-
       <a href="index.html" class="logo-wrap">
         <h2>BRIGHT <span style="color:var(--brand-red);">VENTURE</span></h2>
       </a>
-
       <nav>
         <ul id="navMenu">
           <li><a href="index.html">Home</a></li>
@@ -592,13 +272,10 @@
           <li><a href="index.html#contact">Contact Us</a></li>
         </ul>
       </nav>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
-
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
     </div>
   </header>
 
-  <!-- PAGE BANNER -->
   <div class="page-banner">
     <div class="container">
       <h1>All Current Job Openings</h1>
@@ -606,100 +283,23 @@
     </div>
   </div>
 
-  <!-- JOB SECTION -->
   <section class="jobs-section">
     <div class="container">
+      <a href="index.html" style="color:var(--corp-blue); font-weight:600; display:inline-block; margin-bottom:18px;">← Back to Home</a>
+      
+      <!-- Filter and Search Bar -->
+      <div class="filter-bar">
+        <input type="search" id="jobSearch" placeholder="Search by job title, location, or keywords..." />
+        <select id="jobCategory">
+          <option value="">All Categories (Current & Future)</option>
+        </select>
+      </div>
 
-      <a href="index.html" class="back-home">← Back to Home</a>
-
-      <!-- GLASSY JOB FILTER -->
-      <section class="bv-filter-container">
-
-        <div class="bv-filter-heading">
-          <div class="bv-filter-logo">BV</div>
-          <div>
-            <h2>Find Your Perfect Job</h2>
-            <p>Discover opportunities that match your skills and preferences.</p>
-          </div>
-        </div>
-
-        <div class="bv-filter-grid">
-
-          <!-- JOB TITLE / SKILLS -->
-          <div class="bv-filter-field">
-            <label for="bv-job-search">Job Title / Skills</label>
-            <div class="bv-input-wrap">
-              <span class="bv-icon">⌕</span>
-              <input
-                type="search"
-                id="bv-job-search"
-                placeholder="e.g. Accountant, Sales, CNC..."
-                autocomplete="off"
-              />
-            </div>
-          </div>
-
-          <!-- LOCATION -->
-          <div class="bv-filter-field">
-            <label for="bv-location">City / Location</label>
-            <div class="bv-input-wrap">
-              <span class="bv-icon">⌖</span>
-              <input
-                type="text"
-                id="bv-location"
-                placeholder="e.g. Rajkot, Jamnagar..."
-                autocomplete="off"
-              />
-            </div>
-          </div>
-
-          <!-- CATEGORY -->
-          <div class="bv-filter-field">
-            <label for="bv-category">Job Category</label>
-            <div class="bv-input-wrap">
-              <span class="bv-icon">▤</span>
-              <select id="bv-category">
-                <option value="">All Categories</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- GENDER -->
-          <div class="bv-filter-field">
-            <label for="bv-gender">Gender</label>
-            <div class="bv-input-wrap">
-              <span class="bv-icon">♙</span>
-              <select id="bv-gender">
-                <option value="">Any Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Any">Any</option>
-              </select>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="bv-filter-action">
-          <button type="button" id="bv-search-btn">
-            <span>⌕</span> Search Now
-          </button>
-
-          <button type="button" id="bv-reset-btn" class="bv-reset-btn">
-            Reset Filters
-          </button>
-        </div>
-
-      </section>
-
-      <!-- RESULTS -->
-      <div id="resultCount" aria-live="polite">Loading openings...</div>
+      <div id="resultCount" style="margin-bottom:20px; color:var(--text-muted);">Loading openings...</div>
       <div class="jobs-grid" id="jobsGrid"></div>
-
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-bottom">
@@ -708,289 +308,110 @@
     </div>
   </footer>
 
-  <!-- EXISTING VACANCY DATA SCRIPT -->
+  <!-- Include your frontend JS file -->
   <script src="vacancies.js"></script>
-
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    /* MOBILE NAVIGATION */
     const mobileToggle = document.getElementById('mobileToggle');
     const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
 
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
+    let allJobsCache = [];
 
-    /* FILTER ELEMENTS */
-    const jobSearchInput = document.getElementById('bv-job-search');
-    const locationInput = document.getElementById('bv-location');
-    const categorySelect = document.getElementById('bv-category');
-    const genderSelect = document.getElementById('bv-gender');
-    const searchButton = document.getElementById('bv-search-btn');
-    const resetButton = document.getElementById('bv-reset-btn');
+    // ===== RENDER & FILTER ALL OPENINGS ON JOBS.HTML =====
+    bvGetJobs().then(jobs => {
+      allJobsCache = jobs;
+      const grid = document.getElementById('jobsGrid');
+      const countEl = document.getElementById('resultCount');
+      const categorySelect = document.getElementById('jobCategory');
+      
+      if (!grid) return;
 
-    const jobsGrid = document.getElementById('jobsGrid');
-    const resultCount = document.getElementById('resultCount');
-
-    let allJobs = [];
-
-    /* NORMALIZE TEXT FOR SEARCH */
-    function normalizeText(value) {
-      return String(value || '')
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, ' ');
-    }
-
-    /* GET FIELD USING POSSIBLE COLUMN NAMES */
-    function getJobField(job, possibleNames) {
-      const keys = Object.keys(job || {});
-
-      for (const name of possibleNames) {
-        const matchingKey = keys.find(
-          key => normalizeText(key) === normalizeText(name)
-        );
-
-        if (matchingKey && job[matchingKey] !== undefined) {
-          return String(job[matchingKey] || '').trim();
-        }
-      }
-
-      return '';
-    }
-
-    /* GET JOB TITLE */
-    function getTitle(job) {
-      return getJobField(job, [
-        'Job Title',
-        'JobTitle',
-        'Title',
-        'Position',
-        'Designation',
-        'Job Designation'
-      ]) || 'Open Position';
-    }
-
-    /* GET JOB CATEGORY */
-    function getCategory(job) {
-      return getJobField(job, [
-        'Category',
-        'Job Category',
-        'Department',
-        'Job Department'
-      ]) || 'General';
-    }
-
-    /* GET JOB LOCATION */
-    function getLocation(job) {
-      return getJobField(job, [
-        'Location',
-        'City',
-        'Job Location',
-        'Work Location'
-      ]) || 'Jamnagar / Gujarat';
-    }
-
-    /* GET GENDER REQUIREMENT */
-    function getGender(job) {
-      const keys = Object.keys(job || {});
-
-      const matchingKey = keys.find(key =>
-        /gender/i.test(key)
-      );
-
-      return matchingKey
-        ? String(job[matchingKey] || '').trim()
-        : '';
-    }
-
-    /* ACTIVE JOBS ONLY */
-    function isActiveJob(job) {
-      const status = getJobField(job, ['Active', 'Status']);
-
-      return !status || status.toLowerCase() === 'yes' ||
-        status.toLowerCase() === 'active';
-    }
-
-    /* POPULATE CATEGORY OPTIONS FROM VACANCY DATA */
-    function populateCategories() {
-      const categories = [
-        ...new Set(
-          allJobs
-            .filter(isActiveJob)
-            .map(job => getCategory(job))
-            .filter(category => category && category !== 'General')
-        )
-      ].sort((a, b) => a.localeCompare(b));
-
-      categorySelect.innerHTML =
-        '<option value="">All Categories</option>';
-
-      categories.forEach(category => {
-        const option = document.createElement('option');
-        option.value = category;
-        option.textContent = category;
-        categorySelect.appendChild(option);
-      });
-    }
-
-    /* SEARCH JOB TITLE AND SKILLS */
-    function matchesJobSearch(job, searchText) {
-      if (!searchText) return true;
-
-      const searchableFields = Object.entries(job)
-        .filter(([key]) =>
-          /title|position|designation|skill|description|requirement|qualification|role|experience|department/i.test(key)
-        )
-        .map(([, value]) => String(value || ''));
-
-      searchableFields.push(getTitle(job));
-
-      return normalizeText(searchableFields.join(' '))
-        .includes(normalizeText(searchText));
-    }
-
-    /* SEARCH LOCATION */
-    function matchesLocation(job, locationText) {
-      if (!locationText) return true;
-
-      const jobLocation = [
-        getLocation(job),
-        getJobField(job, ['City', 'Location', 'Job Location', 'Work Location'])
-      ].join(' ');
-
-      return normalizeText(jobLocation)
-        .includes(normalizeText(locationText));
-    }
-
-    /* SEARCH CATEGORY */
-    function matchesCategory(job, selectedCategory) {
-      if (!selectedCategory) return true;
-
-      return normalizeText(getCategory(job)) ===
-        normalizeText(selectedCategory);
-    }
-
-    /* SEARCH GENDER */
-    function matchesGender(job, selectedGender) {
-      if (!selectedGender) return true;
-
-      const jobGender = normalizeText(getGender(job));
-
-      // If the vacancy has no gender restriction,
-      // treat it as open to all genders.
-      if (!jobGender || ['any', 'all', 'both', 'male/female', 'male and female'].includes(jobGender)) {
-        return true;
-      }
-
-      if (selectedGender === 'Any') {
-        return ['any', 'all', 'both', 'male/female', 'male and female'].includes(jobGender);
-      }
-
-      return jobGender === normalizeText(selectedGender);
-    }
-
-    /* DISPLAY JOBS */
-    function displayJobs(jobs) {
-      const activeJobs = jobs.filter(isActiveJob);
-
-      if (activeJobs.length === 0) {
-        jobsGrid.innerHTML = `
-          <div class="no-jobs">
-            <h3>No matching jobs found</h3>
-            <p>Try changing your search criteria or resetting the filters.</p>
-          </div>
-        `;
-
-        resultCount.textContent = '0 job openings found.';
+      if (!jobs.length) {
+        if (countEl) countEl.textContent = "No open positions found right now.";
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No open positions found right now. Please check back later.</p>';
         return;
       }
 
-      jobsGrid.innerHTML = activeJobs
-        .map(job => bvJobCardHTML(job))
-        .filter(Boolean)
-        .join('');
-
-      const visibleCards = jobsGrid.querySelectorAll('.job-card').length;
-
-      resultCount.textContent =
-        `${visibleCards} job opening${visibleCards === 1 ? '' : 's'} found.`;
-    }
-
-    /* APPLY FILTERS */
-    function applyFilters() {
-      const searchText = jobSearchInput.value.trim();
-      const locationText = locationInput.value.trim();
-      const selectedCategory = categorySelect.value;
-      const selectedGender = genderSelect.value;
-
-      const filteredJobs = allJobs.filter(job => {
-        return (
-          isActiveJob(job) &&
-          matchesJobSearch(job, searchText) &&
-          matchesLocation(job, locationText) &&
-          matchesCategory(job, selectedCategory) &&
-          matchesGender(job, selectedGender)
-        );
+      // Populate dynamic category filter dropdown from current & future sheet data
+      const categories = [...new Set(jobs.map(j => j.Category || j.Department || "General").filter(Boolean))];
+      categories.sort().forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
       });
 
-      displayJobs(filteredJobs);
-    }
-
-    /* RESET FILTERS */
-    function resetFilters() {
-      jobSearchInput.value = '';
-      locationInput.value = '';
-      categorySelect.value = '';
-      genderSelect.value = '';
-
-      displayJobs(allJobs);
-    }
-
-    /* BUTTON EVENTS */
-    searchButton.addEventListener('click', applyFilters);
-    resetButton.addEventListener('click', resetFilters);
-
-    /* ENTER KEY TO SEARCH */
-    [jobSearchInput, locationInput].forEach(input => {
-      input.addEventListener('keydown', event => {
-        if (event.key === 'Enter') {
-          applyFilters();
-        }
-      });
+      renderJobList(jobs);
     });
 
-    /* LOAD VACANCIES FROM EXISTING GOOGLE SHEET */
-    async function loadJobs() {
-      resultCount.textContent = 'Loading openings...';
+    function renderJobList(jobsToRender) {
+      const grid = document.getElementById('jobsGrid');
+      const countEl = document.getElementById('resultCount');
 
-      try {
-        allJobs = await bvGetJobs();
+      if (!jobsToRender.length) {
+        if (countEl) countEl.textContent = "No matching jobs found.";
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No jobs match your search criteria. Try a different keyword or category.</p>';
+        return;
+      }
 
-        if (!Array.isArray(allJobs)) {
-          allJobs = [];
-        }
+      if (countEl) {
+        countEl.textContent = `Showing ${jobsToRender.length} active openings`;
+      }
 
-        populateCategories();
-        displayJobs(allJobs);
+      grid.innerHTML = jobsToRender.map(j => {
+        const title = j["Job Title"] || j.JobTitle || j.Title || j.Position || "Open Position";
+        const category = j.Category || j.Department || "General";
+        const location = j.Location || "Jamnagar / Gujarat";
+        const experience = j.Experience || "Flexible";
+        const salary = typeof bvFormatSalary === 'function' ? bvFormatSalary(j.Salary) : (j.Salary || "As per standards");
+        const description = j.Description || "";
 
-      } catch (error) {
-        console.error('Unable to load jobs:', error);
-
-        jobsGrid.innerHTML = `
-          <div class="no-jobs">
-            <h3>Unable to load job openings</h3>
-            <p>Please refresh the page and try again later.</p>
+        return `
+          <div class="job-card" data-category="${category}">
+            <div>
+              <div class="job-top">
+                <h3>${title}</h3>
+                <span class="job-badge">${category}</span>
+              </div>
+              <div class="job-meta">
+                <span>📍 ${location}</span>
+                <span>💼 ${experience}</span>
+              </div>
+              <div class="job-salary">💰 ${salary}</div>
+              <p class="job-desc">${description}</p>
+            </div>
+            <a class="btn-apply" href="apply.html?position=${encodeURIComponent(title)}">Apply Now</a>
           </div>
         `;
-
-        resultCount.textContent = 'Unable to load openings.';
-      }
+      }).join('');
     }
 
-    loadJobs();
-  </script>
+    // ===== Real-time Filtering & Searching =====
+    const searchInput = document.getElementById('jobSearch');
+    const categorySelect = document.getElementById('jobCategory');
 
+    function filterJobs() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedCat = categorySelect.value;
+
+      const filtered = allJobsCache.filter(j => {
+        const title = (j["Job Title"] || j.JobTitle || j.Title || j.Position || "").toLowerCase();
+        const loc = (j.Location || "").toLowerCase();
+        const desc = (j.Description || "").toLowerCase();
+        const cat = (j.Category || j.Department || "General");
+
+        const matchesSearch = !query || title.includes(query) || loc.includes(query) || desc.includes(query);
+        const matchesCategory = !selectedCat || cat === selectedCat;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      renderJobList(filtered);
+    }
+
+    searchInput.addEventListener('input', filterJobs);
+    categorySelect.addEventListener('change', filterJobs);
+  </script>
 </body>
 </html>
