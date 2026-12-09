@@ -571,6 +571,8 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Icon image in filter heading (replaces the gradient BV box) */
+    img.bv-filter-icon { background: none; animation: none; box-shadow: none; padding: 0; object-fit: contain; border-radius: 12px; }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M0MEBW4MKH"></script>
@@ -582,8 +584,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zqe2je6q6w");
 </script>
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
 </head>
 
 <body>
@@ -627,7 +627,7 @@
       <section class="bv-filter-container">
 
         <div class="bv-filter-heading">
-          <div class="bv-filter-logo">BV</div>
+          <img src="favicon.png" alt="Bright Venture" class="bv-filter-logo bv-filter-icon" />
           <div>
             <h2>Find Your Perfect Job</h2>
             <p>Discover opportunities that match your skills and preferences.</p>
