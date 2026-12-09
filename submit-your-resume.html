@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Your Resume | Bright Venture Consultancy</title>
+  <meta name="description" content="Submit your resume to Bright Venture Consultancy. Job placement is free for candidates. We will contact you when a matching role opens." />
+  <meta name="keywords" content="Bright Venture Consultancy, Recruitment, Staffing, Manpower Solutions, Jamnagar HR Consultancy, Pan India Placement, Career Solutions, Current Openings" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #102A43;
+      --navy-dark: #091B2C;
+      --corp-blue: #2474C5;
+      --brand-red: #C4161C;
+      --brand-red-dark: #9B0F14;
+      --white: #FFFFFF;
+      --light-grey: #F4F6F8;
+      --border-grey: #DCE3EA;
+      --text-main: #1F2933;
+      --text-muted: #52606D;
+      --shadow-sm: 0 6px 18px rgba(16, 42, 67, 0.07);
+      --shadow-md: 0 14px 36px rgba(16, 42, 67, 0.13);
+      --radius: 14px;
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-bar {
+      background: var(--navy-dark);
+      color: #CBD2D9;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar a {
+      transition: color 0.3s var(--smooth);
+    }
+
+    .top-bar a:hover {
+      color: var(--white);
+    }
+
+    .badge-india {
+      background: rgba(36, 116, 197, 0.25);
+      border: 1px solid rgba(144, 205, 244, 0.35);
+      color: #90CDF4;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border-bottom: 1px solid rgba(220, 227, 234, 0.75);
+      box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--smooth);
+    }
+
+    .logo-wrap:hover {
+      transform: scale(1.02);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color 0.3s var(--smooth), transform 0.3s var(--smooth);
+      position: relative;
+      padding: 5px 2px;
+      white-space: nowrap;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--brand-red);
+      transition: width 0.32s var(--smooth);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--corp-blue);
+      transform: translateY(-1px);
+    }
+
+    nav a:hover::after, nav a.active::after {
+      width: 100%;
+    }
+
+    nav a.nav-openings-pill {
+      background: rgba(36, 116, 197, 0.12);
+      border: 1px solid rgba(36, 116, 197, 0.32);
+      color: var(--corp-blue);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    nav a.nav-openings-pill:hover {
+      background: rgba(36, 116, 197, 0.22);
+      transform: translateY(-2px);
+    }
+
+    nav a.nav-openings-pill::after {
+      display: none;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn, .copy-btn, .mobile-toggle {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 20px rgba(16, 42, 67, 0.15);
+      transition: transform 0.35s var(--smooth), box-shadow 0.35s var(--smooth), background 0.35s var(--smooth), border-color 0.35s var(--smooth);
+      text-align: center;
+    }
+
+    .btn::before, .copy-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s var(--smooth);
+      pointer-events: none;
+    }
+
+    .btn:hover::before, .copy-btn:hover::before {
+      left: 145%;
+    }
+
+    .btn:hover, .copy-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.78), 0 12px 28px rgba(16, 42, 67, 0.24);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.85), rgba(20, 74, 138, 0.9));
+      color: var(--white);
+      border-color: rgba(144, 205, 244, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(36, 116, 197, 0.98), rgba(16, 42, 67, 0.96));
+    }
+
+    .btn-outline-navy {
+      border-color: rgba(16, 42, 67, 0.35);
+      color: var(--navy);
+      background: rgba(16, 42, 67, 0.08);
+    }
+
+    .btn-outline-navy:hover {
+      background: rgba(16, 42, 67, 0.88);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(16, 42, 67, 0.08);
+      border: 1px solid rgba(16, 42, 67, 0.22);
+      padding: 8px 12px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    section {
+      padding: 78px 0;
+      position: relative;
+    }
+
+    .bg-light {
+      background: radial-gradient(circle at 15% 15%, rgba(36, 116, 197, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(196, 22, 28, 0.07) 0%, transparent 45%),
+                  var(--light-grey);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--brand-red);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-grey);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: rgba(244, 246, 248, 0.85);
+      transition: all 0.25s var(--smooth);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--corp-blue);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(36, 116, 197, 0.16);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #CBD2D9;
+      padding: 52px 0 24px;
+      border-top: 4px solid var(--brand-red);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: #9FB3C8;
+      margin-top: 12px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    footer ul li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer ul a {
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    footer ul a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #829AB1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(16, 42, 67, 0.92);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 4px solid #25D366;
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.3s var(--smooth);
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1060px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border-grey);
+        box-shadow: var(--shadow-md);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+
+    .page-banner { background: linear-gradient(135deg, var(--navy-dark), var(--navy), #163E68); color: var(--white); padding: 54px 0 46px; text-align: center; }
+    .page-banner h1 { color: var(--white); font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 10px; }
+    .page-banner p { color: #CBD5E0; max-width: 680px; margin: 0 auto; }
+    .page-banner .section-kicker { color: #FC8181; }
+    .back-link { display: inline-block; margin-bottom: 18px; color: var(--corp-blue); font-weight: 600; font-size: 0.92rem; }
+
+    /* ===== Apply page ===== */
+    .apply-section { padding: 46px 0 78px; }
+    .apply-wrap { max-width: 860px; margin: 0 auto; }
+    .apply-card { background: var(--white); border: 1px solid var(--border-grey); border-top: 4px solid var(--brand-red); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 34px; }
+    .apply-card h2 { font-size: 1.45rem; margin-bottom: 6px; }
+    .apply-sub { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 20px; }
+    .job-summary { background: rgba(36,116,197,0.07); border: 1px solid rgba(36,116,197,0.22); border-radius: 12px; padding: 14px 16px; margin-bottom: 24px; }
+    .job-summary small { display: block; color: var(--text-muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .job-summary strong { display: block; font-size: 1.05rem; color: var(--navy); }
+    .job-summary .js-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 0.86rem; color: var(--text-muted); }
+    .form-section-title { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--navy); margin: 22px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-grey); display: flex; align-items: center; gap: 8px; }
+    .form-section-title span { background: var(--navy); color: #fff; width: 24px; height: 24px; border-radius: 50%; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; }
+    .apply-card .form-group label em { color: var(--brand-red); font-style: normal; }
+    .dropzone { display: block; border: 2px dashed #9DB7D3; border-radius: 12px; background: rgba(36,116,197,0.04); text-align: center; padding: 26px 16px; cursor: pointer; transition: all 0.25s var(--smooth); }
+    .dropzone:hover, .dropzone.drag, .file-input:focus + .dropzone { border-color: var(--corp-blue); background: rgba(36,116,197,0.1); }
+    .dropzone .dz-icon { font-size: 2rem; display: block; margin-bottom: 4px; }
+    .dropzone strong { color: var(--navy); display: block; }
+    .dropzone small { color: var(--text-muted); }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .file-chosen { display: none; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; background: #F1F8F3; border: 1px solid #B6E3C5; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; color: #1E6B3A; }
+    .file-chosen.show { display: flex; }
+    .file-chosen button { background: none; border: none; color: var(--brand-red); font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .apply-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .apply-actions .btn { flex: 1 1 220px; justify-content: center; text-align: center; }
+    .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.92rem; display: none; }
+    .form-status.err { display: block; background: #FDECEC; color: #9B0F14; border: 1px solid #F5BDBD; }
+    .form-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 10px; }
+    .hp-field { position: absolute; left: -9999px; }
+    .thanks { display: none; text-align: center; padding: 20px 6px; }
+    .thanks.show { display: block; }
+    .thanks .tick { font-size: 3rem; }
+    .thanks h2 { margin: 6px 0 10px; }
+    .thanks p { color: var(--text-muted); margin-bottom: 20px; }
+    @media (max-width: 700px) { .apply-card { padding: 22px 16px; } .apply-card .form-row { grid-template-columns: 1fr; } }
+
+    /* ===== Job details + apply form (screenshot layout) ===== */
+    .jd-section { padding: 30px 0 78px; background: var(--light-grey); }
+    .jd-card, .jd-box { background: #fff; border: 1px solid var(--border-grey); border-radius: 12px; box-shadow: var(--shadow-sm); }
+    .jd-card { padding: 20px 22px; }
+    .jd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .jd-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .jd-title-row h1 { font-size: 1.4rem; margin: 0; }
+    .jd-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(36,116,197,0.3); color: var(--corp-blue); background: rgba(36,116,197,0.08); }
+    .jd-pill.gray { color: var(--text-muted); border-color: var(--border-grey); background: #fff; }
+    .jd-pill[hidden] { display: none; }
+    .jd-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 0.86rem; color: var(--text-muted); }
+    .jd-right { text-align: right; }
+    .jd-salary { color: #1E8E4E; font-weight: 700; font-size: 1.08rem; font-family: 'Poppins', sans-serif; }
+    .jd-posted { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+    .jd-skills { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-grey); font-size: 0.9rem; }
+    .jd-skills span { color: var(--corp-blue); font-weight: 600; }
+    .btn-jd { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 8px; background: rgba(36,116,197,0.12); color: var(--corp-blue); font-weight: 700; font-size: 0.88rem; border: 1px solid rgba(36,116,197,0.3); transition: background 0.25s var(--smooth); }
+    .btn-jd:hover { background: rgba(36,116,197,0.22); }
+    .jd-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-top: 18px; align-items: start; }
+    .jd-box { padding: 18px 20px; }
+    .jd-box h3 { font-size: 0.92rem; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-grey); }
+    .jd-box h3.jd-h2 { margin-top: 22px; }
+    .jd-list li { font-size: 0.92rem; color: var(--text-main); padding: 9px 2px; border-bottom: 1px dashed #E4EAF0; }
+    .jd-list li:last-child { border-bottom: none; }
+    .jd-chips span { display: inline-block; background: rgba(36,116,197,0.08); border: 1px solid rgba(36,116,197,0.25); color: var(--corp-blue); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; margin: 0 8px 8px 0; }
+    .jd-duty-item { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid #EEF2F6; }
+    .jd-duty-item:last-child { border-bottom: none; }
+    .jd-duty-item .ic { width: 20px; text-align: center; }
+    .jd-duty-item b { display: block; font-size: 0.82rem; color: var(--navy); font-weight: 600; }
+    .jd-duty-item small { color: var(--text-muted); font-size: 0.84rem; }
+    .jd-form { margin-top: 18px; padding: 28px 30px; max-width: none; }
+    .jd-form h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .jd-form .apply-sub { margin-bottom: 16px; }
+    .jd-form .form-group textarea { width: 100%; }
+    .jd-form .form-group textarea { padding: 10px 12px; border: 1px solid var(--border-grey); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: rgba(244,246,248,0.85); }
+    .jd-form .form-group .req-note { font-size: 0.78rem; color: var(--text-muted); }
+    @media (max-width: 860px) { .jd-grid { grid-template-columns: 1fr; } .jd-right { text-align: left; } }
+    @media (max-width: 700px) { .jd-form { padding: 22px 16px; } }
+  
+    /* ===== Brand logo (uploaded image) ===== */
+    .site-logo { display: block; height: 128px; width: auto; max-width: none; }
+    .nav-inner { height: auto; min-height: 96px; padding: 10px 0; }
+    @media (max-width: 1280px) {
+      .site-logo { height: 110px; }
+    }
+    @media (max-width: 1060px) {
+      .site-logo { height: 84px; }
+      .nav-inner { height: 100px; min-height: 0; padding: 0; }
+      nav ul { top: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="badge-india">Serving Across India</span>
+        <span>📍 Jamnagar, Gujarat, India</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:+917016619674">📞 +91 70166 19674</a>
+        <a href="mailto:Brightventuresjk@gmail.com">✉️ Brightventuresjk@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html#home" class="logo-wrap" aria-label="Bright Venture Consultancy Home">
+        <img src="logo.png" class="site-logo" alt="Bright Venture Consultancy logo" />
+      </a>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="jobs.html" class="nav-openings-pill" aria-current="page">Current Openings</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#services">Our Services</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="index.html#employers">For Employers</a></li>
+          <li><a href="index.html#candidates">For Candidates</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="index.html#employers" class="btn btn-primary">Hire Talent</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="jd-section">
+    <div class="container">
+      <a href="index.html#candidates" class="back-link">← Back to Home</a>
+
+      <div class="jd-card">
+        <h1 style="font-size:1.5rem;margin:0 0 8px;">Submit Your Resume</h1>
+        <p style="color:var(--text-muted);margin:0 0 12px;">
+          Don't see your role in our current openings? Share your profile here. We keep every profile in our database and contact you when a matching job opens.
+        </p>
+        <p style="margin:0;font-weight:600;color:#1E8E4E;">Job placement is free for candidates. No placement fee is charged.</p>
+      </div>
+
+      <div class="apply-card jd-form" id="applyCard">
+        <div id="formArea">
+          <h2>📄 Resume Form</h2>
+          <p class="apply-sub"><strong>Note:</strong> Fields marked with <em style="color:var(--brand-red);font-style:normal;">*</em> are compulsory. Every submission is saved as a new resume.</p>
+          <form id="applyForm" name="submit-your-resume" method="POST" enctype="multipart/form-data" novalidate>
+            <p class="hp-field"><label>Do not fill this: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDesiredProfile">Desired Job Profile <em>*</em></label>
+                <input type="text" id="fDesiredProfile" name="Desired Job Profile" placeholder="e.g. Accountant, Sales Executive" required />
+              </div>
+              <div class="form-group">
+                <label for="fCategory">Category <em>*</em></label>
+                <select id="fCategory" name="Desired Category" required>
+                  <option value="">-- Select category --</option>
+                  <option>Accounts &amp; Finance</option>
+                  <option>Sales &amp; Marketing</option>
+                  <option>HR &amp; Admin</option>
+                  <option>Production &amp; Operations</option>
+                  <option>IT &amp; Software</option>
+                  <option>Customer Support</option>
+                  <option>Logistics &amp; Driver</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fName">Full Name <em>*</em></label>
+                <input type="text" id="fName" name="Name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="fPhone">Mobile Number <em>*</em></label>
+                <input type="tel" id="fPhone" name="Contact No." placeholder="+91 XXXXX XXXXX" required pattern="[0-9+\-\s]{10,15}" inputmode="tel" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDesig">Current Designation <em>*</em></label>
+                <input type="text" id="fDesig" name="Current Designation" placeholder="e.g. Accountant" required />
+              </div>
+              <div class="form-group">
+                <label for="fExp">Total Experience <em>*</em></label>
+                <input type="text" id="fExp" name="Total Experience" placeholder="e.g. 3 years 6 months" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fCurSal">Current Salary <em>*</em></label>
+                <input type="text" id="fCurSal" name="Current Salary" placeholder="e.g. ₹15,000 / Month" required />
+              </div>
+              <div class="form-group">
+                <label for="fExpSal">Expected Salary</label>
+                <input type="text" id="fExpSal" name="Expected Salary" placeholder="e.g. ₹20,000 / Month" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fEmail">Email ID</label>
+                <input type="email" id="fEmail" name="Email ID" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="fCurLoc">Current Location <em>*</em></label>
+                <input type="text" id="fCurLoc" name="Current Location" placeholder="City" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fHome">Hometown</label>
+                <input type="text" id="fHome" name="Hometown" placeholder="Hometown / native place" />
+              </div>
+              <div class="form-group">
+                <label for="fState">State</label>
+                <input type="text" id="fState" name="State" placeholder="Select or type state" list="stateList" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fQual">Highest Qualification</label>
+                <input type="text" id="fQual" name="Highest Qualification" placeholder="e.g. B.Com / Diploma Mechanical" />
+              </div>
+              <div class="form-group">
+                <label for="fCompany">Current / Previous Company</label>
+                <input type="text" id="fCompany" name="Current / Previous Company" placeholder="Company name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fNotice">Notice Period</label>
+                <input type="text" id="fNotice" name="Notice Period" placeholder="Select or type" list="noticeList" />
+              </div>
+              <div class="form-group">
+                <label for="fPrefLoc">Preferred Location</label>
+                <input type="text" id="fPrefLoc" name="Preferred Location" placeholder="City you want to work in" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fReason">Reason for Change</label>
+              <textarea id="fReason" name="Reason for Change" rows="3" placeholder="Briefly tell us why you are looking for a change"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="fResume">Upload Resume <em>*</em></label>
+              <input type="file" id="fResume" name="Resume" class="file-input" accept=".pdf,application/pdf,image/*" />
+              <label for="fResume" class="dropzone" id="dropzone">
+                <span class="dz-icon">📄</span>
+                <strong>Click to upload or drag &amp; drop your resume</strong>
+                <small>Allowed: PDF or any image (JPG, PNG, etc.) &bull; Max size 15 MB</small>
+              </label>
+              <div class="file-chosen" id="fileChosen"><span id="fileName"></span><button type="button" id="fileRemove">Remove</button></div>
+            </div>
+            <div class="form-status" id="applyStatus" role="alert"></div>
+            <div class="apply-actions">
+              <button type="submit" class="btn btn-primary" id="applySubmit">Submit Resume</button>
+              <button type="button" class="btn btn-outline-navy" id="applyWhatsapp">Send Details via WhatsApp</button>
+            </div>
+          </form>
+          <datalist id="stateList"><option value="Andhra Pradesh"><option value="Arunachal Pradesh"><option value="Assam"><option value="Bihar"><option value="Chhattisgarh"><option value="Goa"><option value="Gujarat"><option value="Haryana"><option value="Himachal Pradesh"><option value="Jharkhand"><option value="Karnataka"><option value="Kerala"><option value="Madhya Pradesh"><option value="Maharashtra"><option value="Manipur"><option value="Meghalaya"><option value="Mizoram"><option value="Nagaland"><option value="Odisha"><option value="Punjab"><option value="Rajasthan"><option value="Sikkim"><option value="Tamil Nadu"><option value="Telangana"><option value="Tripura"><option value="Uttar Pradesh"><option value="Uttarakhand"><option value="West Bengal"><option value="Delhi"><option value="Jammu and Kashmir"><option value="Ladakh"><option value="Chandigarh"><option value="Puducherry"></datalist>
+          <datalist id="noticeList"><option value="Immediate"><option value="15 days"><option value="30 days"><option value="45 days"><option value="60 days"><option value="90 days"></datalist>
+        </div>
+        <div class="thanks" id="thanks">
+          <div class="tick">✅</div>
+          <h2>Resume Submitted!</h2>
+          <p>Thank you. Your resume is saved in our database. We will contact you when a matching opening is available.</p>
+          <a href="jobs.html" class="btn btn-primary">See Current Openings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4 style="font-size: 1.2rem; margin-bottom: 4px;">BRIGHT <span style="color:#E53E3E;">VENTURE</span> CONSULTANCY</h4>
+          <small style="color:#90CDF4; font-weight:600;">Placement | Recruitment | Training</small>
+          <p>
+            Human Resource &amp; Recruitment Consultancy based in Jamnagar, Gujarat, delivering reliable staffing, manpower and career solutions across India.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="jobs.html">Current Openings</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#services">Our Services</a></li>
+            <li><a href="index.html#industries">Industries We Serve</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="index.html#employers">For Employers</a></li>
+            <li><a href="index.html#candidates">For Candidates</a></li>
+            <li><a href="index.html#contact">Contact Us</a></li>
+            <li><a href="https://www.linkedin.com/in/brightventure/" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <ul>
+            <li>📍 Jamnagar, Gujarat, India</li>
+            <li>📞 <a href="tel:+917016619674">+91 70166 19674</a></li>
+            <li>✉️ <a href="mailto:Brightventuresjk@gmail.com">Brightventuresjk@gmail.com</a></li>
+            <li>📷 Instagram: @itsbrightventure</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Bright Venture Consultancy. All Rights Reserved.</span>
+        <span>Right People. Right Opportunities. Better Future.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="vacancies.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navMenu.classList.remove('open')));
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    const $ = id => document.getElementById(id);
+
+    // ----- Resume upload (PDF or any image, max 15 MB) -----
+    const fileEl = $('fResume');
+    const dz = $('dropzone');
+    const chosen = $('fileChosen');
+    const fileName = $('fileName');
+    const statusEl = $('applyStatus');
+    const MAX = 15 * 1024 * 1024;
+    const IMG_EXT = /\.(jpe?g|png|gif|webp|bmp|tiff?|heic|heif|avif|svg)$/i;
+    const MIME_BY_EXT = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff', heic: 'image/heic', heif: 'image/heif', avif: 'image/avif', svg: 'image/svg+xml' };
+    function isAllowedResume(f) {
+      return f.type === 'application/pdf' || (f.type || '').startsWith('image/') || /\.pdf$/i.test(f.name) || IMG_EXT.test(f.name);
+    }
+    function resumeMime(f) {
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      return MIME_BY_EXT[ext] || f.type || 'application/octet-stream';
+    }
+    function setError(msg) { statusEl.textContent = msg; statusEl.className = 'form-status err'; }
+    function clearError() { statusEl.textContent = ''; statusEl.className = 'form-status'; }
+    function fileProblem(f) {
+      if (!isAllowedResume(f)) return 'Only PDF or image files (JPG, PNG, etc.) are allowed for the resume.';
+      if (f.size > MAX) return 'Resume is larger than 15 MB. Please upload a smaller file.';
+      return '';
+    }
+    function showFile() {
+      const f = fileEl.files[0];
+      if (!f) { chosen.classList.remove('show'); return; }
+      const p = fileProblem(f);
+      if (p) { setError(p); fileEl.value = ''; chosen.classList.remove('show'); return; }
+      clearError();
+      const size = f.size / 1024 < 1024 ? Math.round(f.size / 1024) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB';
+      fileName.textContent = '✔ ' + f.name + ' (' + size + ')';
+      chosen.classList.add('show');
+    }
+    fileEl.addEventListener('change', showFile);
+    $('fileRemove').addEventListener('click', () => { fileEl.value = ''; showFile(); });
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+    dz.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) { fileEl.files = e.dataTransfer.files; showFile(); }
+    });
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ----- WhatsApp button -----
+    $('applyWhatsapp').addEventListener('click', function () {
+      const v = id => $(id).value.trim() || '-';
+      const msg = `*Resume Submission - Bright Venture*%0A` +
+        `Desired Job: ${encodeURIComponent(v('fDesiredProfile'))}%0A` +
+        `Category: ${encodeURIComponent(v('fCategory'))}%0A` +
+        `Name: ${encodeURIComponent(v('fName'))}%0A` +
+        `Contact: ${encodeURIComponent(v('fPhone'))}%0A` +
+        `Designation: ${encodeURIComponent(v('fDesig'))}%0A` +
+        `Current Salary: ${encodeURIComponent(v('fCurSal'))}%0A` +
+        `Experience: ${encodeURIComponent(v('fExp'))}%0A` +
+        `Location: ${encodeURIComponent(v('fCurLoc'))}%0A` +
+        `(My resume file is attached separately)`;
+      window.open(`https://wa.me/917016619674?text=${msg}`, '_blank');
+    });
+
+    // ----- Submit to Google Sheet & Google Drive -----
+    const form = $('applyForm');
+    const submitBtn = $('applySubmit');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      clearError();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      const resumeFile = fileEl.files[0];
+      if (!resumeFile) {
+        setError('Please attach your resume (PDF or image).');
+        dz.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const p = fileProblem(resumeFile);
+      if (p) { setError(p); return; }
+
+      const targetScriptUrl = typeof CANDIDATE_APPS_SCRIPT_URL !== 'undefined' ? CANDIDATE_APPS_SCRIPT_URL : '';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Uploading Resume & Submitting...';
+
+      try {
+        const base64Data = await readFileAsBase64(resumeFile);
+        const payload = {
+          applicationType: 'Open Application',
+          desiredJobProfile: $('fDesiredProfile').value.trim(),
+          desiredCategory: $('fCategory').value,
+          name: $('fName').value.trim(),
+          contactNo: $('fPhone').value.trim(),
+          email: $('fEmail').value.trim(),
+          currentLocation: $('fCurLoc').value.trim(),
+          hometown: $('fHome').value.trim(),
+          state: $('fState').value.trim(),
+          highestQualification: $('fQual').value.trim(),
+          currentDesignation: $('fDesig').value.trim(),
+          company: $('fCompany').value.trim(),
+          totalExperience: $('fExp').value.trim(),
+          noticePeriod: $('fNotice').value.trim(),
+          preferredLocation: $('fPrefLoc').value.trim(),
+          currentSalary: $('fCurSal').value.trim(),
+          expectedSalary: $('fExpSal').value.trim(),
+          reasonForChange: $('fReason').value.trim(),
+          appliedPosition: 'Open Application',
+          resumeFileName: resumeFile.name,
+          resumeMimeType: resumeMime(resumeFile),
+          resumeBase64: base64Data
+        };
+
+        await fetch(targetScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        $('formArea').style.display = 'none';
+        $('thanks').classList.add('show');
+      } catch (err) {
+        console.error('Submission error:', err);
+        setError('Network error or upload failed. Please try sending via WhatsApp button below.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Resume';
+      }
+    });
+  </script>
+</body>
+</html>
