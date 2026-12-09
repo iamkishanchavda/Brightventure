@@ -543,16 +543,23 @@
     @media (max-width: 860px) { .jd-grid { grid-template-columns: 1fr; } .jd-right { text-align: left; } }
     @media (max-width: 700px) { .jd-form { padding: 22px 16px; } }
   
-    /* ===== Brand logo (uploaded image) ===== */
-    .site-logo { display: block; height: 128px; width: auto; max-width: none; }
-    .nav-inner { height: auto; min-height: 96px; padding: 10px 0; }
-    @media (max-width: 1280px) {
-      .site-logo { height: 110px; }
-    }
     @media (max-width: 1060px) {
       .site-logo { height: 84px; }
       .nav-inner { height: 100px; min-height: 0; padding: 0; }
       nav ul { top: 100px; }
+    }
+    /* ===== Centered header logo ===== */
+    @media (min-width: 1061px) {
+      .nav-inner { flex-wrap: wrap; justify-content: center; height: auto; padding: 12px 0; row-gap: 10px; }
+      .logo-wrap { flex-basis: 100%; justify-content: center; }
+      .logo-wrap:hover { transform: none; }
+      .nav-inner nav { display: flex; justify-content: center; }
+      .nav-inner nav ul { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 1060px) {
+      .nav-inner { position: relative; justify-content: center; }
+      .logo-wrap { margin: 0 auto; }
+      .mobile-toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
     }
   </style>
 </head>
@@ -576,7 +583,7 @@
   <header>
     <div class="container nav-inner">
       <a href="index.html#home" class="logo-wrap" aria-label="Bright Venture Consultancy Home">
-        <img src="logo.png" class="site-logo" alt="Bright Venture Consultancy logo" />
+        <svg width="240" height="67" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bright Venture Logo"><defs><linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0A2540"/><stop offset="52%" stop-color="#102A43"/><stop offset="78%" stop-color="#C4161C"/><stop offset="100%" stop-color="#E11D24"/></linearGradient></defs><path d="M98 10 H144 C160 10 170 17 170 28 C170 36 164 41 157 43 C166 46 173 53 173 63 C173 75 162 84 145 84 H98 V10 Z M117 24 V38 H141 C148 38 152 35 152 31 C152 26 148 24 141 24 H117 Z M117 51 V70 H144 C151 70 155 66 155 60 C155 55 151 51 144 51 H117 Z" fill="#102A43" transform="translate(-52,-4) scale(0.68)"/><path d="M168 12 H190 L208 55 L227 12 H247 L216 82 H198 L168 12 Z" fill="#C4161C" transform="translate(-52,-4) scale(0.68)"/><path d="M22 44 C10 56 32 68 78 52 C104 42 124 24 134 8 L140 12 C126 36 98 56 64 64 C28 72 6 60 22 44 Z" fill="url(#swooshGrad)"/><polygon points="142,2 145,9 152,9 146,13 148,20 142,16 136,20 138,13 132,9 139,9" fill="#D9161C"/><text x="164" y="38" font-family="Poppins,sans-serif" font-weight="800" font-size="22" fill="#102A43">BRIGHT <tspan fill="#C4161C">VENTURE</tspan></text><text x="165" y="54" font-family="Inter,sans-serif" font-weight="700" font-size="8.6" letter-spacing=".8" fill="#102A43">PLACEMENT | RECRUITMENT | TRAINING</text><line x1="165" y1="67" x2="180" y2="67" stroke="#102A43" stroke-width="1.4"/><text x="184" y="70" font-family="Inter,sans-serif" font-weight="700" font-size="6.4" letter-spacing=".3" fill="#102A43">RIGHT PEOPLE. RIGHT OPPORTUNITIES. BETTER FUTURE.</text></svg>
       </a>
 
       <nav>
