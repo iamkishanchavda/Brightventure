@@ -15,6 +15,10 @@ function doPost(e) {
 
     if (!sheet.getRange('Q1').getValue()) sheet.getRange('Q1').setValue('Resume Link');
     if (!sheet.getRange('R1').getValue()) sheet.getRange('R1').setValue('Submitted At');
+    if (!sheet.getRange('S1').getValue()) sheet.getRange('S1').setValue('Email ID');
+    if (!sheet.getRange('T1').getValue()) sheet.getRange('T1').setValue('Application Type');
+    if (!sheet.getRange('U1').getValue()) sheet.getRange('U1').setValue('Desired Job Profile');
+    if (!sheet.getRange('V1').getValue()) sheet.getRange('V1').setValue('Desired Category');
 
     // Accept older field names too, so a mismatch never silently skips the upload
     data.resumeFileName = data.resumeFileName || data.resumeName || '';
@@ -51,7 +55,11 @@ function doPost(e) {
       data.preferredLocation || '',
       data.appliedPosition || '',
       resumeUrl,
-      new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      data.email || '',
+      data.applicationType || 'Job Application',
+      data.desiredJobProfile || '',
+      data.desiredCategory || ''
     ]);
 
     return ContentService
