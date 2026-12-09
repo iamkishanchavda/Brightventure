@@ -21,11 +21,14 @@ function doPost(e) {
     data.company = data.company || data.currentPreviousCompany || '';
 
     let resumeUrl = '';
+    if (data.resumeBase64 && data.resumeBase64.length > 21 * 1024 * 1024) {
+      throw new Error('Resume is larger than 15 MB.');
+    }
     if (data.resumeBase64 && data.resumeFileName) {
       const folder = DriveApp.getFolderById(FOLDER_ID);
       const bytes = Utilities.base64Decode(data.resumeBase64);
       const cleanName = (data.name || 'Candidate').replace(/[^a-zA-Z0-9_\- ]/g, '') + '_' + data.resumeFileName;
-      const blob = Utilities.newBlob(bytes, data.resumeMimeType || 'application/pdf', cleanName);
+      const blob = Utilities.newBlob(bytes, data.resumeMimeType || 'application/octet-stream', cleanName);
       const file = folder.createFile(blob);
       resumeUrl = file.getUrl();
     }

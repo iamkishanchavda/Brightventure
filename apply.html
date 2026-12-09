@@ -682,11 +682,11 @@
               </div>
               <div class="form-group">
                 <label for="fResume">Please Attach an Updated Resume <em>*</em></label>
-                <input type="file" id="fResume" name="Resume" class="file-input" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" />
+                <input type="file" id="fResume" name="Resume" class="file-input" accept=".pdf,application/pdf,image/*" />
                 <label for="fResume" class="dropzone" id="dropzone">
                   <span class="dz-icon">📄</span>
                   <strong>Click to upload or drag &amp; drop your resume</strong>
-                  <small>Allowed: PDF, JPG &bull; Max size 5 MB</small>
+                  <small>Allowed: PDF or any image (JPG, PNG, etc.) &bull; Max size 15 MB</small>
                 </label>
                 <div class="file-chosen" id="fileChosen"><span id="fileName"></span><button type="button" id="fileRemove">Remove</button></div>
               </div>
@@ -801,19 +801,28 @@
     }
     posEl.addEventListener('input', () => { sumTitle.textContent = posEl.value || 'General Application / Open Position'; });
 
-    // ----- Resume upload (PDF / JPG, max 5 MB) -----
+    // ----- Resume upload (PDF or any image, max 15 MB) -----
     const fileEl = document.getElementById('fResume');
     const dz = document.getElementById('dropzone');
     const chosen = document.getElementById('fileChosen');
     const fileName = document.getElementById('fileName');
     const statusEl = document.getElementById('applyStatus');
-    const MAX = 5 * 1024 * 1024;
+    const MAX = 15 * 1024 * 1024;
+    const IMG_EXT = /\.(jpe?g|png|gif|webp|bmp|tiff?|heic|heif|avif|svg)$/i;
+    const MIME_BY_EXT = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff', heic: 'image/heic', heif: 'image/heif', avif: 'image/avif', svg: 'image/svg+xml' };
+    function isAllowedResume(f) {
+      return f.type === 'application/pdf' || (f.type || '').startsWith('image/') || /\.pdf$/i.test(f.name) || IMG_EXT.test(f.name);
+    }
+    function resumeMime(f) {
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      return MIME_BY_EXT[ext] || f.type || 'application/octet-stream';
+    }
 
     function setError(msg) { statusEl.textContent = msg; statusEl.className = 'form-status err'; }
     function clearError() { statusEl.textContent = ''; statusEl.className = 'form-status'; }
     function fileProblem(f) {
-      if (!/\.(pdf|jpe?g)$/i.test(f.name)) return 'Only PDF or JPG files are allowed for the resume.';
-      if (f.size > MAX) return 'Resume is larger than 5 MB. Please upload a smaller file.';
+      if (!isAllowedResume(f)) return 'Only PDF or image files (JPG, PNG, etc.) are allowed for the resume.';
+      if (f.size > MAX) return 'Resume is larger than 15 MB. Please upload a smaller file.';
       return '';
     }
     function showFile() {
@@ -872,7 +881,7 @@
       
       const resumeFile = fileEl.files[0];
       if (!resumeFile) {
-        setError('Please attach your updated resume (PDF or JPG).');
+        setError('Please attach your updated resume (PDF or image).');
         dz.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
@@ -904,7 +913,7 @@
           reasonForChange: document.getElementById('fReason').value.trim(),
           appliedPosition: posEl.value.trim(),
           resumeFileName: resumeFile.name,
-          resumeMimeType: resumeFile.type || (/\.pdf$/i.test(resumeFile.name) ? 'application/pdf' : 'image/jpeg'),
+          resumeMimeType: resumeMime(resumeFile),
           resumeBase64: base64Data
         };
 
