@@ -1,3 +1,6 @@
+Here is the complete updated file. The only changes are the CSS block and the JavaScript block that show gender and job code on each card.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -573,6 +576,36 @@
     }
     /* Icon image in filter heading (replaces the gradient BV box) */
     img.bv-filter-icon { background: none; animation: none; box-shadow: none; padding: 0; object-fit: contain; border-radius: 12px; }
+
+    /* GENDER + JOB CODE TAGS ON JOB CARDS */
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .job-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .job-tag-gender {
+      background: rgba(36,116,197,0.1);
+      color: var(--corp-blue);
+      border: 1px solid rgba(36,116,197,0.25);
+    }
+
+    .job-tag-code {
+      background: var(--light-grey);
+      color: var(--navy);
+      border: 1px solid var(--border-grey);
+      font-family: monospace;
+      letter-spacing: 0.3px;
+    }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M0MEBW4MKH"></script>
@@ -1008,8 +1041,39 @@
       }
     }
 
+    /* SHOW GENDER AND JOB CODE ON JOB CARDS */
+    const bvBaseCardHTML = bvJobCardHTML;
+
+    function bvEscape(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.bvJobCardHTML = function (job) {
+      const baseHTML = bvBaseCardHTML(job);
+      if (!baseHTML) return baseHTML;
+
+      const gender = getGender(job);
+      const jobCode = getJobField(job, ['Job Code', 'JobCode', 'Code']);
+
+      if (!gender && !jobCode) return baseHTML;
+
+      const tags = `
+        <div class="job-tags">
+          ${gender ? `<span class="job-tag job-tag-gender">${bvEscape(gender)}</span>` : ''}
+          ${jobCode ? `<span class="job-tag job-tag-code">${bvEscape(jobCode)}</span>` : ''}
+        </div>`;
+
+      // Insert the tags just before the card's closing tag
+      return baseHTML.replace(/<\/(div|article|li)>\s*$/i, `${tags}</$1>`);
+    };
+
     loadJobs();
   </script>
 
 </body>
 </html>
+```
