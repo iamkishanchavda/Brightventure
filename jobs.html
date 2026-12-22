@@ -1,6 +1,3 @@
-Here is the complete updated file. The only changes are the CSS block and the JavaScript block that show gender and job code on each card.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -412,19 +409,37 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 16px;
-      transition: transform 0.25s ease,box-shadow 0.25s ease;
+      transition: border-top-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .job-card:hover {
+      border-top-color: var(--brand-red);
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
+    }
+
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .job-card h3 {
       font-size: 1.12rem;
       margin-bottom: 6px;
+    }
+
+    .job-category {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--corp-blue);
+      background: rgba(36,116,197,0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .job-meta {
@@ -433,13 +448,57 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       gap: 10px 14px;
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 10px;
     }
 
     .job-desc {
       font-size: 0.9rem;
+      line-height: 1.6;
       color: var(--text-main);
-      margin-bottom: 15px;
+    }
+
+    /* GENDER + JOB CODE (above salary) */
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .job-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .job-tag svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .job-tag-gender {
+      background: #F1F3F5;
+      color: #111111;
+      border: 1px solid #D0D5DB;
+    }
+
+    .job-tag-code {
+      background: #FDE2E2;
+      color: #3A1212;
+      border: 1px solid #F5BDBD;
+      font-family: monospace;
+      letter-spacing: 0.4px;
+    }
+
+    .job-salary {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
     }
 
     .btn-apply {
@@ -574,39 +633,11 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
         transition-duration: 0.01ms !important;
       }
     }
+
     /* Icon image in filter heading (replaces the gradient BV box) */
     img.bv-filter-icon { background: none; animation: none; box-shadow: none; padding: 0; object-fit: contain; border-radius: 12px; }
-
-    /* GENDER + JOB CODE TAGS ON JOB CARDS */
-    .job-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .job-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      line-height: 1.4;
-    }
-
-    .job-tag-gender {
-      background: rgba(36,116,197,0.1);
-      color: var(--corp-blue);
-      border: 1px solid rgba(36,116,197,0.25);
-    }
-
-    .job-tag-code {
-      background: var(--light-grey);
-      color: var(--navy);
-      border: 1px solid var(--border-grey);
-      font-family: monospace;
-      letter-spacing: 0.3px;
-    }
   </style>
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M0MEBW4MKH"></script>
   <script>
@@ -760,7 +791,7 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
     </div>
   </footer>
 
-  <!-- EXISTING VACANCY DATA SCRIPT -->
+  <!-- VACANCY DATA SCRIPT (bvGetJobs reads the Google Sheet) -->
   <script src="vacancies.js"></script>
 
   <script>
@@ -793,6 +824,15 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
         .toLowerCase()
         .trim()
         .replace(/\s+/g, ' ');
+    }
+
+    /* ESCAPE TEXT BEFORE PUTTING IT INTO HTML */
+    function bvEscape(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     /* GET FIELD USING POSSIBLE COLUMN NAMES */
@@ -844,6 +884,33 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       ]) || 'Jamnagar / Gujarat';
     }
 
+    /* GET EXPERIENCE */
+    function getExperience(job) {
+      return getJobField(job, [
+        'Experience',
+        'Exp',
+        'Experience Required'
+      ]);
+    }
+
+    /* GET DESCRIPTION */
+    function getDescription(job) {
+      return getJobField(job, [
+        'Description',
+        'Job Description',
+        'Summary'
+      ]);
+    }
+
+    /* GET SALARY */
+    function getSalary(job) {
+      return getJobField(job, [
+        'Salary',
+        'Salary Range',
+        'CTC'
+      ]);
+    }
+
     /* GET GENDER REQUIREMENT */
     function getGender(job) {
       const keys = Object.keys(job || {});
@@ -857,12 +924,91 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
         : '';
     }
 
+    /* GET JOB CODE */
+    function getJobCode(job) {
+      return getJobField(job, ['Job Code', 'JobCode', 'Code']);
+    }
+
     /* ACTIVE JOBS ONLY */
     function isActiveJob(job) {
       const status = getJobField(job, ['Active', 'Status']);
 
       return !status || status.toLowerCase() === 'yes' ||
         status.toLowerCase() === 'active';
+    }
+
+    /* GENDER ICONS (black, small) */
+    const MALE_ICON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="14" r="5"/>
+        <line x1="14" y1="10" x2="20" y2="4"/>
+        <polyline points="15,4 20,4 20,9"/>
+      </svg>`;
+
+    const FEMALE_ICON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="5"/>
+        <line x1="12" y1="13" x2="12" y2="22"/>
+        <line x1="9" y1="19" x2="15" y2="19"/>
+      </svg>`;
+
+    /* BUILD ONE JOB CARD */
+    function renderJobCard(job) {
+      const title = getTitle(job);
+      const category = getCategory(job);
+      const location = getLocation(job);
+      const experience = getExperience(job);
+      const description = getDescription(job);
+      const salary = getSalary(job);
+      const gender = getGender(job);
+      const jobCode = getJobCode(job);
+
+      const genderLower = normalizeText(gender);
+      let genderTag = '';
+
+      if (gender) {
+        if (genderLower === 'male') {
+          genderTag = `<span class="job-tag job-tag-gender">${MALE_ICON}Male</span>`;
+        } else if (genderLower === 'female') {
+          genderTag = `<span class="job-tag job-tag-gender">${FEMALE_ICON}Female</span>`;
+        } else {
+          genderTag = `<span class="job-tag job-tag-gender">${bvEscape(gender)}</span>`;
+        }
+      }
+
+      const codeTag = jobCode
+        ? `<span class="job-tag job-tag-code">${bvEscape(jobCode)}</span>`
+        : '';
+
+      const tags = (genderTag || codeTag)
+        ? `<div class="job-tags">${genderTag}${codeTag}</div>`
+        : '';
+
+      const salaryLine = salary
+        ? `<div class="job-salary">💰 ₹${bvEscape(salary)} / month</div>`
+        : '';
+
+      return `
+        <article class="job-card">
+          <div>
+            <div class="job-head">
+              <h3>${bvEscape(title)}</h3>
+              <span class="job-category">${bvEscape(category)}</span>
+            </div>
+            <div class="job-meta">
+              <span>📍 ${bvEscape(location)}</span>
+              ${experience ? `<span>💼 ${bvEscape(experience)}</span>` : ''}
+            </div>
+          </div>
+
+          ${description ? `<p class="job-desc">${bvEscape(description)}</p>` : ''}
+
+          ${tags}
+
+          ${salaryLine}
+
+          <a href="index.html#contact" class="btn-apply">Apply Now</a>
+        </article>`;
     }
 
     /* POPULATE CATEGORY OPTIONS FROM VACANCY DATA */
@@ -960,8 +1106,7 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       }
 
       jobsGrid.innerHTML = activeJobs
-        .map(job => bvJobCardHTML(job))
-        .filter(Boolean)
+        .map(job => renderJobCard(job))
         .join('');
 
       const visibleCards = jobsGrid.querySelectorAll('.job-card').length;
@@ -1013,7 +1158,7 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       });
     });
 
-    /* LOAD VACANCIES FROM EXISTING GOOGLE SHEET */
+    /* LOAD VACANCIES FROM GOOGLE SHEET */
     async function loadJobs() {
       resultCount.textContent = 'Loading openings...';
 
@@ -1041,39 +1186,8 @@ Here is the complete updated file. The only changes are the CSS block and the Ja
       }
     }
 
-    /* SHOW GENDER AND JOB CODE ON JOB CARDS */
-    const bvBaseCardHTML = bvJobCardHTML;
-
-    function bvEscape(value) {
-      return String(value || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    window.bvJobCardHTML = function (job) {
-      const baseHTML = bvBaseCardHTML(job);
-      if (!baseHTML) return baseHTML;
-
-      const gender = getGender(job);
-      const jobCode = getJobField(job, ['Job Code', 'JobCode', 'Code']);
-
-      if (!gender && !jobCode) return baseHTML;
-
-      const tags = `
-        <div class="job-tags">
-          ${gender ? `<span class="job-tag job-tag-gender">${bvEscape(gender)}</span>` : ''}
-          ${jobCode ? `<span class="job-tag job-tag-code">${bvEscape(jobCode)}</span>` : ''}
-        </div>`;
-
-      // Insert the tags just before the card's closing tag
-      return baseHTML.replace(/<\/(div|article|li)>\s*$/i, `${tags}</$1>`);
-    };
-
     loadJobs();
   </script>
 
 </body>
 </html>
-```
