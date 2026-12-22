@@ -398,6 +398,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill,minmax(340px,1fr));
       gap: 22px;
+      align-items: stretch;
     }
 
     .job-card {
@@ -409,7 +410,8 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      height: 100%;
       transition: border-top-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -424,22 +426,33 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
+      min-height: 3.4em;
     }
 
-    .job-card h3 {
+    .job-title {
+      font-family: 'Poppins', sans-serif;
       font-size: 1.12rem;
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .job-category {
       flex-shrink: 0;
+      max-width: 45%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--corp-blue);
       background: rgba(36,116,197,0.1);
       padding: 4px 10px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
     .job-meta {
@@ -450,10 +463,37 @@
       color: var(--text-muted);
     }
 
+    /* DESCRIPTION: fixed height so every card is the same size */
     .job-desc {
       font-size: 0.9rem;
       line-height: 1.6;
       color: var(--text-main);
+      min-height: 4.8em;
+    }
+
+    .bv-read-more {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: 4px;
+      color: var(--corp-blue);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .bv-read-more:hover {
+      color: var(--navy);
+    }
+
+    /* FOOTER OF CARD: pushed to the bottom so the button lines up */
+    .job-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     /* GENDER + JOB CODE (above salary) */
@@ -495,10 +535,23 @@
       letter-spacing: 0.4px;
     }
 
+    /* PAIRED GENDER ICONS (Both) */
+    .gender-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .gender-icons svg {
+      width: 14px;
+      height: 14px;
+    }
+
     .job-salary {
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--navy);
+      min-height: 1.5em;
     }
 
     .btn-apply {
@@ -528,6 +581,70 @@
 
     .no-jobs h3 {
       margin-bottom: 8px;
+    }
+
+    /* READ MORE POPUP */
+    .bv-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9,27,44,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .bv-modal-overlay.open {
+      display: flex;
+    }
+
+    .bv-modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      border-top: 4px solid var(--corp-blue);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+    }
+
+    .bv-modal h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      padding-right: 30px;
+    }
+
+    .bv-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .bv-modal-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    .bv-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--navy);
+      cursor: pointer;
     }
 
     /* FOOTER */
@@ -782,6 +899,17 @@
     </div>
   </section>
 
+  <!-- READ MORE POPUP -->
+  <div class="bv-modal-overlay" id="bvModal" aria-hidden="true">
+    <div class="bv-modal" role="dialog" aria-modal="true" aria-labelledby="bvModalTitle">
+      <button type="button" class="bv-modal-close" id="bvModalClose" aria-label="Close">×</button>
+      <h3 id="bvModalTitle"></h3>
+      <div class="bv-modal-meta" id="bvModalMeta"></div>
+      <div class="bv-modal-desc" id="bvModalDesc"></div>
+      <a href="index.html#contact" class="btn-apply">Apply Now</a>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
@@ -816,7 +944,18 @@
     const jobsGrid = document.getElementById('jobsGrid');
     const resultCount = document.getElementById('resultCount');
 
+    /* POPUP ELEMENTS */
+    const modal = document.getElementById('bvModal');
+    const modalTitle = document.getElementById('bvModalTitle');
+    const modalMeta = document.getElementById('bvModalMeta');
+    const modalDesc = document.getElementById('bvModalDesc');
+    const modalClose = document.getElementById('bvModalClose');
+
+    /* CHARACTER LIMIT FOR CARD DESCRIPTION */
+    const DESC_LIMIT = 110;
+
     let allJobs = [];
+    let renderedJobs = [];
 
     /* NORMALIZE TEXT FOR SEARCH */
     function normalizeText(value) {
@@ -937,6 +1076,25 @@
         status.toLowerCase() === 'active';
     }
 
+    /* SHORTEN TEXT TO THE CHARACTER LIMIT (cuts at a word boundary) */
+    function shortenText(text, limit) {
+      if (text.length <= limit) {
+        return { text, truncated: false };
+      }
+
+      let cut = text.slice(0, limit);
+      const lastSpace = cut.lastIndexOf(' ');
+
+      if (lastSpace > limit * 0.6) {
+        cut = cut.slice(0, lastSpace);
+      }
+
+      return {
+        text: cut.replace(/[\s,;:.-]+$/, '') + '…',
+        truncated: true
+      };
+    }
+
     /* GENDER ICONS (black, small) */
     const MALE_ICON = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -952,8 +1110,35 @@
         <line x1="9" y1="19" x2="15" y2="19"/>
       </svg>`;
 
+    /* GENDER TAG: Male, Female, or Both (male and female icons together) */
+    function getGenderTag(gender) {
+      const g = normalizeText(gender).replace(/\s+/g, '');
+
+      const bothValues = [
+        'both', 'any', 'all', 'male/female', 'male&female',
+        'male,female', 'male+female', 'maleandfemale',
+        'm/f', 'f/m', 'malefemale'
+      ];
+
+      if (g === 'male' || g === 'm') {
+        return `<span class="job-tag job-tag-gender">${MALE_ICON}Male</span>`;
+      }
+
+      if (g === 'female' || g === 'f') {
+        return `<span class="job-tag job-tag-gender">${FEMALE_ICON}Female</span>`;
+      }
+
+      if (bothValues.includes(g)) {
+        return `<span class="job-tag job-tag-gender">
+          <span class="gender-icons">${MALE_ICON}${FEMALE_ICON}</span>Both
+        </span>`;
+      }
+
+      return `<span class="job-tag job-tag-gender">${bvEscape(gender)}</span>`;
+    }
+
     /* BUILD ONE JOB CARD */
-    function renderJobCard(job) {
+    function renderJobCard(job, index) {
       const title = getTitle(job);
       const category = getCategory(job);
       const location = getLocation(job);
@@ -963,18 +1148,7 @@
       const gender = getGender(job);
       const jobCode = getJobCode(job);
 
-      const genderLower = normalizeText(gender);
-      let genderTag = '';
-
-      if (gender) {
-        if (genderLower === 'male') {
-          genderTag = `<span class="job-tag job-tag-gender">${MALE_ICON}Male</span>`;
-        } else if (genderLower === 'female') {
-          genderTag = `<span class="job-tag job-tag-gender">${FEMALE_ICON}Female</span>`;
-        } else {
-          genderTag = `<span class="job-tag job-tag-gender">${bvEscape(gender)}</span>`;
-        }
-      }
+      const genderTag = gender ? getGenderTag(gender) : '';
 
       const codeTag = jobCode
         ? `<span class="job-tag job-tag-code">${bvEscape(jobCode)}</span>`
@@ -984,15 +1158,24 @@
         ? `<div class="job-tags">${genderTag}${codeTag}</div>`
         : '';
 
+      const short = shortenText(description, DESC_LIMIT);
+      const readMore = short.truncated
+        ? `<button type="button" class="bv-read-more" onclick="bvOpenJob(${index})">Read more</button>`
+        : '';
+
+      const descBlock = description
+        ? `<p class="job-desc">${bvEscape(short.text)}${readMore}</p>`
+        : `<p class="job-desc"></p>`;
+
       const salaryLine = salary
         ? `<div class="job-salary">💰 ₹${bvEscape(salary)} / month</div>`
-        : '';
+        : `<div class="job-salary"></div>`;
 
       return `
         <article class="job-card">
           <div>
             <div class="job-head">
-              <h3>${bvEscape(title)}</h3>
+              <h3 class="job-title">${bvEscape(title)}</h3>
               <span class="job-category">${bvEscape(category)}</span>
             </div>
             <div class="job-meta">
@@ -1001,15 +1184,53 @@
             </div>
           </div>
 
-          ${description ? `<p class="job-desc">${bvEscape(description)}</p>` : ''}
+          ${descBlock}
 
-          ${tags}
-
-          ${salaryLine}
-
-          <a href="index.html#contact" class="btn-apply">Apply Now</a>
+          <div class="job-footer">
+            ${tags}
+            ${salaryLine}
+            <a href="index.html#contact" class="btn-apply">Apply Now</a>
+          </div>
         </article>`;
     }
+
+    /* OPEN READ MORE POPUP */
+    function bvOpenJob(index) {
+      const job = renderedJobs[index];
+      if (!job) return;
+
+      const salary = getSalary(job);
+      const experience = getExperience(job);
+
+      modalTitle.textContent = getTitle(job);
+
+      modalMeta.innerHTML = `
+        <span>📍 ${bvEscape(getLocation(job))}</span>
+        ${experience ? `<span>💼 ${bvEscape(experience)}</span>` : ''}
+        ${salary ? `<span>💰 ₹${bvEscape(salary)} / month</span>` : ''}
+      `;
+
+      modalDesc.textContent = getDescription(job);
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    /* CLOSE POPUP */
+    function bvCloseJob() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    modalClose.addEventListener('click', bvCloseJob);
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) bvCloseJob();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') bvCloseJob();
+    });
 
     /* POPULATE CATEGORY OPTIONS FROM VACANCY DATA */
     function populateCategories() {
@@ -1094,6 +1315,7 @@
       const activeJobs = jobs.filter(isActiveJob);
 
       if (activeJobs.length === 0) {
+        renderedJobs = [];
         jobsGrid.innerHTML = `
           <div class="no-jobs">
             <h3>No matching jobs found</h3>
@@ -1105,8 +1327,10 @@
         return;
       }
 
+      renderedJobs = activeJobs;
+
       jobsGrid.innerHTML = activeJobs
-        .map(job => renderJobCard(job))
+        .map((job, index) => renderJobCard(job, index))
         .join('');
 
       const visibleCards = jobsGrid.querySelectorAll('.job-card').length;
