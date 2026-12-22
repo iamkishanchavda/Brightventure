@@ -906,7 +906,7 @@
       <h3 id="bvModalTitle"></h3>
       <div class="bv-modal-meta" id="bvModalMeta"></div>
       <div class="bv-modal-desc" id="bvModalDesc"></div>
-      <a href="index.html#contact" class="btn-apply">Apply Now</a>
+      <a id="bvModalApply" href="apply.html" class="btn-apply">Apply Now</a>
     </div>
   </div>
 
@@ -950,9 +950,13 @@
     const modalMeta = document.getElementById('bvModalMeta');
     const modalDesc = document.getElementById('bvModalDesc');
     const modalClose = document.getElementById('bvModalClose');
+    const modalApply = document.getElementById('bvModalApply');
 
     /* CHARACTER LIMIT FOR CARD DESCRIPTION */
     const DESC_LIMIT = 110;
+
+    /* APPLY PAGE: the apply form page. Each job is passed as ?job=Job Title */
+    const APPLY_PAGE = 'apply.html';
 
     let allJobs = [];
     let renderedJobs = [];
@@ -972,6 +976,12 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    /* BUILD APPLY LINK FOR A JOB (opens apply page with this job selected) */
+    function getApplyLink(job) {
+      const title = getTitle(job);
+      return `${APPLY_PAGE}?job=${encodeURIComponent(title)}`;
     }
 
     /* GET FIELD USING POSSIBLE COLUMN NAMES */
@@ -1189,7 +1199,7 @@
           <div class="job-footer">
             ${tags}
             ${salaryLine}
-            <a href="index.html#contact" class="btn-apply">Apply Now</a>
+            <a href="${bvEscape(getApplyLink(job))}" class="btn-apply">Apply Now</a>
           </div>
         </article>`;
     }
@@ -1211,6 +1221,7 @@
       `;
 
       modalDesc.textContent = getDescription(job);
+      modalApply.href = getApplyLink(job);
 
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
